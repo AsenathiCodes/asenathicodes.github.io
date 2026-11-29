@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151019">
+  <meta name="description" content="Explore Asenathi's Number Information Checker Python project.">
+  <title>Number Information Checker | Asenathi</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .detail-wrap{width:min(1000px,calc(100% - 40px));margin:auto}
+    .detail-hero{padding:68px 0 44px}
+    .back-link{display:inline-flex;gap:9px;color:var(--pink);font-size:13px;margin-bottom:30px}
+    .detail-kicker{font:500 11px var(--mono);letter-spacing:.14em;color:var(--pink)}
+    .detail-hero h1{font-size:clamp(42px,7vw,68px);max-width:780px;margin:16px 0}
+    .detail-lead{max-width:680px;color:#c5b9c9;font-size:17px;line-height:1.8}
+    .detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+    .detail-tags span{font:10px var(--mono);padding:7px 10px;border:1px solid #57445b;border-radius:7px;color:#d9c9dc}
+    .detail-panel{background:linear-gradient(145deg,#211a29,#1b1520);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);margin:22px 0}
+    .detail-panel h2{font-size:clamp(27px,4vw,38px);margin-bottom:14px}
+    .detail-panel p{color:var(--muted);font-size:14px;line-height:1.8}
+    .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+    .feature{padding:17px;border:1px solid var(--line);background:#1a1420;border-radius:12px}
+    .feature b{display:block;margin-bottom:5px;color:#f8f2f8}
+    .feature small{color:var(--muted);font-size:12px}
+    .demo{background:#19131e;border:1px solid #60465c;border-radius:15px;padding:20px;margin-top:22px}
+    .demo label{display:block;font-size:12px;color:#d8c9dc;margin-bottom:8px}
+    .demo input{width:100%;padding:13px 14px;background:#100d14;border:1px solid #60465c;border-radius:9px;color:white;font:16px var(--mono);outline:none}
+    .demo input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f0a5d122}
+    .demo button{margin-top:12px;border:0;border-radius:9px;background:var(--pink);color:#211623;font-weight:700;padding:12px 17px;cursor:pointer}
+    .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}
+    .result{padding:13px;background:#261f2d;border:1px solid var(--line);border-radius:9px}
+    .result span{display:block;color:var(--muted);font-size:11px}
+    .result strong{display:block;margin-top:4px;color:var(--pink);font-size:14px}
+    .notice{font-size:11px!important;color:#a99caf!important;margin-top:13px}
+    .steps{display:grid;gap:12px;margin-top:20px}
+    .step{display:flex;gap:13px;align-items:flex-start}
+    .step-num{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#4a2b43;color:var(--pink);font:12px var(--mono)}
+    .step p{margin:0}
+    .code-sample{overflow:auto;background:#100d14;border:1px solid var(--line);border-radius:12px;padding:18px;color:#e9dfea;font:12px/1.8 var(--mono);white-space:pre}
+    .detail-footer{padding:30px 0 45px;border-top:1px solid var(--line);margin-top:45px;color:var(--muted);font-size:12px}
+    @media(max-width:600px){.feature-grid,.results{grid-template-columns:1fr}.detail-hero{padding-top:45px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Asenathi portfolio home"><span class="brand-mark">A.</span><span>Asenathi<span class="brand-muted"> / Portfolio</span></span></a>
+    <a class="nav-cta" href="index.html#projects">All projects</a>
+  </header>
+
+  <main class="detail-wrap">
+    <section class="detail-hero">
+      <a class="back-link" href="index.html#projects">← Back to all projects</a>
+      <p class="detail-kicker">PROJECT 01 / PYTHON</p>
+      <h1>Number Information <span>Checker.</span></h1>
+      <p class="detail-lead">A beginner Python project that examines a whole number and reports useful information about it, using conditions and arithmetic operators.</p>
+      <div class="detail-tags"><span>Python</span><span>Input and output</span><span>Conditionals</span><span>Arithmetic operators</span></div>
+    </section>
+
+    <section class="detail-panel">
+      <p class="detail-kicker">01 / OVERVIEW</p>
+      <h2>What does it do?</h2>
+      <p>The Number Information Checker takes a whole number and checks several properties. It identifies whether the number is positive, negative or zero; determines whether it is even or odd; and checks whether it is divisible by 3, 5 and 10.</p>
+      <div class="feature-grid">
+        <div class="feature"><b>Number type</b><small>Positive, negative or zero</small></div>
+        <div class="feature"><b>Even or odd</b><small>Uses the remainder after division by 2</small></div>
+        <div class="feature"><b>Divisible by 3 and 5</b><small>Checks whether the remainder is zero</small></div>
+        <div class="feature"><b>Divisible by 10</b><small>Checks another divisibility rule</small></div>
+      </div>
+    </section>
+
+    <section class="detail-panel">
+      <p class="detail-kicker">02 / TRY THE LOGIC</p>
+      <h2>Test a number.</h2>
+      <p>Enter a whole number below and see a browser demonstration of the checks used in this project.</p>
+      <div class="demo">
+        <label for="numberInput">Enter a whole number</label>
+        <input id="numberInput" type="number" step="1" inputmode="numeric" placeholder="For example, 25">
+        <button id="analyseButton" type="button">Analyse number ↗</button>
+        <p id="errorMessage" role="status" aria-live="polite" class="notice"></p>
+        <div id="results" class="results" aria-live="polite" hidden></div>
+      </div>
+      <p class="notice">This is a JavaScript demonstration of the same checking logic. It is not the Python file executing on the website.</p>
+    </section>
+
+    <section class="detail-panel">
+      <p class="detail-kicker">03 / HOW IT WORKS</p>
+      <h2>The thinking behind it.</h2>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><p><b>Receive input.</b><br><span style="color:var(--muted)">The user supplies a whole number.</span></p></div>
+        <div class="step"><span class="step-num">02</span><p><b>Evaluate conditions.</b><br><span style="color:var(--muted)">The program uses comparisons and the modulo operator (%) to test the number.</span></p></div>
+        <div class="step"><span class="step-num">03</span><p><b>Display the findings.</b><br><span style="color:var(--muted)">The results are presented in clear categories.</span></p></div>
+      </div>
+    </section>
+
+    <section class="detail-panel">
+      <p class="detail-kicker">04 / PYTHON CONCEPT</p>
+      <h2>A small example.</h2>
+      <p>The modulo operator returns the remainder after division. A remainder of zero means the number is divisible by the divisor.</p>
+      <pre class="code-sample"><code>number = 25
+
+if number % 5 == 0:
+    print("Divisible by 5")
+else:
+    print("Not divisible by 5")</code></pre>
+    </section>
+
+    <section class="detail-panel">
+      <p class="detail-kicker">05 / LEARNING OUTCOME</p>
+      <h2>What this project demonstrates.</h2>
+      <p>This project demonstrates the use of variables, user input, output, if/else statements, comparison operators and arithmetic logic. It is part of an ongoing learning and improvement process.</p>
+      <a class="button button-primary" href="index.html#projects">Return to portfolio <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <footer class="detail-footer">© <span id="year"></span> Asenathi · Built with patience, practice, and Python.</footer>
+  </main>
+
+  <script>
+    const input = document.querySelector("#numberInput");
+    const button = document.querySelector("#analyseButton");
+    const results = document.querySelector("#results");
+    const error = document.querySelector("#errorMessage");
+
+    function addResult(label, value) {
+      const card = document.createElement("div");
+      card.className = "result";
+      const title = document.createElement("span");
+      title.textContent = label;
+      const answer = document.createElement("strong");
+      answer.textContent = value;
+      card.append(title, answer);
+      results.append(card);
+    }
+
+    button.addEventListener("click", () => {
+      const raw = input.value.trim();
+      const number = Number(raw);
+      results.replaceChildren();
+      results.hidden = true;
+      error.textContent = "";
+
+      if (raw === "" || !Number.isSafeInteger(number)) {
+        error.textContent = "Please enter a valid whole number.";
+        return;
+      }
+
+      addResult("Number type", number === 0 ? "Zero" : number > 0 ? "Positive" : "Negative");
+      addResult("Even or odd", number % 2 === 0 ? "Even" : "Odd");
+      addResult("Divisible by 3", number % 3 === 0 ? "Yes" : "No");
+      addResult("Divisible by 5", number % 5 === 0 ? "Yes" : "No");
+      addResult("Divisible by 10", number % 10 === 0 ? "Yes" : "No");
+      results.hidden = false;
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
