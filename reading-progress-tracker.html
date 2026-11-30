@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Progress Tracker | Asenathi's Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 18px;
+            font-family: Arial, sans-serif;
+            background: #fff5fa;
+            color: #333;
+            line-height: 1.7;
+        }
+        main {
+            max-width: 750px;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            margin: 20px 0;
+            border-radius: 16px;
+            border: 1px solid #f3c5dc;
+        }
+        h1, h2 {
+            color: #c04483;
+        }
+        .button {
+            display: inline-block;
+            background: #d95b9b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 8px 5px 8px 0;
+        }
+        input {
+            padding: 10px;
+            width: 90%;
+            max-width: 350px;
+            margin: 6px 0 14px;
+            border: 1px solid #d9a2bf;
+            border-radius: 7px;
+        }
+        button {
+            padding: 11px 20px;
+            background: #d95b9b;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 18px;
+            font-weight: bold;
+            color: #a32e6b;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Reading Progress Tracker</h1>
+    <p>A Python project by AsenathiCodes</p>
+
+    <section class="card">
+        <h2>About the Project</h2>
+        <p>
+            Reading Progress Tracker is a Python program that helps
+            readers monitor their progress through a book.
+            It calculates the number of pages remaining and the
+            percentage of the book completed.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Key Features</h2>
+        <ul>
+            <li>Accepts a book title and page information.</li>
+            <li>Calculates remaining pages.</li>
+            <li>Calculates reading progress as a percentage.</li>
+            <li>Checks for invalid page-number entries.</li>
+            <li>Displays a completion message.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Try the Demonstration</h2>
+        <p>Enter your book information below.</p>
+
+        <label>Book title</label><br>
+        <input id="book" type="text" placeholder="Enter book title"><br>
+
+        <label>Total pages</label><br>
+        <input id="total" type="number" min="1" placeholder="Enter total pages"><br>
+
+        <label>Pages completed</label><br>
+        <input id="completed" type="number" min="0" placeholder="Enter pages completed"><br>
+
+        <button onclick="calculateProgress()">Calculate Progress</button>
+
+        <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+        <h2>Project Source Code</h2>
+        <p>Explore the original Python program on GitHub.</p>
+        <a class="button" href="reading_progress_tracker.py">
+            View Python Code
+        </a>
+    </section>
+
+    <p><a href="index.html">← Back to My Portfolio</a></p>
+</main>
+
+<script>
+function calculateProgress() {
+    const book = document.getElementById("book").value.trim();
+    const total = Number(document.getElementById("total").value);
+    const completed = Number(document.getElementById("completed").value);
+    const result = document.getElementById("result");
+
+    if (!book || !Number.isInteger(total) ||
+        !Number.isInteger(completed) || total <= 0 ||
+        completed < 0 || completed > total) {
+        result.textContent = "Please enter a book title and valid page numbers.";
+        return;
+    }
+
+    const remaining = total - completed;
+    const progress = (completed / total) * 100;
+
+    result.textContent =
+        book + ": " + remaining + " pages remaining. " +
+        progress.toFixed(1) + "% completed. Reading session completed!";
+}
+</script>
+</body>
+</html>
