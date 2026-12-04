@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Expense Checker | AsenathiCodes</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff5fa;
+ color:#382536;
+}
+header{
+ background:#f4b6d2;
+ text-align:center;
+ padding:30px 15px;
+}
+header h1{margin:0 0 8px;color:#592b49}
+header p{margin:0}
+main{max-width:760px;margin:25px auto;padding:15px}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:16px;
+ margin-bottom:18px;
+ box-shadow:0 4px 16px #e8c8d8;
+}
+h2{color:#a34276;margin-top:0}
+input,select{
+ width:100%;
+ padding:12px;
+ margin:7px 0 14px;
+ border:1px solid #dfb5cb;
+ border-radius:8px;
+ font-size:15px;
+}
+button{
+ background:#c65391;
+ color:white;
+ border:0;
+ border-radius:8px;
+ padding:11px 16px;
+ cursor:pointer;
+ margin:4px 3px 4px 0;
+}
+button:hover{background:#96366e}
+.delete{background:#a83c55}
+.edit{background:#79518f}
+.expense{
+ border-bottom:1px solid #f0dce7;
+ padding:12px 0;
+}
+.summary{
+ background:#fff0f7;
+ padding:14px;
+ border-radius:10px;
+ margin:10px 0;
+}
+.amount{font-weight:bold;color:#96366e}
+footer{text-align:center;padding:20px;color:#80546c}
+</style>
+</head>
+
+<body>
+<header>
+<h1>Simple Expense Checker</h1>
+<p>Manage your budget. Track your spending. Stay organised.</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Monthly Budget</h2>
+<label for="budget">Enter your monthly budget (R)</label>
+<input type="number" id="budget" min="0" placeholder="e.g. 10000">
+<button onclick="saveBudget()">Save Budget</button>
+</section>
+
+<section class="card">
+<h2>Add an Expense</h2>
+<label for="expenseName">Expense name</label>
+<input id="expenseName" placeholder="e.g. Electricity">
+
+<label for="expenseAmount">Amount (R)</label>
+<input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="e.g. 1200">
+
+<label for="category">Category</label>
+<select id="category">
+<option>Stock and supplies</option>
+<option>Electricity and water</option>
+<option>Transport</option>
+<option>Rent</option>
+<option>Marketing</option>
+<option>Other</option>
+</select>
+
+<button onclick="addExpense()">Add Expense</button>
+</section>
+
+<section class="card">
+<h2>Your Expenses</h2>
+<div id="expenseList">No expenses added yet.</div>
+</section>
+
+<section class="card">
+<h2>Budget Summary</h2>
+<div class="summary">Monthly budget: <span class="amount" id="budgetDisplay">R0.00</span></div>
+<div class="summary">Total expenses: <span class="amount" id="totalDisplay">R0.00</span></div>
+<div class="summary">Remaining budget: <span class="amount" id="remainingDisplay">R0.00</span></div>
+<p id="budgetMessage">Enter your budget to get started.</p>
+</section>
+
+<section class="card">
+<h2>Category Breakdown</h2>
+<div id="categoryBreakdown">No spending recorded yet.</div>
+<button class="delete" onclick="resetData()">Reset All Data</button>
+</section>
+</main>
+
+<footer>
+<p>Created by AsenathiCodes | Simple Expense Checker</p>
+</footer>
+
+<script>
+let budget = Number(localStorage.getItem("expenseBudget")) || 0;
+let expenses = JSON.parse(localStorage.getItem("expenseRecords") || "[]");
+let editIndex = -1;
+
+function money(value){
+ return "R" + value.toFixed(2);
+}
+
+function saveData(){
+ localStorage.setItem("expenseBudget", budget);
+ localStorage.setItem("expenseRecords", JSON.stringify(expenses));
+}
+
+function saveBudget(){
+ const value = Number(document.getElementById("budget").value);
+ if(value < 0 || document.getElementById("budget").value === ""){
+  alert("Please enter a valid budget.");
+  return;
+ }
+ budget = value;
+ saveData();
+ updateDisplay();
+}
+
+function addExpense(){
+ const name = document.getElementById("expenseName").value.trim();
+ const amount = Number(document.getElementById("expenseAmount").value);
+ const category = document.getElementById("category").value;
+
+ if(!name || amount <= 0 || document.getElementById("expenseAmount").value === ""){
+  alert("Please enter a valid expense name and amount.");
+  return;
+ }
+
+ if(editIndex === -1){
+  expenses.push({name, amount, category});
+ }else{
+  expenses[editIndex] = {name, amount, category};
+  editIndex = -1;
+ }
+
+ document.getElementById("expenseName").value = "";
+ document.getElementById("expenseAmount").value = "";
+ document.querySelector("button[onclick='addExpense()']").textContent = "Add Expense";
+
+ saveData();
+ updateDisplay();
+}
+
+function editExpense(index){
+ const item = expenses[index];
+ document.getElementById("expenseName").value = item.name;
+ document.getElementById("expenseAmount").value = item.amount;
+ document.getElementById("category").value = item.category;
+ editIndex = index;
+ document.querySelector("button[onclick='addExpense()']").textContent = "Update Expense";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteExpense(index){
+ if(confirm("Delete this expense?")){
+  expenses.splice(index,1);
+  saveData();
+  updateDisplay();
+ }
+}
+
+function resetData(){
+ if(confirm("Delete all saved budget and expense data?")){
+  budget = 0;
+  expenses = [];
+  editIndex = -1;
+  saveData();
+  updateDisplay();
+ }
+}
+
+function updateDisplay(){
+ document.getElementById("budget").value = budget || "";
+ document.getElementById("budgetDisplay").textContent = money(budget);
+
+ const total = expenses.reduce((sum,item)=>sum + item.amount,0);
+ const remaining = budget - total;
+
+ document.getElementById("totalDisplay").textContent = money(total);
+ document.getElementById("remainingDisplay").textContent = money(remaining);
+
+ document.getElementById("budgetMessage").textContent =
+  budget === 0 ? "Please enter your monthly budget." :
+  remaining < 0 ? "Warning: You have exceeded your budget!" :
+  "You are within your budget.";
+
+ const list = document.getElementById("expenseList");
+
+ if(expenses.length === 0){
+  list.textContent = "No expenses added yet.";
+ }else{
+  list.innerHTML = "";
+  expenses.forEach((item,index)=>{
+   const div = document.createElement("div");
+   div.className = "expense";
+   const name = document.createElement("strong");
+   name.textContent = item.name;
+   const details = document.createElement("p");
+   details.textContent = item.category + " | " + money(item.amount);
+   const edit = document.createElement("button");
+   edit.className = "edit";
+   edit.textContent = "Edit";
+   edit.onclick = ()=>editExpense(index);
+   const remove = document.createElement("button");
+   remove.className = "delete";
+   remove.textContent = "Delete";
+   remove.onclick = ()=>deleteExpense(index);
+   div.append(name,details,edit,remove);
+   list.appendChild(div);
+  });
+ }
+
+ const breakdown = document.getElementById("categoryBreakdown");
+ const totals = {};
+ expenses.forEach(item=>{
+  totals[item.category] = (totals[item.category] || 0) + item.amount;
+ });
+
+ breakdown.innerHTML = "";
+ if(Object.keys(totals).length === 0){
+  breakdown.textContent = "No spending recorded yet.";
+ }else{
+  Object.entries(totals).forEach(([category,amount])=>{
+   const p = document.createElement("p");
+   p.textContent = category + ": " + money(amount);
+   breakdown.appendChild(p);
+  });
+ }
+}
+
+updateDisplay();
+</script>
+</body>
+</html>
