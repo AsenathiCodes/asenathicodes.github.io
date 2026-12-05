@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales & Profit Analyzer</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff5fa;color:#493443;margin:0;padding:20px}
+.container{max-width:950px;margin:auto}
+header{text-align:center;background:#f8c8df;padding:25px;border-radius:15px;margin-bottom:20px}
+h1,h2{color:#743653}
+.panel{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #e9cbd9}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,button{font:inherit;padding:11px;border-radius:8px}
+input{width:100%;border:1px solid #dfbfd0;margin:5px 0 12px}
+button{border:0;background:#c65389;color:white;cursor:pointer;margin:4px}
+button:hover{background:#a83d70}
+.secondary{background:#806779}
+.danger{background:#bd4b60}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff0f7;padding:15px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#a83d70;margin-top:6px}
+.record{border:1px solid #efd5e2;border-radius:10px;padding:15px;margin:12px 0}
+.record h3{margin:0 0 8px;color:#873d62}
+.record p{margin:5px 0}
+@media(max-width:600px){.form-grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Sales & Profit Analyzer</h1>
+<p>Record sales and understand your business performance.</p>
+</header>
+
+<div class="stats">
+<div class="stat">Total Sales<strong id="totalSales">R0.00</strong></div>
+<div class="stat">Total Costs<strong id="totalCosts">R0.00</strong></div>
+<div class="stat">Net Profit<strong id="netProfit">R0.00</strong></div>
+</div>
+
+<section class="panel">
+<h2 id="formTitle">Record a Sale</h2>
+<form id="saleForm">
+<div class="form-grid">
+<div>
+<label for="product">Product or Service</label>
+<input id="product" required placeholder="Product name">
+</div>
+<div>
+<label for="date">Sale Date</label>
+<input id="date" type="date" required>
+</div>
+<div>
+<label for="quantity">Quantity Sold</label>
+<input id="quantity" type="number" min="1" step="1" required placeholder="e.g. 2">
+</div>
+<div>
+<label for="price">Selling Price per Unit (R)</label>
+<input id="price" type="number" min="0" step="0.01" required placeholder="e.g. 100">
+</div>
+<div>
+<label for="cost">Cost per Unit (R)</label>
+<input id="cost" type="number" min="0" step="0.01" required placeholder="e.g. 60">
+</div>
+</div>
+<button type="submit" id="saveButton">Save Sale</button>
+<button type="button" class="secondary" id="cancelEdit" hidden>Cancel Edit</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Sales Records</h2>
+<input id="search" placeholder="Search by product or date">
+<div id="records"></div>
+</section>
+</div>
+
+<script>
+const form=document.getElementById("saleForm");
+const records=document.getElementById("records");
+const search=document.getElementById("search");
+let sales=JSON.parse(localStorage.getItem("salesProfitRecords")||"[]");
+let editingId=null;
+
+function money(value){
+return "R"+value.toFixed(2);
+}
+
+function saveData(){
+localStorage.setItem("salesProfitRecords",JSON.stringify(sales));
+}
+
+function updateStats(){
+const revenue=sales.reduce((sum,s)=>sum+s.quantity*s.price,0);
+const costs=sales.reduce((sum,s)=>sum+s.quantity*s.cost,0);
+document.getElementById("totalSales").textContent=money(revenue);
+document.getElementById("totalCosts").textContent=money(costs);
+document.getElementById("netProfit").textContent=money(revenue-costs);
+}
+
+function render(){
+updateStats();
+const term=search.value.toLowerCase().trim();
+const filtered=sales.filter(s=>
+(s.product+" "+s.date).toLowerCase().includes(term)
+).sort((a,b)=>b.date.localeCompare(a.date));
+
+records.innerHTML="";
+if(filtered.length===0){
+records.innerHTML="<p>No sales records found.</p>";
+return;
+}
+
+filtered.forEach(s=>{
+const revenue=s.quantity*s.price;
+const cost=s.quantity*s.cost;
+const profit=revenue-cost;
+
+const card=document.createElement("div");
+card.className="record";
+const heading=document.createElement("h3");
+heading.textContent=s.product;
+card.appendChild(heading);
+
+[
+"Date: "+s.date,
+"Quantity: "+s.quantity,
+"Sales: "+money(revenue),
+"Costs: "+money(cost),
+"Profit: "+money(profit)
+].forEach(value=>{
+const p=document.createElement("p");
+p.textContent=value;
+card.appendChild(p);
+});
+
+const edit=document.createElement("button");
+edit.textContent="Edit";
+edit.onclick=()=>editSale(s.id);
+
+const remove=document.createElement("button");
+remove.textContent="Delete";
+remove.className="danger";
+remove.onclick=()=>deleteSale(s.id);
+
+card.append(edit,remove);
+records.appendChild(card);
+});
+}
+
+form.addEventListener("submit",e=>{
+e.preventDefault();
+
+const quantity=Number(document.getElementById("quantity").value);
+const price=Number(document.getElementById("price").value);
+const cost=Number(document.getElementById("cost").value);
+
+if(!Number.isSafeInteger(quantity)||quantity<1||!Number.isFinite(price)||!Number.isFinite(cost)||price<0||cost<0){
+alert("Please enter valid quantity, selling price and cost.");
+return;
+}
+
+const sale={
+id:editingId||Date.now(),
+product:document.getElementById("product").value.trim(),
+date:document.getElementById("date").value,
+quantity,price,cost
+};
+
+if(editingId){
+sales=sales.map(s=>s.id===editingId?sale:s);
+}else{
+sales.push(sale);
+}
+
+saveData();
+resetForm();
+render();
+});
+
+function editSale(id){
+const s=sales.find(s=>s.id===id);
+if(!s)return;
+editingId=id;
+["product","date","quantity","price","cost"].forEach(key=>{
+document.getElementById(key).value=s[key];
+});
+document.getElementById("formTitle").textContent="Edit Sale";
+document.getElementById("saveButton").textContent="Update Sale";
+document.getElementById("cancelEdit").hidden=false;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteSale(id){
+if(!confirm("Delete this sales record?"))return;
+sales=sales.filter(s=>s.id!==id);
+saveData();
+render();
+}
+
+function resetForm(){
+form.reset();
+editingId=null;
+document.getElementById("formTitle").textContent="Record a Sale";
+document.getElementById("saveButton").textContent="Save Sale";
+document.getElementById("cancelEdit").hidden=true;
+}
+
+document.getElementById("cancelEdit").onclick=resetForm;
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
