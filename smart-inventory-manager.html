@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Inventory Manager</title>
+<style>
+:root {
+  --pink:#e85d9e;
+  --light:#fff0f6;
+  --dark:#632344;
+  --border:#f2c6da;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#fff7fb;
+  color:#44283a;
+}
+.container{max-width:1000px;margin:auto}
+header{text-align:center;margin-bottom:25px}
+header h1{color:var(--dark);margin-bottom:8px}
+header p{color:#79546a}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;margin-bottom:22px;
+}
+.stat,.panel{
+  background:white;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+.stat h3{font-size:13px;color:#80546d;margin:0 0 10px}
+.stat strong{font-size:25px;color:var(--pink)}
+.panel{margin-bottom:20px}
+h2{color:var(--dark);font-size:19px;margin-top:0}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select{
+  width:100%;padding:11px;
+  border:1px solid var(--border);
+  border-radius:8px;font-size:14px;
+  background:white;
+}
+button{
+  border:0;border-radius:8px;
+  padding:11px 16px;
+  cursor:pointer;font-weight:bold;
+}
+.primary{background:var(--pink);color:white}
+.secondary{background:var(--light);color:var(--dark)}
+.danger{background:#ffe7e7;color:#a52b40}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.search{margin-bottom:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #f5dce8;font-size:13px}
+th{background:var(--light);color:var(--dark)}
+.status{font-weight:bold}
+.in-stock{color:#23834b}
+.low-stock{color:#c27a13}
+.out-stock{color:#c03950}
+.empty{text-align:center;color:#92778a;padding:25px}
+.small{font-size:12px;color:#92778a}
+footer{text-align:center;color:#92778a;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Smart Inventory Manager</h1>
+  <p>Manage products, monitor stock and track inventory value.</p>
+</header>
+
+<section class="stats">
+  <div class="stat">
+    <h3>Total Products</h3>
+    <strong id="totalProducts">0</strong>
+  </div>
+  <div class="stat">
+    <h3>Total Units</h3>
+    <strong id="totalUnits">0</strong>
+  </div>
+  <div class="stat">
+    <h3>Low Stock Items</h3>
+    <strong id="lowStock">0</strong>
+  </div>
+  <div class="stat">
+    <h3>Inventory Value</h3>
+    <strong id="inventoryValue">R0.00</strong>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 id="formTitle">Add a Product</h2>
+
+  <form id="productForm">
+    <div class="form-grid">
+      <div>
+        <label for="productName">Product Name</label>
+        <input id="productName" required maxlength="80"
+          placeholder="e.g. Notebook">
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <input id="category" required maxlength="50"
+          placeholder="e.g. Stationery">
+      </div>
+      <div>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="0"
+          step="1" required placeholder="0">
+      </div>
+      <div>
+        <label for="price">Unit Price (R)</label>
+        <input id="price" type="number" min="0"
+          step="0.01" required placeholder="0.00">
+      </div>
+      <div>
+        <label for="minimum">Minimum Stock Level</label>
+        <input id="minimum" type="number" min="0"
+          step="1" value="5" required>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit" id="saveButton">
+        Add Product
+      </button>
+      <button class="secondary" type="button"
+        id="cancelButton" hidden>Cancel Edit</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Product Inventory</h2>
+
+  <input class="search" id="search"
+    placeholder="Search by product name or category...">
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Total Value</th>
+          <th>Stock Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryBody"></tbody>
+    </table>
+  </div>
+  <p class="empty" id="emptyMessage">No products added yet.</p>
+</section>
+
+<footer>
+  Smart Inventory Manager · Inventory made simple
+</footer>
+</div>
+
+<script>
+const STORAGE_KEY = "smartInventoryProducts";
+
+let products = [];
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) products = saved;
+} catch {
+  products = [];
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  } catch {
+    alert("Could not save data in this browser.");
+  }
+}
+
+function money(amount) {
+  return "R" + amount.toFixed(2);
+}
+
+function stockStatus(product) {
+  if (product.quantity === 0) {
+    return ["Out of Stock", "out-stock"];
+  }
+  if (product.quantity <= product.minimum) {
+    return ["Low Stock", "low-stock"];
+  }
+  return ["In Stock", "in-stock"];
+}
+
+function render() {
+  $("totalProducts").textContent = products.length;
+
+  $("totalUnits").textContent =
+    products.reduce((sum, p) => sum + p.quantity, 0);
+
+  $("lowStock").textContent =
+    products.filter(p => p.quantity <= p.minimum).length;
+
+  const value = products.reduce(
+    (sum, p) => sum + p.quantity * p.price, 0
+  );
+
+  $("inventoryValue").textContent = money(value);
+
+  const query = $("search").value.trim().toLowerCase();
+
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(query) ||
+    p.category.toLowerCase().includes(query)
+  );
+
+  $("inventoryBody").replaceChildren();
+  $("emptyMessage").hidden = filtered.length > 0;
+
+  if (filtered.length === 0) {
+    $("emptyMessage").textContent =
+      products.length ? "No matching products found." :
+      "No products added yet.";
+  }
+
+  filtered.forEach(product => {
+    const row = document.createElement("tr");
+    const [status, className] = stockStatus(product);
+
+    const values = [
+      product.name,
+      product.category,
+      product.quantity,
+      money(product.price),
+      money(product.quantity * product.price)
+    ];
+
+    values.forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    const statusCell = document.createElement("td");
+    statusCell.textContent = status;
+    statusCell.className = "status " + className;
+    row.appendChild(statusCell);
+
+    const actionCell = document.createElement("td");
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.className = "secondary";
+    edit.type = "button";
+    edit.addEventListener("click", () => editProduct(product.id));
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.className = "danger";
+    remove.type = "button";
+    remove.style.marginLeft = "5px";
+    remove.addEventListener("click", () => deleteProduct(product.id));
+
+    actionCell.append(edit, remove);
+    row.appendChild(actionCell);
+
+    $("inventoryBody").appendChild(row);
+  });
+}
+
+function resetForm() {
+  $("productForm").reset();
+  $("minimum").value = 5;
+  editingId = null;
+  $("formTitle").textContent = "Add a Product";
+  $("saveButton").textContent = "Add Product";
+  $("cancelButton").hidden = true;
+}
+
+$("productForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = $("productName").value.trim();
+  const category = $("category").value.trim();
+  const quantity = Number($("quantity").value);
+  const price = Number($("price").value);
+  const minimum = Number($("minimum").value);
+
+  if (!name || !category ||
+      !Number.isSafeInteger(quantity) || quantity < 0 ||
+      !Number.isFinite(price) || price < 0 ||
+      !Number.isSafeInteger(minimum) || minimum < 0) {
+    alert("Please enter valid product information.");
+    return;
+  }
+
+  if (editingId !== null) {
+    const product = products.find(p => p.id === editingId);
+    if (!product) return;
+
+    Object.assign(product, {name, category, quantity, price, minimum});
+  } else {
+    products.push({
+      id: Date.now().toString() + Math.random().toString(16).slice(2),
+      name, category, quantity, price, minimum
+    });
+  }
+
+  saveData();
+  resetForm();
+  render();
+});
+
+function editProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  editingId = id;
+  $("productName").value = product.name;
+  $("category").value = product.category;
+  $("quantity").value = product.quantity;
+  $("price").value = product.price;
+  $("minimum").value = product.minimum;
+
+  $("formTitle").textContent = "Edit Product";
+  $("saveButton").textContent = "Save Changes";
+  $("cancelButton").hidden = false;
+
+  $("productForm").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  if (!confirm("Delete " + product.name + "?")) return;
+
+  products = products.filter(p => p.id !== id);
+
+  if (editingId === id) resetForm();
+
+  saveData();
+  render();
+}
+
+$("cancelButton").addEventListener("click", resetForm);
+$("search").addEventListener("input", render);
+
+render();
+</script>
+</body>
+</html>
