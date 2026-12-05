@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Management System</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff5fa;color:#493443;margin:0;padding:20px}
+.container{max-width:950px;margin:auto}
+header{text-align:center;padding:25px;background:#f8c8df;border-radius:15px;margin-bottom:20px}
+h1{margin:0 0 8px;color:#743653}
+.panel{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #e9cbd9}
+h2{color:#743653;margin-top:0}
+input,textarea,button{font:inherit;padding:11px;border-radius:8px}
+input,textarea{width:100%;border:1px solid #dfbfd0;margin:5px 0 12px}
+textarea{resize:vertical}
+button{border:0;background:#c65389;color:white;cursor:pointer;margin:4px}
+button:hover{background:#a83d70}
+.secondary{background:#806779}
+.danger{background:#bd4b60}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff0f7;padding:15px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#a83d70}
+.customer{border:1px solid #efd5e2;border-radius:10px;padding:15px;margin:12px 0}
+.customer h3{margin:0 0 8px;color:#873d62}
+.customer p{margin:5px 0;overflow-wrap:anywhere}
+.actions{margin-top:10px}
+@media(max-width:600px){.form-grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Customer Management System</h1>
+<p>Organise and manage your customer information.</p>
+</header>
+
+<div class="stats">
+<div class="stat"><strong id="total">0</strong>Total Customers</div>
+<div class="stat"><strong id="withEmail">0</strong>With Email</div>
+<div class="stat"><strong id="withPhone">0</strong>With Phone</div>
+</div>
+
+<section class="panel">
+<h2 id="formTitle">Add Customer</h2>
+<form id="customerForm">
+<div class="form-grid">
+<div>
+<label for="name">Customer Name</label>
+<input id="name" required placeholder="Full name">
+</div>
+<div>
+<label for="phone">Phone Number</label>
+<input id="phone" placeholder="Phone number">
+</div>
+<div>
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Email address">
+</div>
+<div>
+<label for="company">Company</label>
+<input id="company" placeholder="Company name">
+</div>
+</div>
+<label for="notes">Notes</label>
+<textarea id="notes" rows="3" placeholder="Additional customer information"></textarea>
+<button type="submit" id="saveButton">Save Customer</button>
+<button type="button" class="secondary" id="cancelButton" hidden>Cancel Edit</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Customer Records</h2>
+<input id="search" placeholder="Search by name, company, phone or email">
+<div id="customerList"></div>
+</section>
+</div>
+
+<script>
+const form=document.getElementById("customerForm");
+const list=document.getElementById("customerList");
+const search=document.getElementById("search");
+let customers=JSON.parse(localStorage.getItem("customerRecords")||"[]");
+let editingId=null;
+
+function saveData(){
+localStorage.setItem("customerRecords",JSON.stringify(customers));
+}
+
+function updateStats(){
+document.getElementById("total").textContent=customers.length;
+document.getElementById("withEmail").textContent=customers.filter(c=>c.email).length;
+document.getElementById("withPhone").textContent=customers.filter(c=>c.phone).length;
+}
+
+function render(){
+updateStats();
+const term=search.value.toLowerCase().trim();
+const filtered=customers.filter(c=>
+[c.name,c.phone,c.email,c.company,c.notes]
+.join(" ").toLowerCase().includes(term)
+);
+list.innerHTML="";
+if(filtered.length===0){
+list.innerHTML="<p>No customers found.</p>";
+return;
+}
+filtered.forEach(c=>{
+const card=document.createElement("div");
+card.className="customer";
+const heading=document.createElement("h3");
+heading.textContent=c.name;
+card.appendChild(heading);
+[
+["Company",c.company],
+["Phone",c.phone],
+["Email",c.email],
+["Notes",c.notes]
+].forEach(([label,value])=>{
+if(value){
+const p=document.createElement("p");
+p.textContent=label+": "+value;
+card.appendChild(p);
+}
+});
+const actions=document.createElement("div");
+actions.className="actions";
+const edit=document.createElement("button");
+edit.textContent="Edit";
+edit.onclick=()=>editCustomer(c.id);
+const remove=document.createElement("button");
+remove.textContent="Delete";
+remove.className="danger";
+remove.onclick=()=>deleteCustomer(c.id);
+actions.append(edit,remove);
+card.appendChild(actions);
+list.appendChild(card);
+});
+}
+
+form.addEventListener("submit",e=>{
+e.preventDefault();
+const customer={
+id:editingId||Date.now(),
+name:document.getElementById("name").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+email:document.getElementById("email").value.trim(),
+company:document.getElementById("company").value.trim(),
+notes:document.getElementById("notes").value.trim()
+};
+if(editingId){
+customers=customers.map(c=>c.id===editingId?customer:c);
+}else{
+customers.push(customer);
+}
+saveData();
+form.reset();
+editingId=null;
+document.getElementById("formTitle").textContent="Add Customer";
+document.getElementById("saveButton").textContent="Save Customer";
+document.getElementById("cancelButton").hidden=true;
+render();
+});
+
+function editCustomer(id){
+const c=customers.find(c=>c.id===id);
+if(!c)return;
+editingId=id;
+document.getElementById("name").value=c.name;
+document.getElementById("phone").value=c.phone;
+document.getElementById("email").value=c.email;
+document.getElementById("company").value=c.company;
+document.getElementById("notes").value=c.notes;
+document.getElementById("formTitle").textContent="Edit Customer";
+document.getElementById("saveButton").textContent="Update Customer";
+document.getElementById("cancelButton").hidden=false;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteCustomer(id){
+if(!confirm("Delete this customer record?"))return;
+customers=customers.filter(c=>c.id!==id);
+saveData();
+render();
+}
+
+document.getElementById("cancelButton").onclick=()=>{
+form.reset();
+editingId=null;
+document.getElementById("formTitle").textContent="Add Customer";
+document.getElementById("saveButton").textContent="Save Customer";
+document.getElementById("cancelButton").hidden=true;
+};
+
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+  </html>
