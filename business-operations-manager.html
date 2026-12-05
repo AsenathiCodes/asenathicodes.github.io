@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Operations Manager</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff5fa;color:#493443;margin:0;padding:20px}
+.container{max-width:1000px;margin:auto}
+header{text-align:center;background:#f8c8df;padding:25px;border-radius:15px;margin-bottom:20px}
+h1,h2{color:#743653}
+.panel{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #e9cbd9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff0f7;padding:15px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#a83d70;margin-top:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,textarea,button{font:inherit;padding:11px;border-radius:8px}
+input,select,textarea{width:100%;border:1px solid #dfbfd0;margin:5px 0 12px}
+button{border:0;background:#c65389;color:white;cursor:pointer;margin:4px}
+button:hover{background:#a83d70}
+.secondary{background:#806779}
+.danger{background:#bd4b60}
+.record{border:1px solid #efd5e2;border-radius:10px;padding:15px;margin:12px 0}
+.record h3{margin:0 0 8px;color:#873d62}
+.record p{margin:5px 0;overflow-wrap:anywhere}
+.status{display:inline-block;background:#f8d9e8;padding:5px 9px;border-radius:20px;margin-top:5px}
+@media(max-width:600px){.form-grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Business Operations Manager</h1>
+<p>Organise daily tasks, track expenses and manage business activities.</p>
+</header>
+
+<div class="stats">
+<div class="stat">Total Tasks<strong id="totalTasks">0</strong></div>
+<div class="stat">Completed Tasks<strong id="completedTasks">0</strong></div>
+<div class="stat">Recorded Expenses<strong id="totalExpenses">R0.00</strong></div>
+</div>
+
+<section class="panel">
+<h2 id="taskFormTitle">Add Business Task</h2>
+<form id="taskForm">
+<div class="form-grid">
+<div>
+<label for="taskName">Task Name</label>
+<input id="taskName" required placeholder="e.g. Contact supplier">
+</div>
+<div>
+<label for="taskDate">Due Date</label>
+<input id="taskDate" type="date" required>
+</div>
+<div>
+<label for="taskPriority">Priority</label>
+<select id="taskPriority">
+<option>Low</option>
+<option selected>Medium</option>
+<option>High</option>
+</select>
+</div>
+<div>
+<label for="taskStatus">Status</label>
+<select id="taskStatus">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+</div>
+</div>
+<button type="submit" id="taskSave">Save Task</button>
+<button type="button" class="secondary" id="taskCancel" hidden>Cancel Edit</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Business Tasks</h2>
+<input id="taskSearch" placeholder="Search tasks">
+<div id="taskRecords"></div>
+</section>
+
+<section class="panel">
+<h2 id="expenseFormTitle">Record Business Expense</h2>
+<form id="expenseForm">
+<div class="form-grid">
+<div>
+<label for="expenseName">Expense Description</label>
+<input id="expenseName" required placeholder="e.g. Electricity">
+</div>
+<div>
+<label for="expenseAmount">Amount (R)</label>
+<input id="expenseAmount" type="number" min="0.01" step="0.01" required placeholder="e.g. 500">
+</div>
+<div>
+<label for="expenseDate">Expense Date</label>
+<input id="expenseDate" type="date" required>
+</div>
+<div>
+<label for="expenseCategory">Category</label>
+<select id="expenseCategory">
+<option>Rent</option>
+<option>Transport</option>
+<option>Supplies</option>
+<option>Utilities</option>
+<option>Salaries</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+<button type="submit" id="expenseSave">Save Expense</button>
+<button type="button" class="secondary" id="expenseCancel" hidden>Cancel Edit</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Expense Records</h2>
+<input id="expenseSearch" placeholder="Search expenses">
+<div id="expenseRecords"></div>
+</section>
+</div>
+
+<script>
+const taskForm=document.getElementById("taskForm");
+const expenseForm=document.getElementById("expenseForm");
+const taskRecords=document.getElementById("taskRecords");
+const expenseRecords=document.getElementById("expenseRecords");
+
+let tasks=JSON.parse(localStorage.getItem("businessTasks")||"[]");
+let expenses=JSON.parse(localStorage.getItem("businessExpenses")||"[]");
+let editingTask=null;
+let editingExpense=null;
+
+function saveData(){
+localStorage.setItem("businessTasks",JSON.stringify(tasks));
+localStorage.setItem("businessExpenses",JSON.stringify(expenses));
+}
+
+function money(value){
+return "R"+value.toFixed(2);
+}
+
+function updateStats(){
+document.getElementById("totalTasks").textContent=tasks.length;
+document.getElementById("completedTasks").textContent=
+tasks.filter(t=>t.status==="Completed").length;
+document.getElementById("totalExpenses").textContent=
+money(expenses.reduce((sum,e)=>sum+e.amount,0));
+}
+
+function renderTasks(){
+updateStats();
+const term=document.getElementById("taskSearch").value.toLowerCase().trim();
+const filtered=tasks.filter(t=>
+(t.name+" "+t.priority+" "+t.status+" "+t.date).toLowerCase().includes(term)
+);
+taskRecords.innerHTML="";
+
+if(filtered.length===0){
+taskRecords.innerHTML="<p>No tasks found.</p>";
+return;
+}
+
+filtered.forEach(t=>{
+const card=document.createElement("div");
+card.className="record";
+const heading=document.createElement("h3");
+heading.textContent=t.name;
+card.appendChild(heading);
+
+[
+"Due date: "+t.date,
+"Priority: "+t.priority
+].forEach(value=>{
+const p=document.createElement("p");
+p.textContent=value;
+card.appendChild(p);
+});
+
+const status=document.createElement("span");
+status.className="status";
+status.textContent=t.status;
+card.appendChild(status);
+
+const edit=document.createElement("button");
+edit.textContent="Edit";
+edit.onclick=()=>editTask(t.id);
+
+const remove=document.createElement("button");
+remove.textContent="Delete";
+remove.className="danger";
+remove.onclick=()=>deleteTask(t.id);
+
+card.append(edit,remove);
+taskRecords.appendChild(card);
+});
+}
+
+function renderExpenses(){
+updateStats();
+const term=document.getElementById("expenseSearch").value.toLowerCase().trim();
+const filtered=expenses.filter(e=>
+(e.name+" "+e.category+" "+e.date).toLowerCase().includes(term)
+);
+expenseRecords.innerHTML="";
+
+if(filtered.length===0){
+expenseRecords.innerHTML="<p>No expenses found.</p>";
+return;
+}
+
+filtered.forEach(e=>{
+const card=document.createElement("div");
+card.className="record";
+const heading=document.createElement("h3");
+heading.textContent=e.name;
+card.appendChild(heading);
+
+[
+"Amount: "+money(e.amount),
+"Date: "+e.date,
+"Category: "+e.category
+].forEach(value=>{
+const p=document.createElement("p");
+p.textContent=value;
+card.appendChild(p);
+});
+
+const edit=document.createElement("button");
+edit.textContent="Edit";
+edit.onclick=()=>editExpense(e.id);
+
+const remove=document.createElement("button");
+remove.textContent="Delete";
+remove.className="danger";
+remove.onclick=()=>deleteExpense(e.id);
+
+card.append(edit,remove);
+expenseRecords.appendChild(card);
+});
+}
+
+taskForm.addEventListener("submit",e=>{
+e.preventDefault();
+const task={
+id:editingTask||Date.now(),
+name:document.getElementById("taskName").value.trim(),
+date:document.getElementById("taskDate").value,
+priority:document.getElementById("taskPriority").value,
+status:document.getElementById("taskStatus").value
+};
+
+if(editingTask){
+tasks=tasks.map(t=>t.id===editingTask?task:t);
+}else{
+tasks.push(task);
+}
+saveData();
+resetTaskForm();
+renderTasks();
+});
+
+function editTask(id){
+const t=tasks.find(t=>t.id===id);
+if(!t)return;
+editingTask=id;
+document.getElementById("taskName").value=t.name;
+document.getElementById("taskDate").value=t.date;
+document.getElementById("taskPriority").value=t.priority;
+document.getElementById("taskStatus").value=t.status;
+document.getElementById("taskFormTitle").textContent="Edit Business Task";
+document.getElementById("taskSave").textContent="Update Task";
+document.getElementById("taskCancel").hidden=false;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteTask(id){
+if(!confirm("Delete this task?"))return;
+tasks=tasks.filter(t=>t.id!==id);
+saveData();
+renderTasks();
+}
+
+function resetTaskForm(){
+taskForm.reset();
+editingTask=null;
+document.getElementById("taskFormTitle").textContent="Add Business Task";
+document.getElementById("taskSave").textContent="Save Task";
+document.getElementById("taskCancel").hidden=true;
+}
+
+expenseForm.addEventListener("submit",e=>{
+e.preventDefault();
+const amount=Number(document.getElementById("expenseAmount").value);
+if(!Number.isFinite(amount)||amount<=0){
+alert("Enter a valid expense amount.");
+return;
+}
+const expense={
+id:editingExpense||Date.now(),
+name:document.getElementById("expenseName").value.trim(),
+amount,
+date:document.getElementById("expenseDate").value,
+category:document.getElementById("expenseCategory").value
+};
+
+if(editingExpense){
+expenses=expenses.map(x=>x.id===editingExpense?expense:x);
+}else{
+expenses.push(expense);
+}
+saveData();
+resetExpenseForm();
+renderExpenses();
+});
+
+function editExpense(id){
+const e=expenses.find(e=>e.id===id);
+if(!e)return;
+editingExpense=id;
+document.getElementById("expenseName").value=e.name;
+document.getElementById("expenseAmount").value=e.amount;
+document.getElementById("expenseDate").value=e.date;
+document.getElementById("expenseCategory").value=e.category;
+document.getElementById("expenseFormTitle").textContent="Edit Expense";
+document.getElementById("expenseSave").textContent="Update Expense";
+document.getElementById("expenseCancel").hidden=false;
+document.getElementById("expenseForm").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteExpense(id){
+if(!confirm("Delete this expense?"))return;
+expenses=expenses.filter(e=>e.id!==id);
+saveData();
+renderExpenses();
+}
+
+function resetExpenseForm(){
+expenseForm.reset();
+editingExpense=null;
+document.getElementById("expenseFormTitle").textContent="Record Business Expense";
+document.getElementById("expenseSave").textContent="Save Expense";
+document.getElementById("expenseCancel").hidden=true;
+}
+
+document.getElementById("taskCancel").onclick=resetTaskForm;
+document.getElementById("expenseCancel").onclick=resetExpenseForm;
+document.getElementById("taskSearch").addEventListener("input",renderTasks);
+document.getElementById("expenseSearch").addEventListener("input",renderExpenses);
+
+renderTasks();
+renderExpenses();
+</script>
+</body>
+</html>
