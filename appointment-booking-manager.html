@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Booking Manager</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff5fa;color:#493443;margin:0;padding:20px}
+.container{max-width:950px;margin:auto}
+header{text-align:center;background:#f8c8df;padding:25px;border-radius:15px;margin-bottom:20px}
+h1,h2{color:#743653}
+.panel{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #e9cbd9}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,textarea,button{font:inherit;padding:11px;border-radius:8px}
+input,select,textarea{width:100%;border:1px solid #dfbfd0;margin:5px 0 12px}
+button{border:0;background:#c65389;color:white;cursor:pointer;margin:4px}
+button:hover{background:#a83d70}
+.secondary{background:#806779}
+.danger{background:#bd4b60}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff0f7;padding:15px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#a83d70}
+.booking{border:1px solid #efd5e2;border-radius:10px;padding:15px;margin:12px 0}
+.booking h3{margin:0 0 8px;color:#873d62}
+.booking p{margin:5px 0;overflow-wrap:anywhere}
+@media(max-width:600px){.form-grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Appointment Booking Manager</h1>
+<p>Schedule and manage customer appointments.</p>
+</header>
+
+<div class="stats">
+<div class="stat"><strong id="total">0</strong>Total Bookings</div>
+<div class="stat"><strong id="today">0</strong>Today's Bookings</div>
+<div class="stat"><strong id="upcoming">0</strong>Upcoming Bookings</div>
+</div>
+
+<section class="panel">
+<h2 id="formTitle">Book an Appointment</h2>
+<form id="bookingForm">
+<div class="form-grid">
+<div>
+<label for="customer">Customer Name</label>
+<input id="customer" required placeholder="Customer name">
+</div>
+<div>
+<label for="phone">Phone Number</label>
+<input id="phone" placeholder="Phone number">
+</div>
+<div>
+<label for="service">Service</label>
+<input id="service" required placeholder="e.g. Consultation">
+</div>
+<div>
+<label for="date">Appointment Date</label>
+<input id="date" type="date" required>
+</div>
+<div>
+<label for="time">Appointment Time</label>
+<input id="time" type="time" required>
+</div>
+<div>
+<label for="status">Status</label>
+<select id="status">
+<option>Scheduled</option>
+<option>Completed</option>
+<option>Cancelled</option>
+</select>
+</div>
+</div>
+<label for="notes">Notes</label>
+<textarea id="notes" rows="3" placeholder="Additional details"></textarea>
+<button type="submit" id="saveButton">Save Appointment</button>
+<button type="button" id="cancelEdit" class="secondary" hidden>Cancel Edit</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Appointment Records</h2>
+<input id="search" placeholder="Search customer, service or phone">
+<div id="bookingList"></div>
+</section>
+</div>
+
+<script>
+const form=document.getElementById("bookingForm");
+const list=document.getElementById("bookingList");
+const search=document.getElementById("search");
+let bookings=JSON.parse(localStorage.getItem("appointmentBookings")||"[]");
+let editingId=null;
+
+function saveData(){
+localStorage.setItem("appointmentBookings",JSON.stringify(bookings));
+}
+
+function updateStats(){
+const today=new Date().toLocaleDateString("en-CA");
+const active=bookings.filter(b=>b.status!=="Cancelled");
+document.getElementById("total").textContent=bookings.length;
+document.getElementById("today").textContent=active.filter(b=>b.date===today).length;
+document.getElementById("upcoming").textContent=active.filter(b=>b.date>today).length;
+}
+
+function render(){
+updateStats();
+const term=search.value.toLowerCase().trim();
+const filtered=bookings.filter(b=>
+[b.customer,b.phone,b.service,b.date,b.status]
+.join(" ").toLowerCase().includes(term)
+).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+
+list.innerHTML="";
+if(filtered.length===0){
+list.innerHTML="<p>No appointments found.</p>";
+return;
+}
+
+filtered.forEach(b=>{
+const card=document.createElement("div");
+card.className="booking";
+const heading=document.createElement("h3");
+heading.textContent=b.customer+" — "+b.service;
+card.appendChild(heading);
+
+[
+["Phone",b.phone],
+["Date",b.date],
+["Time",b.time],
+["Status",b.status],
+["Notes",b.notes]
+].forEach(([label,value])=>{
+if(value){
+const p=document.createElement("p");
+p.textContent=label+": "+value;
+card.appendChild(p);
+}
+});
+
+const edit=document.createElement("button");
+edit.textContent="Edit";
+edit.onclick=()=>editBooking(b.id);
+
+const remove=document.createElement("button");
+remove.textContent="Delete";
+remove.className="danger";
+remove.onclick=()=>deleteBooking(b.id);
+
+card.append(edit,remove);
+list.appendChild(card);
+});
+}
+
+form.addEventListener("submit",e=>{
+e.preventDefault();
+const booking={
+id:editingId||Date.now(),
+customer:document.getElementById("customer").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+service:document.getElementById("service").value.trim(),
+date:document.getElementById("date").value,
+time:document.getElementById("time").value,
+status:document.getElementById("status").value,
+notes:document.getElementById("notes").value.trim()
+};
+
+if(editingId){
+bookings=bookings.map(b=>b.id===editingId?booking:b);
+}else{
+bookings.push(booking);
+}
+saveData();
+resetForm();
+render();
+});
+
+function editBooking(id){
+const b=bookings.find(b=>b.id===id);
+if(!b)return;
+editingId=id;
+["customer","phone","service","date","time","status","notes"].forEach(key=>{
+document.getElementById(key).value=b[key]||"";
+});
+document.getElementById("formTitle").textContent="Edit Appointment";
+document.getElementById("saveButton").textContent="Update Appointment";
+document.getElementById("cancelEdit").hidden=false;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteBooking(id){
+if(!confirm("Delete this appointment?"))return;
+bookings=bookings.filter(b=>b.id!==id);
+saveData();
+render();
+}
+
+function resetForm(){
+form.reset();
+editingId=null;
+document.getElementById("formTitle").textContent="Book an Appointment";
+document.getElementById("saveButton").textContent="Save Appointment";
+document.getElementById("cancelEdit").hidden=true;
+}
+
+document.getElementById("cancelEdit").onclick=resetForm;
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
