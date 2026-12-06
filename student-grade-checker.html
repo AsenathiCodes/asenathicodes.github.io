@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211725">
+<meta name="description" content="An interactive Student Grade Checker that calculates learner results and provides performance feedback.">
+<title>Student Grade Checker | AsenathiCodes</title>
+<style>
+:root {
+  --background: #fff5fa;
+  --pink: #f4b6d2;
+  --accent: #c65391;
+  --dark: #211725;
+  --muted: #766b76;
+  --white: #ffffff;
+  --border: #f0dce7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: var(--background);
+  color: var(--dark);
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 720px;
+  margin: 35px auto;
+}
+header { text-align: center; margin-bottom: 28px; }
+.brand {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 { font-size: clamp(28px, 6vw, 40px); margin: 12px 0; }
+.intro { color: var(--muted); line-height: 1.6; }
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(75, 35, 60, .06);
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+  outline-color: var(--accent);
+}
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #ad3e7c; }
+.result {
+  display: none;
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff0f7;
+  border: 1px solid var(--border);
+  line-height: 1.6;
+}
+.result h2 { margin-top: 0; }
+.grade {
+  font-size: 34px;
+  font-weight: bold;
+  color: var(--accent);
+}
+.error { color: #a32626; font-weight: bold; }
+.scale {
+  margin-top: 24px;
+  padding: 18px;
+  background: #fff9fc;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+.scale h3 { margin-top: 0; }
+footer {
+  text-align: center;
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<main class="container">
+<header>
+  <div class="brand">AsenathiCodes · Student Tools</div>
+  <h1>Student Grade Checker</h1>
+  <p class="intro">Enter a learner's mark to calculate the result category and receive helpful performance feedback.</p>
+</header>
+
+<section class="panel">
+  <h2>Check a student's result</h2>
+
+  <label for="student">Student name</label>
+  <input id="student" type="text" placeholder="Enter student name">
+
+  <label for="mark">Mark obtained (%)</label>
+  <input id="mark" type="number" min="0" max="100" step="0.1" placeholder="Enter a mark from 0 to 100">
+
+  <button type="button" onclick="checkGrade()">Check Result</button>
+
+  <div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="scale">
+  <h3>Grade reference</h3>
+  <div>80–100%: Excellent performance</div>
+  <div>70–79%: Very good performance</div>
+  <div>60–69%: Good performance</div>
+  <div>50–59%: Satisfactory performance</div>
+  <div>40–49%: Basic achievement</div>
+  <div>0–39%: Needs improvement</div>
+  <p><small>These are general demonstration ranges, not official school promotion requirements.</small></p>
+</section>
+
+<div style="text-align:center">
+  <a class="back" href="index.html">← Back to Portfolio</a>
+</div>
+
+<footer>Created by AsenathiCodes | Student Grade Checker</footer>
+</main>
+
+<script>
+function checkGrade() {
+  const name = document.getElementById("student").value.trim();
+  const markInput = document.getElementById("mark");
+  const result = document.getElementById("result");
+  const mark = Number(markInput.value);
+
+  result.style.display = "block";
+
+  if (!name || markInput.value.trim() === "" ||
+      !Number.isFinite(mark) || mark < 0 || mark > 100) {
+    result.innerHTML = '<p class="error">Please enter a student name and a valid mark between 0 and 100.</p>';
+    return;
+  }
+
+  let category, message, grade;
+
+  if (mark >= 80) {
+    grade = "A";
+    category = "Excellent";
+    message = "Outstanding work! Keep maintaining this strong performance.";
+  } else if (mark >= 70) {
+    grade = "B";
+    category = "Very Good";
+    message = "Very good achievement. Keep building on your progress.";
+  } else if (mark >= 60) {
+    grade = "C";
+    category = "Good";
+    message = "Good work. Continue practising to improve further.";
+  } else if (mark >= 50) {
+    grade = "D";
+    category = "Satisfactory";
+    message = "A satisfactory result. Keep working consistently.";
+  } else if (mark >= 40) {
+    grade = "E";
+    category = "Basic Achievement";
+    message = "You have reached the basic range. More practice can help.";
+  } else {
+    grade = "F";
+    category = "Needs Improvement";
+    message = "Keep learning and seek support with topics you find difficult.";
+  }
+
+  result.innerHTML = `
+    <h2>Student Result</h2>
+    <p><strong>Name:</strong> ${escapeHTML(name)}</p>
+    <p><strong>Mark:</strong> ${mark}%</p>
+    <p class="grade">${grade}</p>
+    <p><strong>Category:</strong> ${category}</p>
+    <p>${message}</p>
+  `;
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+</script>
+</body>
+</html>
