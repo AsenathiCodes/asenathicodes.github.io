@@ -1,168 +1,353 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Asenathi builds practical digital solutions for people and small businesses. Explore six useful software projects.">
-<title>Asenathi | Practical Digital Solutions</title>
-<style>
-:root {
-  --pink:#d95791;
-  --deep:#743653;
-  --pale:#fff0f6;
-  --white:#ffffff;
-  --text:#493440;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#fff8fb;
-  color:var(--text);
-  line-height:1.6;
-}
-header {
-  padding:22px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:white;
-  border-bottom:1px solid #f4dce8;
-}
-.logo {font-size:21px;font-weight:bold;color:var(--deep)}
-nav a {margin-left:18px;color:var(--deep);text-decoration:none;font-weight:bold}
-.hero {
-  padding:75px 8%;
-  text-align:center;
-  background:linear-gradient(135deg,#ffe5f0,#fff5fa);
-}
-.hero h1 {font-size:clamp(34px,7vw,55px);color:var(--deep);margin:0 0 12px}
-.hero h2 {font-size:24px;color:var(--pink);margin:0 0 15px}
-.hero p {max-width:650px;margin:0 auto 25px}
-.tag {
-  display:inline-block;background:white;color:var(--deep);
-  border:1px solid #f2c6da;border-radius:30px;padding:7px 16px;
-}
-section {padding:55px 7%}
-.section-heading{text-align:center;margin-bottom:30px}
-.section-heading h2{color:var(--deep);font-size:30px}
-.projects {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
-  gap:22px;max-width:1100px;margin:auto;
-}
-.project {
-  background:white;border:1px solid #f1d7e3;border-radius:18px;
-  padding:23px;box-shadow:0 5px 18px #7436530c;
-  display:flex;flex-direction:column;
-}
-.project-number {color:var(--pink);font-weight:bold;font-size:13px}
-.project h3 {color:var(--deep);margin:9px 0}
-.project p {margin-top:0}
-.project ul {padding-left:20px;font-size:14px}
-.project a {
-  display:inline-block;margin-top:auto;padding:11px 15px;
-  background:var(--pink);color:white;text-decoration:none;
-  border-radius:9px;text-align:center;font-weight:bold;
-}
-.project a:hover {background:var(--deep)}
-.about {
-  background:var(--pale);text-align:center;
-}
-.about p {max-width:650px;margin:auto}
-footer {
-  padding:25px;text-align:center;background:var(--deep);color:white;
-}
-@media(max-width:600px) {
-  header {flex-direction:column;gap:10px}
-  nav a {margin:0 8px}
-  .hero {padding:55px 6%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211725">
+  <meta name="description" content="Asenathi builds practical Python and digital tools for everyday problems and small-business workflows. Explore a growing portfolio of useful projects.">
+  <title>Asenathi | Small tools. Practical thinking.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#211725; --panel:#2b2030; --panel2:#342638; --text:#fff7fc;
+      --muted:#c4b4c6; --pink:#f0a5d1; --pink2:#f7c6e2; --line:rgba(255,255,255,.13);
+      --green:#a9e4c6; --blue:#afcbf7; --orange:#f4c29c; --lilac:#d5b8f4;
+      --mono:'DM Mono',monospace; --sans:'DM Sans',sans-serif; --display:'Manrope',sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .skip{position:absolute;left:-999px;top:10px;background:white;color:#211725;padding:10px;z-index:100}
+    .skip:focus{left:10px}
+    .header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1160px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(33,23,37,.94);backdrop-filter:blur(16px);z-index:20}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.03em}
+    .brand-mark{width:36px;height:36px;border-radius:12px;background:var(--pink);color:#2a1c2c;display:grid;place-items:center;font:800 18px var(--display)}
+    .brand-muted{color:var(--muted);font-weight:500}
+    .nav{display:flex;align-items:center;gap:29px;color:#e0d4e2;font-size:13px}
+    .nav a:hover,.quiet-link:hover{color:var(--pink)}
+    .nav .nav-cta{padding:9px 14px;border:1px solid #795b75;border-radius:9px}
+    .menu{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+    .hero{min-height:570px;padding:80px 0 65px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+    .eyebrow{font:500 10px var(--mono);letter-spacing:.15em;color:var(--pink);margin:0 0 18px}
+    .status{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:8px;box-shadow:0 0 0 4px #a9e4c61a}
+    h1,h2{font-family:var(--display);letter-spacing:-.065em;line-height:1.08;font-weight:750}
+    h1{font-size:clamp(48px,6.2vw,76px);margin:0 0 23px}
+    h1 span,h2 span{color:var(--pink)}
+    .hero-text{max-width:520px;color:#d0c3d2;font-size:16px;line-height:1.85;margin:0}
+    .hero-actions{display:flex;align-items:center;gap:23px;margin-top:28px}
+    .button{display:inline-flex;align-items:center;gap:17px;padding:13px 17px;border-radius:9px;font-weight:700;font-size:13px}
+    .primary{background:var(--pink);color:#2a1c2c;box-shadow:0 8px 28px #f0a5d11c}
+    .primary:hover{background:var(--pink2);transform:translateY(-1px)}
+    .quiet-link{font-size:13px;color:#eee3ef}
+    .proof{display:flex;gap:28px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+    .proof div{display:flex;flex-direction:column;gap:1px}
+    .proof strong{font:700 23px var(--display);color:var(--pink)}
+    .proof span{font-size:10px;color:var(--muted);max-width:105px;line-height:1.5}
+    .hero-art{position:relative;min-height:370px;display:grid;place-items:center}
+    .glow{position:absolute;width:290px;height:290px;border-radius:50%;background:#c779ad25;filter:blur(55px)}
+    .code-card{position:relative;z-index:1;width:min(100%,420px);border:1px solid #59465b;border-radius:16px;background:#2a2030;box-shadow:0 26px 70px #100b13;overflow:hidden;transform:rotate(1deg)}
+    .code-top{height:48px;background:#35283a;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 16px}
+    .code-top i{width:8px;height:8px;border-radius:50%;background:#8c778f}
+    .code-top i:first-child{background:#e8a6c4}.code-top i:nth-child(2){background:#edce94}.code-top i:nth-child(3){background:#a9dfbd}
+    .code-top small{font:10px var(--mono);color:#b9a9bd;margin-left:auto}
+    .code-lines{padding:24px 20px 18px;font:11px/2.55 var(--mono);color:#eee2ef}
+    .code-lines p{margin:0;white-space:nowrap}
+    .code-lines em{font-style:normal;color:#a9e4c6}.code-lines b{color:#d7b6f3;font-weight:500}.code-lines mark{background:none;color:var(--pink)}
+    .code-lines .line-no{display:inline-block;width:25px;color:#88798d}
+    .code-footer{border-top:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:12px 17px;font-size:10px;color:#c3b4c7}
+    .py{width:22px;height:22px;border-radius:7px;background:#d8b9f2;color:#2b2030;display:grid;place-items:center;font:700 9px var(--mono)}
+    .check{margin-left:auto;color:var(--green);font-size:15px}
+    .float-note{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #59465b;border-radius:11px;background:#35283a;box-shadow:0 10px 28px #100b13}
+    .float-note b,.float-note small{display:block}.float-note b{font-size:10px}.float-note small{font-size:9px;color:var(--muted);margin-top:2px}
+    .float-icon{width:27px;height:27px;border-radius:8px;background:#2d5948;color:var(--green);display:grid;place-items:center}
+    .float-icon.pink{background:#55334d;color:var(--pink)}
+    .note-top{top:24px;right:-5px}.note-bottom{bottom:22px;left:-8px}
+    .ticker{overflow:hidden;border-block:1px solid var(--line);background:#291e2d}
+    .ticker-inner{width:max-content;display:flex;align-items:center;gap:31px;padding:15px 0;animation:slide 34s linear infinite;font:10px var(--mono);letter-spacing:.14em;color:#cbbdce}
+    .ticker b{color:var(--pink);font-size:15px}
+    @keyframes slide{to{transform:translateX(-30%)}}
+    .projects-section{padding:88px 0 100px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:34px}
+    .section-heading h2,.skills h2,.about-copy h2{font-size:clamp(37px,5vw,54px);margin:0}
+    .section-intro{max-width:390px;color:var(--muted);font-size:13px;margin:0 0 4px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+    .filter{border:1px solid var(--line);background:transparent;color:#d0c3d3;border-radius:8px;padding:8px 13px;font-size:11px;cursor:pointer}
+    .filter span{font:9px var(--mono);color:var(--pink);margin-left:6px}
+    .filter:hover,.filter.active{background:#493247;border-color:#805e7b;color:white}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{padding:18px;border:1px solid var(--line);background:linear-gradient(145deg,#2c2131,#251b2a);border-radius:15px;min-width:0;transition:transform .2s,border-color .2s;display:flex;flex-direction:column}
+    .card:hover{transform:translateY(-4px);border-color:#886681}
+    .card[hidden]{display:none}
+    .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .number{font:9px var(--mono);letter-spacing:.1em;color:#b8a8bd}
+    .symbol{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;font:700 16px var(--display)}
+    .lilac{color:var(--lilac);background:#40314f}.green{color:var(--green);background:#294238}.orange{color:var(--orange);background:#493629}.blue{color:var(--blue);background:#2c3a50}.pink{color:var(--pink);background:#503047}
+    .visual{height:142px;border:1px solid #ffffff12;background:#211825;border-radius:11px;margin-bottom:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+    .card h3{font:700 16px/1.35 var(--display);letter-spacing:-.035em;margin:0 0 8px}
+    .card>p{font-size:11px;color:var(--muted);line-height:1.7;min-height:38px;margin:0 0 13px}
+    .features{list-style:none;padding:0;margin:0 0 15px;display:grid;gap:6px}
+    .features li{font-size:10px;color:#d8cdda;display:flex;gap:7px;line-height:1.5}
+    .features li:before{content:'✓';color:var(--green);font-weight:700}
+    .tags{display:flex;flex-wrap:wrap;gap:5px;padding-top:12px;border-top:1px solid var(--line);margin-top:auto}
+    .tags span{font:8px var(--mono);color:#c9b9ce;background:#382b3c;padding:5px 6px;border-radius:5px}
+    .card-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;font-size:11px;font-weight:700;color:var(--pink)}
+    .card-link:hover{color:var(--pink2)}
+    /* Original project preview illustrations */
+    .number-display{display:flex;align-items:center;gap:15px;font:22px var(--mono);color:#95859b}
+    .number-active{font:700 33px var(--display);color:var(--pink);background:#3d2b40;border:1px solid #76516f;border-radius:12px;padding:3px 15px}
+    .number-pills{position:absolute;bottom:15px;display:flex;gap:5px}.number-pills span{font:8px var(--mono);color:#d2c4d7;border:1px solid #514057;padding:4px 6px;border-radius:5px}
+    .receipt{width:78%;font-size:9px;color:#c5b7c9}.receipt-row{display:flex;justify-content:space-between;margin:7px 0}.receipt-row b{font:10px var(--mono);color:#f7edf8}.receipt-line{border-top:1px dashed #67536a;margin:10px 0}.receipt-total b{color:var(--green)}.receipt-status{display:inline-block;background:#294238;color:var(--green);padding:4px 7px;border-radius:5px}
+    .grade-ring{width:86px;height:86px;border:5px solid #674b3b;border-right-color:var(--orange);border-bottom-color:var(--orange);border-radius:50%;display:grid;place-items:center;font:700 23px var(--display);color:var(--orange)}
+    .grade-side{margin-left:16px;width:105px;font-size:8px;color:#bba9b6}.grade-bar{height:5px;background:#4a382f;border-radius:9px;margin:9px 0}.grade-bar i{display:block;width:78%;height:100%;background:var(--orange);border-radius:9px}
+    .bars{display:flex;align-items:end;gap:8px;height:68px;width:72%;border-bottom:1px solid #59465b}.bars i{flex:1;background:linear-gradient(#efa9d1,#865a8a);border-radius:4px 4px 0 0}
+    .budget-preview{display:flex;align-items:center;gap:18px}.budget-preview strong{display:block;font:700 20px var(--display)}.budget-preview small{font:8px var(--mono);color:#b9a8bd}.budget-orbit{width:66px;height:66px;border:1px solid #805c78;border-radius:50%;display:grid;place-items:center;color:var(--pink);font:700 20px var(--display);position:relative}.budget-orbit:after{content:"";position:absolute;inset:8px -5px;border:1px solid #59405b;border-radius:50%;transform:rotate(40deg)}
+    .reading-preview{width:78%}.reading-head{display:flex;justify-content:space-between;font:8px var(--mono);color:#cdbed0}.reading-count{font:700 24px var(--display);margin:10px 0 6px}.reading-track,.mini-track{height:7px;background:#48364a;border-radius:9px;overflow:hidden}.reading-track i{display:block;width:40%;height:100%;background:var(--pink)}
+    /* Six new business project illustrations */
+    .inventory{width:78%;display:grid;gap:9px}.inventory-row{display:grid;grid-template-columns:1fr 1.5fr 28px;gap:8px;align-items:center;font:8px var(--mono);color:#d9cbdc}.mini-track i{display:block;height:100%;border-radius:9px;background:var(--green)}.inventory-row:nth-child(2) .mini-track i{width:72%}.inventory-row:nth-child(3) .mini-track i{width:38%;background:var(--orange)}.inventory-row:nth-child(4) .mini-track i{width:88%;background:var(--pink)}
+    .invoice{width:68%;background:#f8edf5;color:#493548;border-radius:5px;padding:12px 14px;box-shadow:0 8px 18px #100b13}.invoice-top{display:flex;justify-content:space-between;font:700 9px var(--display);margin-bottom:9px}.invoice small{font:7px var(--mono);color:#8b7186}.invoice-line{height:4px;background:#e5cddd;margin:6px 0;border-radius:4px}.invoice-total{display:flex;justify-content:space-between;border-top:1px solid #d7bbcf;padding-top:7px;margin-top:8px;font:700 9px var(--mono)}
+    .customer{width:78%;display:grid;gap:7px}.customer-row{display:flex;align-items:center;gap:8px;background:#302436;border:1px solid #514052;border-radius:7px;padding:7px 9px}.avatar{width:21px;height:21px;border-radius:50%;background:#654765;color:#f5c8e2;display:grid;place-items:center;font:700 8px var(--mono)}.customer-lines{flex:1}.customer-lines i{display:block;height:4px;background:#8c7a91;border-radius:5px;width:70%;margin:3px 0}.customer-lines i+ i{width:43%;background:#5e4d63}.customer-status{font:7px var(--mono);color:var(--green)}
+    .calendar{width:76%;background:#302436;border:1px solid #57415a;border-radius:9px;overflow:hidden}.calendar-head{padding:7px 10px;background:#493247;display:flex;justify-content:space-between;font:8px var(--mono);color:#f3d5e8}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:9px}.calendar-grid i{font:8px var(--mono);font-style:normal;text-align:center;padding:4px 0;color:#cbbdce}.calendar-grid i:nth-child(12),.calendar-grid i:nth-child(18),.calendar-grid i:nth-child(24){background:#754b6c;color:white;border-radius:4px}
+    .sales{width:78%;display:flex;align-items:end;gap:10px;height:85px;border-bottom:1px solid #59465b;padding:0 8px}.sales i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(#f0a5d1,#885b91)}.sales i:nth-child(1){height:35%}.sales i:nth-child(2){height:57%}.sales i:nth-child(3){height:45%}.sales i:nth-child(4){height:78%}.sales i:nth-child(5){height:65%}.sales i:nth-child(6){height:94%}
+    .operations{width:76%;display:grid;gap:8px}.task{display:flex;align-items:center;gap:8px;background:#302436;border:1px solid #514052;border-radius:7px;padding:7px 9px;font-size:8px;color:#e4d8e6}.task-check{width:13px;height:13px;border:1px solid #8b718a;border-radius:4px}.task.done .task-check{background:var(--green);border-color:var(--green);color:#26362e}.task.done .task-check:after{content:'✓';display:block;text-align:center;font-size:9px;color:#26362e}.task small{margin-left:auto;color:var(--pink);font:7px var(--mono)}
+    .skills{background:#2a2030;border-block:1px solid var(--line);padding:75px 0}
+    .skills-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:75px;align-items:center}
+    .skills-copy{font-size:13px;color:var(--muted);max-width:340px;margin:20px 0 0;line-height:1.85}
+    .skill-list{border-top:1px solid var(--line)}.skill-row{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+    .skill-icon{width:35px;height:35px;border-radius:9px;background:#413047;color:var(--pink);display:grid;place-items:center;font:12px var(--mono)}
+    .skill-row b,.skill-row small{display:block}.skill-row b{font-size:12px}.skill-row small{font-size:10px;color:var(--muted);margin-top:2px}.skill-state{font:8px var(--mono);color:var(--green)}
+    .about{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;align-items:center;padding:90px 0}
+    .about-mark{width:190px;height:190px;border:1px solid #76516f;border-radius:48% 52% 58% 42%;display:grid;place-items:center;position:relative;justify-self:center;background:radial-gradient(circle at 50% 45%,#493047,#2a2030 70%)}
+    .about-mark span{font:800 88px var(--display);color:var(--pink);letter-spacing:-.1em}.about-mark i{position:absolute;right:16px;top:22px;color:var(--green);font-style:normal;font-size:23px}
+    .about-copy h2{margin-bottom:19px}.about-copy>p:not(.eyebrow){font-size:13px;color:var(--muted);max-width:630px;line-height:1.9}
+    .values{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.values span{font:9px var(--mono);border:1px solid #604960;border-radius:7px;padding:6px 9px;color:#e1d2e3}
+    .contact{background:#302334;border-block:1px solid #5b4258;padding:68px 0}.contact-inner{display:grid;grid-template-columns:1fr .8fr;gap:65px;align-items:center}.contact h2{font-size:clamp(38px,5vw,55px);margin:0}.contact-copy{color:#d0c0d2;font-size:13px;max-width:430px;margin:17px 0 0;line-height:1.8}
+    .contact-panel{background:#241a29;border:1px solid #694c65;border-radius:14px;padding:22px}.contact-panel h3{font:700 17px var(--display);margin:0 0 8px}.contact-panel p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}.contact-panel a{display:inline-block;margin-top:15px;color:var(--pink);font-size:11px;font-weight:700}
+    footer{padding:23px 0 15px}.footer-top,.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px}.footer-top{padding-bottom:17px;border-bottom:1px solid var(--line)}.footer-top p{font-size:10px;color:var(--muted);margin:0}.footer-top a{font-size:11px;color:#e1d2e3}.footer-bottom{padding-top:13px;font:9px var(--mono);color:#9b8ba0}
+    @media(max-width:980px){.hero{gap:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-inner{gap:40px}.about{gap:35px}.contact-inner{gap:35px}}
+    @media(max-width:700px){.wrap{width:calc(100% - 36px)}.header{height:68px;padding-inline:18px}.menu{display:block;font-size:11px}.nav{display:none;position:absolute;top:67px;left:0;right:0;background:#2a2030;border-bottom:1px solid var(--line);padding:16px 20px;flex-direction:column;align-items:stretch;gap:12px}.nav.open{display:flex}.nav a{padding:6px}.nav-cta{text-align:center}.hero{grid-template-columns:1fr;gap:15px;padding:58px 0 45px}.hero-art{min-height:310px}.code-card{width:90%}.note-top{right:0;top:0}.note-bottom{left:0;bottom:0}.float-note{padding:8px 10px}.proof{gap:17px;margin-top:35px}.proof span{max-width:88px}.ticker-inner{gap:22px}.projects-section{padding:65px 0 75px}.section-heading{display:block}.section-intro{margin-top:16px}.grid{grid-template-columns:1fr;gap:13px}.card{padding:17px}.visual{height:150px}.card>p{min-height:0}.skills{padding:60px 0}.skills-inner{grid-template-columns:1fr;gap:28px}.skill-row{grid-template-columns:36px 1fr}.skill-state{grid-column:2;margin-top:-5px}.about{grid-template-columns:1fr;gap:30px;padding:65px 0}.about-mark{width:150px;height:150px}.about-mark span{font-size:70px}.contact{padding:58px 0}.contact-inner{grid-template-columns:1fr;gap:25px}.contact-panel{padding:19px}.footer-top{flex-wrap:wrap}.footer-top p{flex-basis:100%;order:3}.footer-bottom{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-<header>
-  <div class="logo">AsenathiCodes</div>
-  <nav>
-    <a href="#projects">Projects</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="brand" href="#home"><span class="brand-mark">A.</span><span>Asenathi<span class="brand-muted"> / Portfolio</span></span></a>
+    <button class="menu" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu ☰</button>
+    <nav class="nav" id="siteNav" aria-label="Main navigation">
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<main>
-<section class="hero">
-  <h1>Hello, I'm Asenathi.</h1>
-  <h2>I build practical digital solutions.</h2>
-  <p>I'm a Python developer focused on creating useful applications that solve everyday problems and help people and small businesses work smarter.</p>
-  <span class="tag">6 practical software projects</span>
-</section>
+  <main id="main">
+    <section class="hero wrap" id="home">
+      <div>
+        <p class="eyebrow"><span class="status"></span>PYTHON DEVELOPER IN TRAINING</p>
+        <h1>Small tools.<br><span>Practical thinking.</span></h1>
+        <p class="hero-text">I'm Asenathi. I build practical digital tools that turn everyday challenges into clearer, simpler workflows—from useful personal tools to organised solutions for small businesses.</p>
+        <div class="hero-actions"><a class="button primary" href="#projects">Explore my projects <span>↘</span></a><a class="quiet-link" href="#about">A little about me →</a></div>
+        <div class="proof"><div><strong>12</strong><span>practical projects in the portfolio</span></div><div><strong>6</strong><span>business-focused solutions</span></div><div><strong>1</strong><span>continuous learning journey</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative Python code illustration">
+        <div class="glow"></div>
+        <div class="code-card">
+          <div class="code-top"><i></i><i></i><i></i><small>everyday_tools.py</small></div>
+          <div class="code-lines">
+            <p><span class="line-no">01</span><b>def</b> <em>build_solutions</em>():</p>
+            <p><span class="line-no">02</span>&nbsp;&nbsp;ideas = [<mark>"think"</mark>,</p>
+            <p><span class="line-no">03</span>&nbsp;&nbsp;&nbsp;&nbsp;<mark>"create"</mark>, <mark>"improve"</mark>]</p>
+            <p><span class="line-no">04</span>&nbsp;&nbsp;<b>return</b> useful_tools</p>
+            <p><span class="line-no">05</span></p>
+            <p><span class="line-no">06</span><span style="color:#a99aaf"># Learn. Build. Keep improving.</span></p>
+            <p><span class="line-no">07</span><b style="color:var(--pink)">▌</b></p>
+          </div>
+          <div class="code-footer"><span class="py">Py</span><span>Built one step at a time</span><span class="check">✓</span></div>
+        </div>
+        <div class="float-note note-top"><span class="float-icon">✦</span><span><b>Learning by building</b><small>Practice with a purpose</small></span></div>
+        <div class="float-note note-bottom"><span class="float-icon pink">↗</span><span><b>Progress, not perfection</b><small>Always improving</small></span></div>
+      </div>
+    </section>
 
-<section id="projects">
-  <div class="section-heading">
-    <h2>Explore My Projects</h2>
-    <p>Practical tools designed to make everyday work easier.</p>
-  </div>
-  <div class="projects">
+    <div class="ticker" aria-label="Portfolio focus"><div class="ticker-inner"><span>PYTHON</span><b>✳</b><span>PROBLEM SOLVING</span><b>✳</b><span>EVERYDAY TOOLS</span><b>✳</b><span>BUSINESS WORKFLOWS</span><b>✳</b><span>CONTINUOUS LEARNING</span><b>✳</b><span>PYTHON</span><b>✳</b><span>PROBLEM SOLVING</span></div></div>
 
-    <article class="project">
-      <span class="project-number">PROJECT 01</span>
-      <h3>Smart Inventory Manager</h3>
-      <p>Keep track of products and stock in one organised place.</p>
-      <ul><li>Record products</li><li>Monitor stock levels</li><li>Identify low stock</li></ul>
-      <a href="smart-inventory-manager.html">View Project</a>
-    </article>
+    <section class="projects-section wrap" id="projects">
+      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK / 01—12</p><h2>Projects I've <span>built.</span></h2></div><p class="section-intro">A growing collection of practical projects, each shaped around a clear purpose: solving problems, organising information and making everyday work easier.</p></div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter active" data-filter="all" aria-pressed="true">All projects <span>12</span></button>
+        <button class="filter" data-filter="numbers" aria-pressed="false">Numbers</button>
+        <button class="filter" data-filter="school" aria-pressed="false">School & learning</button>
+        <button class="filter" data-filter="money" aria-pressed="false">Money</button>
+        <button class="filter" data-filter="business" aria-pressed="false">Business tools</button>
+      </div>
 
-    <article class="project">
-      <span class="project-number">PROJECT 02</span>
-      <h3>Invoice and Quotation Manager</h3>
-      <p>Prepare clear quotations and keep track of customer invoices.</p>
-      <ul><li>Create quotations</li><li>Calculate totals</li><li>Record payments</li></ul>
-      <a href="invoice-quotation-manager.html">View Project</a>
-    </article>
+      <div class="grid">
+        <article class="card" data-category="numbers">
+          <div class="card-top"><span class="number">PROJECT 01</span><span class="symbol lilac">±</span></div>
+          <div class="visual" style="flex-direction:column"><div class="number-display"><span>−</span><span class="number-active">0</span><span>+</span></div><div class="number-pills"><span>positive</span><span>negative</span><span>zero</span></div></div>
+          <h3>Number Information Checker</h3><p>Checks a number and reports useful details about it in one place.</p>
+          <ul class="features"><li>Identifies positive, negative or zero</li><li>Checks even or odd</li><li>Tests divisibility by 3, 5 and 10</li></ul>
+          <div class="tags"><span>Conditionals</span><span>Operators</span><span>Logic</span></div>
+          <a class="card-link" href="number-information-checker.html">View project details →</a>
+        </article>
 
-    <article class="project">
-      <span class="project-number">PROJECT 03</span>
-      <h3>Customer Management System</h3>
-      <p>Keep customer information and follow-ups organised.</p>
-      <ul><li>Save customer records</li><li>Track enquiries</li><li>Manage follow-ups</li></ul>
-      <a href="customer-management-system.html">View Project</a>
-    </article>
+        <article class="card" data-category="money">
+          <div class="card-top"><span class="number">PROJECT 02</span><span class="symbol green">R</span></div>
+          <div class="visual"><div class="receipt"><div class="receipt-row"><span>Item total</span><b>R240.00</b></div><div class="receipt-row"><span>Discount</span><b>− R20.00</b></div><div class="receipt-line"></div><div class="receipt-row receipt-total"><span>Final price</span><b>R220.00</b></div><span class="receipt-status">✓ Within budget</span></div></div>
+          <h3>Simple Expense Checker</h3><p>Works out the cost of a purchase and checks whether it fits a budget.</p>
+          <ul class="features"><li>Calculates quantity and total cost</li><li>Includes discount calculations</li><li>Checks affordability</li></ul>
+          <div class="tags"><span>Arithmetic</span><span>Budgeting</span><span>Conditions</span></div>
+          <a class="card-link" href="simple-expense-checker.html">Try the interactive demo →</a>
+        </article>
 
-    <article class="project">
-      <span class="project-number">PROJECT 04</span>
-      <h3>Appointment Booking Manager</h3>
-      <p>Organise appointments and manage booking schedules.</p>
-      <ul><li>Record appointments</li><li>Check availability</li><li>Manage bookings</li></ul>
-      <a href="appointment-booking-manager.html">View Project</a>
-    </article>
+        <article class="card" data-category="school">
+          <div class="card-top"><span class="number">PROJECT 03</span><span class="symbol orange">★</span></div>
+          <div class="visual"><div class="grade-ring">78%</div><div class="grade-side">EXAMPLE MARK<div class="grade-bar"><i></i></div>GOOD RESULT</div></div>
+          <h3>Student Grade Checker</h3><p>Uses mark ranges to return a result category and a helpful message.</p>
+          <ul class="features"><li>Classifies marks into result bands</li><li>Distinguishes result levels</li><li>Practises ordered conditions</li></ul>
+          <div class="tags"><span>Conditionals</span><span>Input</span><span>Decision logic</span></div>
+        </article>
 
-    <article class="project">
-      <span class="project-number">PROJECT 05</span>
-      <h3>Sales and Profit Analyzer</h3>
-      <p>Understand sales, costs and business performance.</p>
-      <ul><li>Record sales</li><li>Calculate costs and profit</li><li>View summaries</li></ul>
-      <a href="sales-profit-analyzer.html">View Project</a>
-    </article>
+        <article class="card" data-category="money">
+          <div class="card-top"><span class="number">PROJECT 04</span><span class="symbol blue">↗</span></div>
+          <div class="visual" style="flex-direction:column;gap:8px"><div style="width:78%;display:flex;justify-content:space-between;font:8px var(--mono);color:#c4b4c6"><span>EXPENSE SUMMARY</span><span>•••</span></div><div style="width:78%;font:700 21px var(--display)">R485.50</div><div class="bars"><i style="height:42%"></i><i style="height:67%"></i><i style="height:50%"></i><i style="height:88%"></i><i style="height:59%"></i><i style="height:100%"></i><i style="height:72%"></i></div></div>
+          <h3>Expense Tracker</h3><p>Records multiple expenses and summarises spending as entries are added.</p>
+          <ul class="features"><li>Adds repeated expense amounts</li><li>Counts recorded expenses</li><li>Calculates average spending</li></ul>
+          <div class="tags"><span>Loops</span><span>Totals</span><span>Averages</span></div>
+        </article>
 
-    <article class="project">
-      <span class="project-number">PROJECT 06</span>
-      <h3>Business Operations Manager</h3>
-      <p>Keep daily tasks and business activities organised.</p>
-      <ul><li>Create tasks</li><li>Track deadlines</li><li>Monitor progress</li></ul>
-      <a href="business-operations-manager.html">View Project</a>
-    </article>
+        <article class="card" data-category="money">
+          <div class="card-top"><span class="number">PROJECT 05</span><span class="symbol pink">◎</span></div>
+          <div class="visual"><div class="budget-preview"><div><small>REMAINING BUDGET</small><strong>R1,250.00</strong><div class="mini-track" style="width:125px;margin-top:9px"><i style="width:63%;background:var(--pink)"></i></div><small>Illustrative values</small></div><div class="budget-orbit">R</div></div></div>
+          <h3>Personal Budget Manager</h3><p>Tracks spending and shows where a personal budget stands.</p>
+          <ul class="features"><li>Records expenses by category</li><li>Shows totals and averages</li><li>Calculates remaining money</li></ul>
+          <div class="tags"><span>Loops</span><span>Lists</span><span>Budget logic</span></div>
+        </article>
 
-  </div>
-</section>
+        <article class="card" data-category="school">
+          <div class="card-top"><span class="number">PROJECT 06</span><span class="symbol pink">↗</span></div>
+          <div class="visual"><div class="reading-preview"><div class="reading-head"><span>READING PROGRESS</span><span>40%</span></div><div class="reading-count">80 / 200 pages</div><div class="reading-track"><i></i></div></div></div>
+          <h3>Reading Progress Tracker</h3><p>Tracks reading progress and helps keep a simple record of pages completed.</p>
+          <ul class="features"><li>Records reading progress</li><li>Calculates completion</li><li>Displays pages remaining</li></ul>
+          <div class="tags"><span>Calculations</span><span>Progress</span><span>Tracking</span></div>
+          <a class="card-link" href="reading-progress-tracker.html">View project details →</a>
+        </article>
 
-<section class="about" id="about">
-  <div class="section-heading"><h2>About My Work</h2></div>
-  <p>I enjoy using technology and problem-solving to build practical tools. My focus is on making everyday tasks simpler, clearer and more organised.</p>
-</section>
-</main>
+        <article class="card" data-category="business">
+          <div class="card-top"><span class="number">PROJECT 07</span><span class="symbol green">▤</span></div>
+          <div class="visual"><div class="inventory"><div class="inventory-row"><span>Product A</span><div class="mini-track"><i style="width:82%"></i></div><span>82</span></div><div class="inventory-row"><span>Product B</span><div class="mini-track"><i></i></div><span>72</span></div><div class="inventory-row"><span>Product C</span><div class="mini-track"><i></i></div><span>12</span></div><div class="inventory-row"><span>Product D</span><div class="mini-track"><i></i></div><span>88</span></div></div></div>
+          <h3>Smart Inventory Manager</h3><p>Keeps product records and stock levels organised in one place.</p>
+          <ul class="features"><li>Records products and quantities</li><li>Monitors available stock</li><li>Highlights low-stock items</li></ul>
+          <div class="tags"><span>Inventory</span><span>Stock control</span><span>Records</span></div>
+          <a class="card-link" href="smart-inventory-manager.html">View project details →</a>
+        </article>
 
-<footer>
-  <p>© 2026 AsenathiCodes · Built with purpose.</p>
-</footer>
+        <article class="card" data-category="business">
+          <div class="card-top"><span class="number">PROJECT 08</span><span class="symbol lilac">▧</span></div>
+          <div class="visual"><div class="invoice"><div class="invoice-top"><span>INVOICE / QUOTE</span><span>№ 0042</span></div><small>CLIENT DETAILS</small><div class="invoice-line" style="width:78%"></div><div class="invoice-line" style="width:55%"></div><div class="invoice-line" style="width:90%"></div><div class="invoice-total"><span>TOTAL</span><span>R 2,450.00</span></div></div></div>
+          <h3>Invoice and Quotation Manager</h3><p>Prepares clear quotations and helps organise customer invoices.</p>
+          <ul class="features"><li>Creates quotations</li><li>Calculates item totals</li><li>Records payment information</li></ul>
+          <div class="tags"><span>Invoices</span><span>Quotations</span><span>Calculations</span></div>
+          <a class="card-link" href="invoice-quotation-manager.html">View project details →</a>
+        </article>
+
+        <article class="card" data-category="business">
+          <div class="card-top"><span class="number">PROJECT 09</span><span class="symbol blue">◎</span></div>
+          <div class="visual"><div class="customer"><div class="customer-row"><span class="avatar">AM</span><span class="customer-lines"><i></i><i></i></span><span class="customer-status">ACTIVE</span></div><div class="customer-row"><span class="avatar">KL</span><span class="customer-lines"><i></i><i></i></span><span class="customer-status">NEW</span></div><div class="customer-row"><span class="avatar">TN</span><span class="customer-lines"><i></i><i></i></span><span class="customer-status">FOLLOW-UP</span></div></div></div>
+          <h3>Customer Management System</h3><p>Keeps customer information, enquiries and follow-ups organised.</p>
+          <ul class="features"><li>Saves customer records</li><li>Tracks enquiries</li><li>Organises follow-ups</li></ul>
+          <div class="tags"><span>Customer records</span><span>Organisation</span><span>Follow-ups</span></div>
+          <a class="card-link" href="customer-management-system.html">View project details →</a>
+        </article>
+
+        <article class="card" data-category="business">
+          <div class="card-top"><span class="number">PROJECT 10</span><span class="symbol orange">▦</span></div>
+          <div class="visual"><div class="calendar"><div class="calendar-head"><span>BOOKING CALENDAR</span><span>JUNE</span></div><div class="calendar-grid"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i></div></div></div>
+          <h3>Appointment Booking Manager</h3><p>Organises appointments and makes booking schedules easier to manage.</p>
+          <ul class="features"><li>Records appointments</li><li>Checks availability</li><li>Manages bookings</li></ul>
+          <div class="tags"><span>Scheduling</span><span>Appointments</span><span>Time management</span></div>
+          <a class="card-link" href="appointment-booking-manager.html">View project details →</a>
+        </article>
+
+        <article class="card" data-category="business">
+          <div class="card-top"><span class="number">PROJECT 11</span><span class="symbol green">↗</span></div>
+          <div class="visual"><div class="sales"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <h3>Sales and Profit Analyzer</h3><p>Turns sales and cost records into a clearer view of business performance.</p>
+          <ul class="features"><li>Records sales</li><li>Calculates costs and profit</li><li>Displays useful summaries</li></ul>
+          <div class="tags"><span>Sales</span><span>Profit</span><span>Analysis</span></div>
+          <a class="card-link" href="sales-profit-analyzer.html">View project details →</a>
+        </article>
+
+        <article class="card" data-category="business">
+          <div class="card-top"><span class="number">PROJECT 12</span><span class="symbol pink">✓</span></div>
+          <div class="visual"><div class="operations"><div class="task done"><span class="task-check"></span><span>Review daily tasks</span><small>DONE</small></div><div class="task"><span class="task-check"></span><span>Prepare customer orders</span><small>IN PROGRESS</small></div><div class="task"><span class="task-check"></span><span>Check weekly schedule</span><small>UP NEXT</small></div></div></div>
+          <h3>Business Operations Manager</h3><p>Brings daily tasks and business activities into one organised workflow.</p>
+          <ul class="features"><li>Creates and organises tasks</li><li>Tracks deadlines</li><li>Monitors progress</li></ul>
+          <div class="tags"><span>Task management</span><span>Organisation</span><span>Workflow</span></div>
+          <a class="card-link" href="business-operations-manager.html">View project details →</a>
+        </article>
+      </div>
+      <p class="section-intro" style="margin-top:22px;max-width:none">Each project preview uses illustrative sample information. Open a project to explore its own details and features.</p>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap skills-inner">
+        <div><p class="eyebrow">WHAT I'M DEVELOPING</p><h2>Skills behind<br><span>the projects.</span></h2><p class="skills-copy">Every project is an opportunity to practise structured thinking, turn an idea into a working tool and improve the way information is handled.</p></div>
+        <div class="skill-list">
+          <div class="skill-row"><span class="skill-icon">Py</span><span><b>Python programming</b><small>Building practical programs and application logic</small></span><span class="skill-state">GROWING</span></div>
+          <div class="skill-row"><span class="skill-icon">{ }</span><span><b>Problem-solving</b><small>Breaking everyday problems into clear steps</small></span><span class="skill-state">PRACTISING</span></div>
+          <div class="skill-row"><span class="skill-icon">UI</span><span><b>Web presentation</b><small>Creating clear, accessible project pages</small></span><span class="skill-state">IMPROVING</span></div>
+          <div class="skill-row"><span class="skill-icon">↗</span><span><b>Practical thinking</b><small>Designing around real tasks and useful workflows</small></span><span class="skill-state">BUILDING</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about">
+      <div class="about-mark"><span>A.</span><i>✦</i></div>
+      <div class="about-copy"><p class="eyebrow">THE PERSON BEHIND THE WORK</p><h2>Curiosity becomes<br><span>something useful.</span></h2><p>I enjoy using creativity, logic and problem-solving to turn ideas into practical tools. My work is shaped by patience, consistent improvement and the belief that even a small solution can make an everyday task easier.</p><div class="values"><span>CREATIVITY</span><span>PROBLEM-SOLVING</span><span>CONSISTENCY</span><span>CONTINUOUS LEARNING</span></div></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div><p class="eyebrow">EXPLORE THE WORK</p><h2>Good ideas start<br><span>with a problem.</span></h2><p class="contact-copy">Take a closer look at the projects and the practical thinking behind them. Each project page explains its purpose and what it is designed to do.</p></div>
+        <div class="contact-panel"><h3>See what each tool can do.</h3><p>Browse the project collection, open a project page and explore the features of each practical solution.</p><a href="#projects">Browse all projects ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-top"><a class="brand" href="#home"><span class="brand-mark">A.</span><span>Asenathi<span class="brand-muted"> / Portfolio</span></span></a><p>Small tools. Practical thinking.</p><a href="#home">Back to top ↑</a></div>
+    <div class="footer-bottom"><span>© 2026 AsenathiCodes</span><span>BUILT WITH PURPOSE.</span></div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const siteNav = document.getElementById('siteNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = siteNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    const filterButtons = document.querySelectorAll('.filter');
+    const projectCards = document.querySelectorAll('.card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        projectCards.forEach(card => {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        });
+      });
+    });
+  </script>
 </body>
 </html>
