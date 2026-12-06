@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker | AsenathiCodes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px 16px;background:#211725;color:#fff;font-family:Arial,sans-serif}
+main{max-width:650px;margin:auto}
+header{text-align:center;margin:25px 0 30px}
+h1{color:#f0a5d1;font-size:30px}
+p{color:#cbbdcd;line-height:1.6}
+.panel{background:#302336;border:1px solid #59445c;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;margin:13px 0 7px;color:#f0c9e1}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #806783;background:#211725;color:white;font-size:15px}
+button{padding:12px 17px;border:0;border-radius:9px;background:#c65391;color:white;font-weight:bold;cursor:pointer;margin-top:14px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#211725;padding:13px;border-radius:10px;text-align:center}
+.stat small{display:block;color:#cbbdcd;font-size:11px}
+.stat strong{display:block;margin-top:8px;color:#f0a5d1;font-size:18px}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #59445c;padding:12px 0}
+.entry button{margin:0;padding:8px 10px}
+#message{color:#f0a5d1;min-height:20px}
+footer{text-align:center;color:#a996ad;margin-top:30px;font-size:13px}
+@media(max-width:420px){.summary{grid-template-columns:1fr}.entry{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Expense Tracker</h1>
+<p>Record expenses, monitor your spending and understand your daily costs.</p>
+</header>
+
+<section class="panel">
+<h2>Add an expense</h2>
+<label for="expenseName">Expense name</label>
+<input id="expenseName" placeholder="e.g. Transport">
+<label for="expenseAmount">Amount (R)</label>
+<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 45.50">
+<label for="expenseCategory">Category</label>
+<select id="expenseCategory">
+<option>Food</option>
+<option>Transport</option>
+<option>School</option>
+<option>Shopping</option>
+<option>Other</option>
+</select>
+<button onclick="addExpense()">Add expense</button>
+<p id="message" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<h2>Spending summary</h2>
+<div class="summary">
+<div class="stat"><small>Total spent</small><strong id="total">R0.00</strong></div>
+<div class="stat"><small>Number of expenses</small><strong id="count">0</strong></div>
+<div class="stat"><small>Average expense</small><strong id="average">R0.00</strong></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Your expenses</h2>
+<div id="expenseList"><p>No expenses recorded yet.</p></div>
+<button onclick="clearExpenses()">Clear all expenses</button>
+</section>
+
+<p><a href="index.html" style="color:#f0a5d1">← Back to Portfolio</a></p>
+<footer>Created by AsenathiCodes</footer>
+</main>
+
+<script>
+let expenses = [];
+
+function money(amount) {
+  return "R" + amount.toFixed(2);
+}
+
+function addExpense() {
+  const name = document.getElementById("expenseName").value.trim();
+  const amount = Number(document.getElementById("expenseAmount").value);
+  const category = document.getElementById("expenseCategory").value;
+  const message = document.getElementById("message");
+
+  if (!name || !Number.isFinite(amount) || amount <= 0) {
+    message.textContent = "Enter an expense name and a valid amount.";
+    return;
+  }
+
+  expenses.push({name, amount, category});
+  document.getElementById("expenseName").value = "";
+  document.getElementById("expenseAmount").value = "";
+  message.textContent = "Expense added successfully.";
+  updateDisplay();
+}
+
+function removeExpense(index) {
+  expenses.splice(index, 1);
+  updateDisplay();
+}
+
+function clearExpenses() {
+  expenses = [];
+  document.getElementById("message").textContent = "All expenses cleared.";
+  updateDisplay();
+}
+
+function updateDisplay() {
+  const total = expenses.reduce((sum, item) => sum + item.amount, 0);
+  const count = expenses.length;
+  const average = count ? total / count : 0;
+
+  document.getElementById("total").textContent = money(total);
+  document.getElementById("count").textContent = count;
+  document.getElementById("average").textContent = money(average);
+
+  const list = document.getElementById("expenseList");
+  list.replaceChildren();
+
+  if (!count) {
+    list.textContent = "No expenses recorded yet.";
+    return;
+  }
+
+  expenses.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "entry";
+
+    const details = document.createElement("span");
+    details.textContent = item.name + " · " + item.category + " · " + money(item.amount);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.type = "button";
+    remove.addEventListener("click", () => removeExpense(index));
+
+    row.append(details, remove);
+    list.appendChild(row);
+  });
+}
+
+updateDisplay();
+</script>
+</body>
+</html>
