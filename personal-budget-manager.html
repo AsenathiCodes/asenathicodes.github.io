@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Budget Manager | AsenathiCodes</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:25px 16px;
+background:#fff5fa;color:#492b3c;
+font-family:Arial,sans-serif
+}
+main{max-width:650px;margin:auto}
+header{text-align:center;margin:25px 0 30px}
+h1{color:#c65391;font-size:30px}
+p{line-height:1.6;color:#76566a}
+.panel{
+background:#ffffff;border:1px solid #f0c5dc;
+border-radius:16px;padding:20px;margin:16px 0;
+box-shadow:0 5px 18px #e9cbdc55
+}
+label{display:block;margin:13px 0 7px;color:#814466;font-weight:bold}
+input,select{
+width:100%;padding:13px;border-radius:9px;
+border:1px solid #e5a9c9;background:#fff8fc;
+color:#492b3c;font-size:15px
+}
+button{
+padding:12px 17px;border:0;border-radius:9px;
+background:#c65391;color:white;font-weight:bold;
+cursor:pointer;margin-top:14px
+}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#fff0f7;padding:14px;border-radius:10px;text-align:center}
+.stat small{display:block;color:#875c75;font-size:11px}
+.stat strong{display:block;margin-top:8px;color:#c65391;font-size:18px}
+.entry{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;border-bottom:1px solid #f2d5e4;padding:12px 0
+}
+.entry button{margin:0;padding:8px 10px}
+#message{color:#c65391;min-height:20px}
+.track{height:13px;background:#f6dce9;border-radius:20px;overflow:hidden;margin-top:12px}
+#progress{height:100%;width:0;background:#c65391;transition:width .2s}
+footer{text-align:center;color:#a47b93;margin-top:30px;font-size:13px}
+@media(max-width:420px){
+.summary{grid-template-columns:1fr}
+.entry{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Personal Budget Manager</h1>
+<p>Plan your budget, record your expenses and see how much money remains.</p>
+</header>
+
+<section class="panel">
+<h2>Set your budget</h2>
+<label for="budget">Your total budget (R)</label>
+<input id="budget" type="number" min="0" step="0.01" placeholder="e.g. 2000">
+<button onclick="saveBudget()">Save budget</button>
+<p id="message" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<h2>Add an expense</h2>
+<label for="expenseName">Expense name</label>
+<input id="expenseName" placeholder="e.g. Groceries">
+<label for="amount">Amount (R)</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 250">
+<label for="category">Category</label>
+<select id="category">
+<option>Food</option>
+<option>Transport</option>
+<option>Education</option>
+<option>Shopping</option>
+<option>Other</option>
+</select>
+<button onclick="addExpense()">Add expense</button>
+</section>
+
+<section class="panel">
+<h2>Budget summary</h2>
+<div class="summary">
+<div class="stat"><small>Total budget</small><strong id="totalBudget">R0.00</strong></div>
+<div class="stat"><small>Total spent</small><strong id="spent">R0.00</strong></div>
+<div class="stat"><small>Money remaining</small><strong id="remaining">R0.00</strong></div>
+</div>
+<div class="track"><div id="progress"></div></div>
+<p id="budgetStatus">Set a budget to begin.</p>
+</section>
+
+<section class="panel">
+<h2>Expense records</h2>
+<div id="expenseList">No expenses recorded yet.</div>
+<button onclick="clearAll()">Clear all records</button>
+</section>
+
+<p><a href="index.html" style="color:#c65391">← Back to Portfolio</a></p>
+<footer>Created by AsenathiCodes</footer>
+</main>
+
+<script>
+let budget = 0;
+let expenses = [];
+
+function money(value){
+return "R" + value.toFixed(2);
+}
+
+function saveBudget(){
+const value = Number(document.getElementById("budget").value);
+if(!Number.isFinite(value) || value <= 0){
+document.getElementById("message").textContent = "Enter a valid budget.";
+return;
+}
+budget = value;
+document.getElementById("message").textContent = "Budget saved successfully.";
+updateDisplay();
+}
+
+function addExpense(){
+const name = document.getElementById("expenseName").value.trim();
+const amount = Number(document.getElementById("amount").value);
+const category = document.getElementById("category").value;
+
+if(!name || !Number.isFinite(amount) || amount <= 0){
+document.getElementById("message").textContent = "Enter a valid expense name and amount.";
+return;
+}
+
+expenses.push({name,amount,category});
+document.getElementById("expenseName").value = "";
+document.getElementById("amount").value = "";
+document.getElementById("message").textContent = "Expense added.";
+updateDisplay();
+}
+
+function removeExpense(index){
+expenses.splice(index,1);
+updateDisplay();
+}
+
+function clearAll(){
+expenses = [];
+document.getElementById("message").textContent = "Expense records cleared.";
+updateDisplay();
+}
+
+function updateDisplay(){
+const spent = expenses.reduce((sum,item)=>sum+item.amount,0);
+const remaining = budget-spent;
+const percent = budget > 0 ? Math.min((spent/budget)*100,100) : 0;
+
+document.getElementById("totalBudget").textContent = money(budget);
+document.getElementById("spent").textContent = money(spent);
+document.getElementById("remaining").textContent = money(remaining);
+document.getElementById("progress").style.width = percent + "%";
+
+const status = document.getElementById("budgetStatus");
+if(budget <= 0){
+status.textContent = "Set a budget to begin.";
+}else if(remaining < 0){
+status.textContent = "You have exceeded your budget by " + money(Math.abs(remaining)) + ".";
+}else{
+status.textContent = money(remaining) + " remaining in your budget.";
+}
+
+const list = document.getElementById("expenseList");
+list.replaceChildren();
+
+if(expenses.length === 0){
+list.textContent = "No expenses recorded yet.";
+return;
+}
+
+expenses.forEach((item,index)=>{
+const row = document.createElement("div");
+row.className = "entry";
+
+const details = document.createElement("span");
+details.textContent = item.name + " · " + item.category + " · " + money(item.amount);
+
+const remove = document.createElement("button");
+remove.textContent = "Remove";
+remove.type = "button";
+remove.addEventListener("click",()=>removeExpense(index));
+
+row.append(details,remove);
+list.appendChild(row);
+});
+}
+
+updateDisplay();
+</script>
+</body>
+</html>
