@@ -2,214 +2,1405 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Appointment Booking Manager</title>
-<style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#fff5fa;color:#493443;margin:0;padding:20px}
-.container{max-width:950px;margin:auto}
-header{text-align:center;background:#f8c8df;padding:25px;border-radius:15px;margin-bottom:20px}
-h1,h2{color:#743653}
-.panel{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #e9cbd9}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input,select,textarea,button{font:inherit;padding:11px;border-radius:8px}
-input,select,textarea{width:100%;border:1px solid #dfbfd0;margin:5px 0 12px}
-button{border:0;background:#c65389;color:white;cursor:pointer;margin:4px}
-button:hover{background:#a83d70}
-.secondary{background:#806779}
-.danger{background:#bd4b60}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#fff0f7;padding:15px;border-radius:10px;text-align:center}
-.stat strong{display:block;font-size:24px;color:#a83d70}
-.booking{border:1px solid #efd5e2;border-radius:10px;padding:15px;margin:12px 0}
-.booking h3{margin:0 0 8px;color:#873d62}
-.booking p{margin:5px 0;overflow-wrap:anywhere}
-@media(max-width:600px){.form-grid,.stats{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211725">
+  <title>Appointment Booking Manager | AsenathiCodes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #211725;
+      --panel: #2c2032;
+      --panel2: #35263d;
+      --pink: #f0a5d1;
+      --pink-light: #f7c6e2;
+      --violet: #b99af8;
+      --mint: #a9e4c6;
+      --text: #fff4fb;
+      --muted: #b9a9bd;
+      --border: rgba(247,198,226,.14);
+      --danger: #ff9baf;
+      --shadow: 0 18px 45px rgba(0,0,0,.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(240,165,209,.13), transparent 35%),
+        radial-gradient(ellipse at 95% 12%, rgba(185,154,248,.13), transparent 32%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .page {
+      width: min(1200px, calc(100% - 32px));
+      margin: auto;
+      padding: 28px 0 60px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+
+    .brand {
+      color: var(--pink-light);
+      font: 500 12px "DM Mono", monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .back-link:hover { color: var(--pink-light); }
+
+    .hero { margin-bottom: 28px; }
+
+    .eyebrow {
+      color: var(--mint);
+      font: 12px "DM Mono", monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font: 800 clamp(32px, 6vw, 55px) "Manrope", sans-serif;
+      letter-spacing: -2px;
+      background: linear-gradient(100deg, #fff4fb, var(--pink), var(--violet));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .panel {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(60,42,68,.88), rgba(42,30,49,.94));
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font: 700 19px "Manrope", sans-serif;
+    }
+
+    h3 {
+      margin: 0;
+      font: 700 15px "Manrope", sans-serif;
+    }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 9px;
+      color: var(--pink-light);
+      font: 800 28px "Manrope", sans-serif;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .staff-card {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .staff-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .staff-name {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .workload {
+      margin-top: 12px;
+      color: var(--mint);
+      font: 12px "DM Mono", monospace;
+    }
+
+    .staff-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field { min-width: 0; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 12px;
+      color: var(--text);
+      background: rgba(20,13,25,.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(240,165,209,.1);
+    }
+
+    select option {
+      color: white;
+      background: var(--panel);
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    .btn {
+      min-height: 40px;
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      color: #28172a;
+      background: linear-gradient(110deg, var(--pink), var(--pink-light));
+      box-shadow: 0 6px 20px rgba(240,165,209,.16);
+    }
+
+    .btn-secondary {
+      color: var(--pink-light);
+      background: rgba(240,165,209,.08);
+      border-color: rgba(240,165,209,.25);
+    }
+
+    .btn-quiet {
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      background: rgba(255,155,175,.08);
+      border-color: rgba(255,155,175,.2);
+    }
+
+    .btn-small {
+      min-height: 32px;
+      padding: 6px 9px;
+      font-size: 11px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .booking-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .booking {
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .booking-title {
+      font: 700 16px "Manrope", sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .booking-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .booking-notes {
+      margin-top: 11px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 30px;
+      font: 11px "DM Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .scheduled { color: var(--pink-light); background: rgba(240,165,209,.12); }
+    .completed { color: var(--mint); background: rgba(169,228,198,.12); }
+    .cancelled { color: var(--danger); background: rgba(255,155,175,.12); }
+    .no-show { color: var(--violet); background: rgba(185,154,248,.14); }
+
+    .empty {
+      padding: 30px 15px;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .notice {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .notice.error {
+      display: block;
+      color: #ffd1da;
+      background: rgba(255,100,130,.1);
+      border: 1px solid rgba(255,100,130,.25);
+    }
+
+    .notice.success {
+      display: block;
+      color: var(--mint);
+      background: rgba(169,228,198,.08);
+      border: 1px solid rgba(169,228,198,.2);
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 22px, 1200px); padding-top: 19px; }
+      .panel { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .toolbar { grid-template-columns: 1fr; }
+      .booking-top { flex-direction: column; }
+      .stat { padding: 14px; }
+      .stat-value { font-size: 24px; }
+    }
+  </style>
 </head>
+
 <body>
-<div class="container">
-<header>
-<h1>Appointment Booking Manager</h1>
-<p>Schedule and manage customer appointments.</p>
-</header>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">ASENATHICODES</div>
+      <a class="back-link" href="index.html">← Back to portfolio</a>
+    </header>
 
-<div class="stats">
-<div class="stat"><strong id="total">0</strong>Total Bookings</div>
-<div class="stat"><strong id="today">0</strong>Today's Bookings</div>
-<div class="stat"><strong id="upcoming">0</strong>Upcoming Bookings</div>
-</div>
+    <section class="hero">
+      <div class="eyebrow">Business management tool · Project 10</div>
+      <h1>Appointment Manager</h1>
+      <p>Organise appointments, manage your team, and keep each staff member's calendar running smoothly.</p>
+    </section>
 
-<section class="panel">
-<h2 id="formTitle">Book an Appointment</h2>
-<form id="bookingForm">
-<div class="form-grid">
-<div>
-<label for="customer">Customer Name</label>
-<input id="customer" required placeholder="Customer name">
-</div>
-<div>
-<label for="phone">Phone Number</label>
-<input id="phone" placeholder="Phone number">
-</div>
-<div>
-<label for="service">Service</label>
-<input id="service" required placeholder="e.g. Consultation">
-</div>
-<div>
-<label for="date">Appointment Date</label>
-<input id="date" type="date" required>
-</div>
-<div>
-<label for="time">Appointment Time</label>
-<input id="time" type="time" required>
-</div>
-<div>
-<label for="status">Status</label>
-<select id="status">
-<option>Scheduled</option>
-<option>Completed</option>
-<option>Cancelled</option>
-</select>
-</div>
-</div>
-<label for="notes">Notes</label>
-<textarea id="notes" rows="3" placeholder="Additional details"></textarea>
-<button type="submit" id="saveButton">Save Appointment</button>
-<button type="button" id="cancelEdit" class="secondary" hidden>Cancel Edit</button>
-</form>
-</section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
-<section class="panel">
-<h2>Appointment Records</h2>
-<input id="search" placeholder="Search customer, service or phone">
-<div id="bookingList"></div>
-</section>
-</div>
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-label">Total appointments</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Today's appointments</span>
+        <strong class="stat-value" id="statToday">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Upcoming appointments</span>
+        <strong class="stat-value" id="statUpcoming">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Completed appointments</span>
+        <strong class="stat-value" id="statCompleted">0</strong>
+      </div>
+    </section>
 
-<script>
-const form=document.getElementById("bookingForm");
-const list=document.getElementById("bookingList");
-const search=document.getElementById("search");
-let bookings=JSON.parse(localStorage.getItem("appointmentBookings")||"[]");
-let editingId=null;
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Staff calendars</h2>
+          <div class="muted small">Manage your team and view each person's workload.</div>
+        </div>
+      </div>
 
-function saveData(){
-localStorage.setItem("appointmentBookings",JSON.stringify(bookings));
-}
+      <form id="staffForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="staffName">Staff member's name</label>
+            <input id="staffName" maxlength="60" placeholder="e.g. Alex" required>
+          </div>
+          <div class="field">
+            <label for="staffRole">Role (optional)</label>
+            <input id="staffRole" maxlength="60" placeholder="e.g. Hair stylist">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="staffSubmit" type="submit">Add staff member</button>
+          <button class="btn btn-quiet" id="cancelStaffEdit" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
 
-function updateStats(){
-const today=new Date().toLocaleDateString("en-CA");
-const active=bookings.filter(b=>b.status!=="Cancelled");
-document.getElementById("total").textContent=bookings.length;
-document.getElementById("today").textContent=active.filter(b=>b.date===today).length;
-document.getElementById("upcoming").textContent=active.filter(b=>b.date>today).length;
-}
+      <div style="height:18px"></div>
+      <div id="staffList" class="staff-grid"></div>
+    </section>
 
-function render(){
-updateStats();
-const term=search.value.toLowerCase().trim();
-const filtered=bookings.filter(b=>
-[b.customer,b.phone,b.service,b.date,b.status]
-.join(" ").toLowerCase().includes(term)
-).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2 id="formTitle">Create appointment</h2>
+          <div class="muted small">Assign the booking to the staff member who will handle it.</div>
+        </div>
+      </div>
 
-list.innerHTML="";
-if(filtered.length===0){
-list.innerHTML="<p>No appointments found.</p>";
-return;
-}
+      <form id="bookingForm">
+        <input id="bookingId" type="hidden">
 
-filtered.forEach(b=>{
-const card=document.createElement("div");
-card.className="booking";
-const heading=document.createElement("h3");
-heading.textContent=b.customer+" — "+b.service;
-card.appendChild(heading);
+        <div class="form-grid">
+          <div class="field">
+            <label for="customer">Customer name *</label>
+            <input id="customer" maxlength="100" placeholder="Customer's full name" required>
+          </div>
 
-[
-["Phone",b.phone],
-["Date",b.date],
-["Time",b.time],
-["Status",b.status],
-["Notes",b.notes]
-].forEach(([label,value])=>{
-if(value){
-const p=document.createElement("p");
-p.textContent=label+": "+value;
-card.appendChild(p);
-}
-});
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" maxlength="35" placeholder="Customer contact number">
+          </div>
 
-const edit=document.createElement("button");
-edit.textContent="Edit";
-edit.onclick=()=>editBooking(b.id);
+          <div class="field">
+            <label for="service">Service *</label>
+            <input id="service" maxlength="100" placeholder="e.g. Consultation" required>
+          </div>
 
-const remove=document.createElement("button");
-remove.textContent="Delete";
-remove.className="danger";
-remove.onclick=()=>deleteBooking(b.id);
+          <div class="field">
+            <label for="staffSelect">Assigned staff member *</label>
+            <select id="staffSelect" required></select>
+          </div>
 
-card.append(edit,remove);
-list.appendChild(card);
-});
-}
+          <div class="field">
+            <label for="bookingDate">Appointment date *</label>
+            <input id="bookingDate" type="date" required>
+          </div>
 
-form.addEventListener("submit",e=>{
-e.preventDefault();
-const booking={
-id:editingId||Date.now(),
-customer:document.getElementById("customer").value.trim(),
-phone:document.getElementById("phone").value.trim(),
-service:document.getElementById("service").value.trim(),
-date:document.getElementById("date").value,
-time:document.getElementById("time").value,
-status:document.getElementById("status").value,
-notes:document.getElementById("notes").value.trim()
-};
+          <div class="field">
+            <label for="bookingTime">Start time *</label>
+            <input id="bookingTime" type="time" required>
+          </div>
 
-if(editingId){
-bookings=bookings.map(b=>b.id===editingId?booking:b);
-}else{
-bookings.push(booking);
-}
-saveData();
-resetForm();
-render();
-});
+          <div class="field">
+            <label for="duration">Duration (minutes) *</label>
+            <input id="duration" type="number" min="5" max="1440" step="5" value="60" required>
+          </div>
 
-function editBooking(id){
-const b=bookings.find(b=>b.id===id);
-if(!b)return;
-editingId=id;
-["customer","phone","service","date","time","status","notes"].forEach(key=>{
-document.getElementById(key).value=b[key]||"";
-});
-document.getElementById("formTitle").textContent="Edit Appointment";
-document.getElementById("saveButton").textContent="Update Appointment";
-document.getElementById("cancelEdit").hidden=false;
-window.scrollTo({top:0,behavior:"smooth"});
-}
+          <div class="field">
+            <label for="status">Appointment status</label>
+            <select id="status">
+              <option value="Scheduled">Scheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="No-show">No-show</option>
+            </select>
+          </div>
 
-function deleteBooking(id){
-if(!confirm("Delete this appointment?"))return;
-bookings=bookings.filter(b=>b.id!==id);
-saveData();
-render();
-}
+          <div class="field full">
+            <label for="notes">Notes</label>
+            <textarea id="notes" maxlength="1000" placeholder="Additional appointment details (optional)"></textarea>
+          </div>
+        </div>
 
-function resetForm(){
-form.reset();
-editingId=null;
-document.getElementById("formTitle").textContent="Book an Appointment";
-document.getElementById("saveButton").textContent="Save Appointment";
-document.getElementById("cancelEdit").hidden=true;
-}
+        <div class="actions">
+          <button class="btn btn-primary" id="bookingSubmit" type="submit">Save appointment</button>
+          <button class="btn btn-quiet" id="cancelBookingEdit" type="button" hidden>Cancel editing</button>
+        </div>
+      </form>
+    </section>
 
-document.getElementById("cancelEdit").onclick=resetForm;
-search.addEventListener("input",render);
-render();
-</script>
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Appointment calendar</h2>
+          <div class="muted small">View everyone's bookings or select one staff member.</div>
+        </div>
+        <button class="btn btn-secondary" id="exportBtn" type="button">Export CSV</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Search customer, service or phone..." aria-label="Search appointments">
+
+        <select id="staffFilter" aria-label="Filter by staff member">
+          <option value="all">All staff calendars</option>
+        </select>
+
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="Scheduled">Scheduled</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+          <option value="No-show">No-show</option>
+        </select>
+
+        <select id="dateFilter" aria-label="Filter by date">
+          <option value="all">All dates</option>
+          <option value="today">Today</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="past">Past</option>
+        </select>
+      </div>
+
+      <div id="bookingList" class="booking-list"></div>
+    </section>
+
+    <footer class="footer">
+      ASENATHICODES · Practical tools for everyday business operations.<br>
+      Appointment data is stored in this browser on this device.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "asenathicodesAppointmentManager_v3";
+      const OLD_KEY = "asenathicodesAppointmentManager_v2";
+      const LEGACY_KEY = "appointmentBookings";
+
+      const $ = (id) => document.getElementById(id);
+
+      let staff = [];
+      let bookings = [];
+      let editingStaffId = null;
+
+      const makeId = () =>
+        window.crypto && typeof window.crypto.randomUUID === "function"
+          ? window.crypto.randomUUID()
+          : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+
+      const todayString = () => {
+        const now = new Date();
+        const offset = now.getTimezoneOffset();
+        return new Date(now.getTime() - offset * 60000).toISOString().slice(0, 10);
+      };
+
+      function showNotice(message, type = "success") {
+        const notice = $("notice");
+        notice.textContent = message;
+        notice.className = "notice " + type;
+
+        window.clearTimeout(showNotice.timer);
+        showNotice.timer = window.setTimeout(() => {
+          notice.className = "notice";
+          notice.textContent = "";
+        }, 5000);
+      }
+
+      function validDate(value) {
+        if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          return false;
+        }
+
+        const date = new Date(value + "T00:00:00");
+        return !Number.isNaN(date.getTime()) &&
+          date.toISOString().slice(0, 10) === value;
+      }
+
+      function validTime(value) {
+        return typeof value === "string" &&
+          /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+      }
+
+      function safeNumber(value, fallback = 0) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : fallback;
+      }
+
+      function normaliseStaffName(value) {
+        return String(value || "").trim().replace(/\s+/g, " ");
+      }
+
+      function createDefaultStaff() {
+        return [{
+          id: makeId(),
+          name: "Main Staff",
+          role: "General"
+        }];
+      }
+
+      function normaliseStaffRecord(item) {
+        if (!item || typeof item !== "object") return null;
+
+        const name = normaliseStaffName(item.name);
+        if (!name) return null;
+
+        return {
+          id: String(item.id || makeId()),
+          name: name.slice(0, 60),
+          role: String(item.role || "").trim().slice(0, 60)
+        };
+      }
+
+      function normaliseBooking(item, defaultStaffId) {
+        if (!item || typeof item !== "object") return null;
+
+        const date = String(item.date || "");
+        const time = String(item.time || "");
+        const customer = String(item.customer || item.name || "").trim();
+        const service = String(item.service || "").trim();
+        const duration = safeNumber(item.duration, 60);
+
+        if (!customer || !service || !validDate(date) || !validTime(time)) {
+          return null;
+        }
+
+        const allowedStatuses = ["Scheduled", "Completed", "Cancelled", "No-show"];
+        const status = allowedStatuses.includes(item.status)
+          ? item.status
+          : "Scheduled";
+
+        return {
+          id: String(item.id || makeId()),
+          customer: customer.slice(0, 100),
+          phone: String(item.phone || "").slice(0, 35),
+          service: service.slice(0, 100),
+          staffId: String(item.staffId || defaultStaffId),
+          date,
+          time,
+          duration: Math.min(1440, Math.max(5, duration)),
+          status,
+          notes: String(item.notes || "").slice(0, 1000),
+          createdAt: item.createdAt || new Date().toISOString()
+        };
+      }
+
+      function loadData() {
+        try {
+          const current = localStorage.getItem(STORAGE_KEY);
+
+          if (current) {
+            const parsed = JSON.parse(current);
+
+            if (!parsed || typeof parsed !== "object") {
+              throw new Error("Saved data has an unexpected format.");
+            }
+
+            staff = Array.isArray(parsed.staff)
+              ? parsed.staff.map(normaliseStaffRecord).filter(Boolean)
+              : [];
+
+            if (!staff.length) staff = createDefaultStaff();
+
+            const staffIds = new Set(staff.map(person => person.id));
+
+            bookings = Array.isArray(parsed.bookings)
+              ? parsed.bookings.map(item => {
+                  const booking = normaliseBooking(item, staff[0].id);
+                  if (booking && !staffIds.has(booking.staffId)) {
+                    booking.staffId = staff[0].id;
+                  }
+                  return booking;
+                }).filter(Boolean)
+              : [];
+
+            return;
+          }
+
+          // Migrate the previous v2 format or the original legacy format.
+          let oldRecords = null;
+
+          const oldV2 = localStorage.getItem(OLD_KEY);
+          const legacy = localStorage.getItem(LEGACY_KEY);
+
+          if (oldV2) {
+            const parsed = JSON.parse(oldV2);
+            oldRecords = Array.isArray(parsed) ? parsed : parsed.bookings;
+          } else if (legacy) {
+            oldRecords = JSON.parse(legacy);
+          }
+
+          staff = createDefaultStaff();
+
+          bookings = Array.isArray(oldRecords)
+            ? oldRecords.map(item => normaliseBooking(item, staff[0].id)).filter(Boolean)
+            : [];
+
+          saveData();
+        } catch (error) {
+          staff = createDefaultStaff();
+          bookings = [];
+          showNotice(
+            "Saved information could not be loaded. Your original browser data has not been intentionally deleted. " +
+            "Please check your browser storage before continuing.",
+            "error"
+          );
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            version: 3,
+            staff,
+            bookings
+          }));
+          return true;
+        } catch (error) {
+          showNotice(
+            "Your browser could not save the changes. Storage may be full or unavailable. Export your data if possible.",
+            "error"
+          );
+          return false;
+        }
+      }
+
+      function escapeCsv(value) {
+        let text = String(value ?? "");
+
+        // Reduce spreadsheet formula-injection risk.
+        if (/^[\s]*[=+\-@]/.test(text)) {
+          text = "'" + text;
+        }
+
+        return '"' + text.replace(/"/g, '""') + '"';
+      }
+
+      function downloadCsv(filename, rows) {
+        const csv = rows.map(row => row.map(escapeCsv).join(",")).join("\r\n");
+        const blob = new Blob(["\uFEFF" + csv], {
+          type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function getStaffName(staffId) {
+        const person = staff.find(item => item.id === staffId);
+        return person ? person.name : "Unknown staff";
+      }
+
+      function getEndMinutes(booking) {
+        const [hours, minutes] = booking.time.split(":").map(Number);
+        return hours * 60 + minutes + booking.duration;
+      }
+
+      function overlaps(first, second) {
+        if (first.date !== second.date) return false;
+
+        const firstStart = first.time.split(":").reduce(
+          (total, part, index) => total + Number(part) * (index === 0 ? 60 : 1), 0
+        );
+
+        const secondStart = second.time.split(":").reduce(
+          (total, part, index) => total + Number(part) * (index === 0 ? 60 : 1), 0
+        );
+
+        const firstEnd = firstStart + first.duration;
+        const secondEnd = secondStart + second.duration;
+
+        return firstStart < secondEnd && secondStart < firstEnd;
+      }
+
+      function findConflict(candidate, ignoredId = null) {
+        if (candidate.status !== "Scheduled") return null;
+
+        return bookings.find(existing =>
+          existing.id !== ignoredId &&
+          existing.staffId === candidate.staffId &&
+          existing.status === "Scheduled" &&
+          overlaps(candidate, existing)
+        ) || null;
+      }
+
+      function updateStaffSelects(selectedBookingStaff = null) {
+        const bookingSelect = $("staffSelect");
+        const filter = $("staffFilter");
+
+        const previousBookingValue = selectedBookingStaff || bookingSelect.value;
+        const previousFilterValue = filter.value || "all";
+
+        bookingSelect.replaceChildren();
+        filter.replaceChildren();
+
+        staff.forEach(person => {
+          const option = document.createElement("option");
+          option.value = person.id;
+          option.textContent = person.name + (person.role ? " · " + person.role : "");
+          bookingSelect.appendChild(option);
+        });
+
+        const allOption = document.createElement("option");
+        allOption.value = "all";
+        allOption.textContent = "All staff calendars";
+        filter.appendChild(allOption);
+
+        staff.forEach(person => {
+          const option = document.createElement("option");
+          option.value = person.id;
+          option.textContent = person.name;
+          filter.appendChild(option);
+        });
+
+        if (staff.some(person => person.id === previousBookingValue)) {
+          bookingSelect.value = previousBookingValue;
+        }
+
+        if (previousFilterValue === "all" ||
+            staff.some(person => person.id === previousFilterValue)) {
+          filter.value = previousFilterValue;
+        } else {
+          filter.value = "all";
+        }
+      }
+
+      function renderStaff() {
+        const container = $("staffList");
+        container.replaceChildren();
+
+        staff.forEach(person => {
+          const card = document.createElement("article");
+          card.className = "staff-card";
+
+          const top = document.createElement("div");
+          top.className = "staff-card-top";
+
+          const info = document.createElement("div");
+
+          const name = document.createElement("div");
+          name.className = "staff-name";
+          name.textContent = person.name;
+
+          const role = document.createElement("div");
+          role.className = "muted small";
+          role.textContent = person.role || "Team member";
+
+          info.append(name, role);
+
+          const count = bookings.filter(item =>
+            item.staffId === person.id &&
+            item.status === "Scheduled"
+          ).length;
+
+          const workload = document.createElement("div");
+          workload.className = "workload";
+          workload.textContent = count + " scheduled booking" + (count === 1 ? "" : "s");
+
+          const buttons = document.createElement("div");
+          buttons.className = "staff-actions";
+
+          const edit = document.createElement("button");
+          edit.className = "btn btn-quiet btn-small";
+          edit.type = "button";
+          edit.textContent = "Edit";
+          edit.addEventListener("click", () => startStaffEdit(person.id));
+
+          const remove = document.createElement("button");
+          remove.className = "btn btn-danger btn-small";
+          remove.type = "button";
+          remove.textContent = "Delete";
+          remove.disabled = staff.length <= 1;
+          remove.addEventListener("click", () => deleteStaff(person.id));
+
+          buttons.append(edit, remove);
+          top.append(info);
+          card.append(top, workload, buttons);
+          container.appendChild(card);
+        });
+
+        updateStaffSelects();
+      }
+
+      function renderStats() {
+        const today = todayString();
+
+        $("statTotal").textContent = bookings.length;
+
+        $("statToday").textContent = bookings.filter(item =>
+          item.date === today && item.status !== "Cancelled"
+        ).length;
+
+        $("statUpcoming").textContent = bookings.filter(item =>
+          item.date >= today && item.status === "Scheduled"
+        ).length;
+
+        $("statCompleted").textContent = bookings.filter(item =>
+          item.status === "Completed"
+        ).length;
+      }
+
+      function getFilteredBookings() {
+        const search = $("searchInput").value.trim().toLowerCase();
+        const staffId = $("staffFilter").value;
+        const status = $("statusFilter").value;
+        const dateFilter = $("dateFilter").value;
+        const today = todayString();
+
+        return bookings.filter(item => {
+          const searchable = [
+            item.customer,
+            item.phone,
+            item.service,
+            item.notes,
+            getStaffName(item.staffId)
+          ].join(" ").toLowerCase();
+
+          if (search && !searchable.includes(search)) return false;
+          if (staffId !== "all" && item.staffId !== staffId) return false;
+          if (status !== "all" && item.status !== status) return false;
+
+          if (dateFilter === "today" && item.date !== today) return false;
+          if (dateFilter === "upcoming" &&
+              !(item.date >= today && item.status === "Scheduled")) return false;
+          if (dateFilter === "past" && item.date >= today) return false;
+
+          return true;
+        }).sort((a, b) =>
+          (a.date + "T" + a.time).localeCompare(b.date + "T" + b.time)
+        );
+      }
+
+      function makeActionButton(label, className, action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn " + className + " btn-small";
+        button.textContent = label;
+        button.addEventListener("click", action);
+        return button;
+      }
+
+      function renderBookings() {
+        const container = $("bookingList");
+        container.replaceChildren();
+
+        const visible = getFilteredBookings();
+
+        if (!visible.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No appointments match your current filters.";
+          container.appendChild(empty);
+          return;
+        }
+
+        visible.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "booking";
+
+          const top = document.createElement("div");
+          top.className = "booking-top";
+
+          const titleArea = document.createElement("div");
+
+          const title = document.createElement("div");
+          title.className = "booking-title";
+          title.textContent = item.customer;
+
+          const service = document.createElement("div");
+          service.className = "muted small";
+          service.textContent = item.service;
+
+          titleArea.append(title, service);
+
+          const status = document.createElement("span");
+          status.className = "pill " + item.status.toLowerCase().replace(/[^a-z]+/g, "-");
+          status.textContent = item.status;
+
+          top.append(titleArea, status);
+
+          const meta = document.createElement("div");
+          meta.className = "booking-meta";
+
+          const endMinutes = getEndMinutes(item);
+          const endTime = String(Math.floor(endMinutes / 60) % 24).padStart(2, "0") +
+            ":" + String(endMinutes % 60).padStart(2, "0");
+
+          const details = [
+            "Staff: " + getStaffName(item.staffId),
+            "Date: " + item.date,
+            "Time: " + item.time + "–" + endTime,
+            "Duration: " + item.duration + " min"
+          ];
+
+          if (item.phone) details.push("Phone: " + item.phone);
+
+          details.forEach(text => {
+            const span = document.createElement("span");
+            span.textContent = text;
+            meta.appendChild(span);
+          });
+
+          card.append(top, meta);
+
+          if (item.notes) {
+            const notes = document.createElement("div");
+            notes.className = "booking-notes";
+            notes.textContent = item.notes;
+            card.appendChild(notes);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "booking-actions";
+
+          actions.appendChild(makeActionButton(
+            "Edit", "btn-secondary", () => startBookingEdit(item.id)
+          ));
+
+          if (item.status === "Scheduled") {
+            actions.appendChild(makeActionButton(
+              "Mark completed", "btn-quiet", () => updateStatus(item.id, "Completed")
+            ));
+
+            actions.appendChild(makeActionButton(
+              "Cancel", "btn-quiet", () => updateStatus(item.id, "Cancelled")
+            ));
+
+            actions.appendChild(makeActionButton(
+              "Mark no-show", "btn-quiet", () => updateStatus(item.id, "No-show")
+            ));
+          }
+
+          actions.appendChild(makeActionButton(
+            "Delete", "btn-danger", () => deleteBooking(item.id)
+          ));
+
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        renderStats();
+        renderStaff();
+        renderBookings();
+      }
+
+      function resetStaffForm() {
+        editingStaffId = null;
+        $("staffForm").reset();
+        $("staffSubmit").textContent = "Add staff member";
+        $("cancelStaffEdit").hidden = true;
+      }
+
+      function startStaffEdit(id) {
+        const person = staff.find(item => item.id === id);
+        if (!person) return;
+
+        editingStaffId = id;
+        $("staffName").value = person.name;
+        $("staffRole").value = person.role;
+        $("staffSubmit").textContent = "Save staff changes";
+        $("cancelStaffEdit").hidden = false;
+        $("staffName").focus();
+      }
+
+      $("staffForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const name = normaliseStaffName($("staffName").value);
+        const role = $("staffRole").value.trim();
+
+        if (!name) {
+          showNotice("Enter a staff member's name.", "error");
+          return;
+        }
+
+        const duplicate = staff.some(person =>
+          person.id !== editingStaffId &&
+          person.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (duplicate) {
+          showNotice("A staff member with that name already exists.", "error");
+          return;
+        }
+
+        if (editingStaffId) {
+          const person = staff.find(item => item.id === editingStaffId);
+          if (!person) return;
+
+          person.name = name;
+          person.role = role;
+          showNotice("Staff member updated.");
+        } else {
+          staff.push({
+            id: makeId(),
+            name,
+            role
+          });
+          showNotice("Staff member added.");
+        }
+
+        if (saveData()) {
+          resetStaffForm();
+          renderAll();
+        }
+      });
+
+      $("cancelStaffEdit").addEventListener("click", resetStaffForm);
+
+      function deleteStaff(id) {
+        const person = staff.find(item => item.id === id);
+        if (!person) return;
+
+        if (staff.length <= 1) {
+          showNotice("You must keep at least one staff member.", "error");
+          return;
+        }
+
+        const assigned = bookings.filter(item => item.staffId === id).length;
+
+        if (assigned > 0) {
+          showNotice(
+            "This staff member has " + assigned +
+            " appointment(s). Reassign or delete those appointments before deleting this staff member.",
+            "error"
+          );
+          return;
+        }
+
+        if (!window.confirm("Delete " + person.name + " from the staff list?")) return;
+
+        staff = staff.filter(item => item.id !== id);
+
+        if (saveData()) {
+          if (editingStaffId === id) resetStaffForm();
+          renderAll();
+          showNotice("Staff member deleted.");
+        }
+      }
+
+      function resetBookingForm() {
+        $("bookingForm").reset();
+        $("bookingId").value = "";
+        $("duration").value = 60;
+        $("status").value = "Scheduled";
+        $("bookingDate").value = todayString();
+        $("formTitle").textContent = "Create appointment";
+        $("bookingSubmit").textContent = "Save appointment";
+        $("cancelBookingEdit").hidden = true;
+
+        if (staff.length) $("staffSelect").value = staff[0].id;
+      }
+
+      function startBookingEdit(id) {
+        const item = bookings.find(booking => booking.id === id);
+        if (!item) return;
+
+        $("bookingId").value = item.id;
+        $("customer").value = item.customer;
+        $("phone").value = item.phone;
+        $("service").value = item.service;
+        $("bookingDate").value = item.date;
+        $("bookingTime").value = item.time;
+        $("duration").value = item.duration;
+        $("status").value = item.status;
+        $("notes").value = item.notes;
+
+        updateStaffSelects(item.staffId);
+
+        $("formTitle").textContent = "Edit appointment";
+        $("bookingSubmit").textContent = "Save changes";
+        $("cancelBookingEdit").hidden = false;
+
+        $("formTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      $("cancelBookingEdit").addEventListener("click", resetBookingForm);
+
+      $("bookingForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const id = $("bookingId").value;
+        const existing = id ? bookings.find(item => item.id === id) : null;
+
+        const candidate = {
+          id: id || makeId(),
+          customer: $("customer").value.trim(),
+          phone: $("phone").value.trim(),
+          service: $("service").value.trim(),
+          staffId: $("staffSelect").value,
+          date: $("bookingDate").value,
+          time: $("bookingTime").value,
+          duration: Number($("duration").value),
+          status: $("status").value,
+          notes: $("notes").value.trim(),
+          createdAt: existing ? existing.createdAt : new Date().toISOString()
+        };
+
+        if (!candidate.customer || !candidate.service) {
+          showNotice("Enter the customer name and service.", "error");
+          return;
+        }
+
+        if (!staff.some(person => person.id === candidate.staffId)) {
+          showNotice("Choose a valid staff member.", "error");
+          return;
+        }
+
+        if (!validDate(candidate.date) || !validTime(candidate.time)) {
+          showNotice("Enter a valid appointment date and start time.", "error");
+          return;
+        }
+
+        if (!Number.isInteger(candidate.duration) ||
+            candidate.duration < 5 || candidate.duration > 1440) {
+          showNotice("Duration must be between 5 and 1,440 whole minutes.", "error");
+          return;
+        }
+
+        const [startHour, startMinute] = candidate.time.split(":").map(Number);
+        const start = startHour * 60 + startMinute;
+
+        if (start + candidate.duration > 1440) {
+          showNotice("This appointment would finish after midnight. Choose an earlier start time or shorter duration.", "error");
+          return;
+        }
+
+        const conflict = findConflict(candidate, id || null);
+
+        if (conflict) {
+          showNotice(
+            "Booking conflict: " + getStaffName(candidate.staffId) +
+            " already has a scheduled appointment from " + conflict.time +
+            " on " + conflict.date + ". Choose another time or staff member.",
+            "error"
+          );
+          return;
+        }
+
+        if (existing) {
+          const index = bookings.findIndex(item => item.id === id);
+          bookings[index] = candidate;
+        } else {
+          bookings.push(candidate);
+        }
+
+        if (saveData()) {
+          resetBookingForm();
+          renderAll();
+          showNotice(existing ? "Appointment updated." : "Appointment saved.");
+        }
+      });
+
+      function updateStatus(id, status) {
+        const item = bookings.find(booking => booking.id === id);
+        if (!item) return;
+
+        item.status = status;
+
+        if (saveData()) {
+          renderAll();
+          showNotice("Appointment marked as " + status.toLowerCase() + ".");
+        }
+      }
+
+      function deleteBooking(id) {
+        const item = bookings.find(booking => booking.id === id);
+        if (!item) return;
+
+        if (!window.confirm("Delete this appointment permanently from this browser?")) {
+          return;
+        }
+
+        bookings = bookings.filter(booking => booking.id !== id);
+
+        if (saveData()) {
+          if ($("bookingId").value === id) resetBookingForm();
+          renderAll();
+          showNotice("Appointment deleted.");
+        }
+      }
+
+      function exportBookings() {
+        const visible = getFilteredBookings();
+
+        if (!visible.length) {
+          showNotice("There are no appointments in the current view to export.", "error");
+          return;
+        }
+
+        const rows = [[
+          "Customer",
+          "Phone",
+          "Service",
+          "Staff Member",
+          "Date",
+          "Start Time",
+          "Duration (minutes)",
+          "End Time",
+          "Status",
+          "Notes"
+        ]];
+
+        visible.forEach(item => {
+          const end = getEndMinutes(item);
+          const endTime =
+            String(Math.floor(end / 60) % 24).padStart(2, "0") +
+            ":" + String(end % 60).padStart(2, "0");
+
+          rows.push([
+            item.customer,
+            item.phone,
+            item.service,
+            getStaffName(item.staffId),
+            item.date,
+            item.time,
+            item.duration,
+            endTime,
+            item.status,
+            item.notes
+          ]);
+        });
+
+        downloadCsv("asenathicodes-appointments.csv", rows);
+      }
+
+      $("exportBtn").addEventListener("click", exportBookings);
+
+      ["searchInput", "staffFilter", "statusFilter", "dateFilter"].forEach(id => {
+        $(id).addEventListener(id === "searchInput" ? "input" : "change", renderBookings);
+      });
+
+      loadData();
+      $("bookingDate").value = todayString();
+      renderAll();
+      resetBookingForm();
+    })();
+  </script>
 </body>
 </html>
