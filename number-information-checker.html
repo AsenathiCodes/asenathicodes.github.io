@@ -1,201 +1,428 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17101f">
+<meta name="description" content="Explore number properties with the AsenathiCodes Number Information Checker.">
 <title>Number Information Checker | AsenathiCodes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #ec4899;
-  --deep: #be185d;
-  --soft: #fff0f7;
-  --ink: #392438;
-  --muted: #8d7184;
-  --white: #ffffff;
+  --bg: #17101f;
+  --surface: #211729;
+  --surface-light: #2b1e34;
+  --border: #44304f;
+  --pink: #f0a5d1;
+  --violet: #b89aff;
+  --mint: #a9e4c6;
+  --white: #f8f2fa;
+  --muted: #ad9db5;
+  --mono: "DM Mono", monospace;
+  --body: "DM Sans", sans-serif;
+  --display: "Manrope", sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  padding: 25px 16px;
-  font-family: Arial, sans-serif;
-  color: var(--ink);
-  background: linear-gradient(145deg, #fff5fa, #fce7f3, #fff);
   min-height: 100vh;
+  padding: 24px 17px;
+  background:
+    radial-gradient(ellipse at 85% 5%, #50315d55, transparent 38%),
+    radial-gradient(ellipse at 5% 65%, #4a234b33, transparent 35%),
+    var(--bg);
+  color: var(--white);
+  font-family: var(--body);
+}
+
+button, input {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 4px;
 }
 
 .container {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
 }
 
-header {
-  text-align: center;
-  padding: 25px 10px 30px;
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 8px 0 35px;
+  border-bottom: 1px solid var(--border);
 }
 
-.logo {
-  display: inline-block;
-  background: white;
-  color: var(--deep);
-  padding: 9px 17px;
-  border-radius: 30px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #795b8c;
+  border-radius: 13px;
+  background: var(--surface-light);
+  color: var(--pink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.brand-text strong {
+  display: block;
+  font-family: var(--display);
   font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  box-shadow: 0 5px 20px #e9a4c533;
+  letter-spacing: 1.3px;
 }
 
-header h1 {
-  font-size: clamp(30px, 7vw, 48px);
-  margin: 22px 0 10px;
-  color: #9d174d;
-}
-
-header p {
+.brand-text small {
+  display: block;
   color: var(--muted);
-  line-height: 1.6;
-  max-width: 530px;
-  margin: auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.back-link {
+  color: var(--pink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--white);
+}
+
+.hero {
+  padding: 57px 0 35px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mint);
+  font: 11px var(--mono);
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+.hero h1 {
+  margin: 18px 0 13px;
+  font: 800 clamp(34px, 7vw, 62px)/1.08 var(--display);
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--pink);
+}
+
+.hero-description {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 18px;
+  align-items: start;
 }
 
 .panel {
-  background: white;
-  padding: 28px;
-  border-radius: 25px;
-  box-shadow: 0 15px 45px #b84d8020;
-  border: 1px solid #f9d5e7;
+  padding: 26px;
+  background: linear-gradient(145deg, #2b1e34, #211729);
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  box-shadow: 0 20px 55px #00000030;
 }
 
-.panel h2 {
-  margin-top: 0;
-  font-size: 21px;
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.panel-heading h2 {
+  font: 700 19px var(--display);
+  margin: 0;
+}
+
+.panel-number {
+  color: var(--violet);
+  font: 11px var(--mono);
 }
 
 .input-label {
   display: block;
-  font-weight: bold;
   margin-bottom: 10px;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
 }
 
-input {
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
   width: 100%;
-  padding: 17px;
-  border: 2px solid #f3c5dc;
-  border-radius: 14px;
-  font-size: 19px;
+  padding: 17px 15px;
+  background: #17101f;
+  border: 1px solid #594369;
+  border-radius: 12px;
+  color: var(--white);
+  font: 18px var(--mono);
   outline: none;
-  color: var(--ink);
 }
 
-input:focus {
+.input-wrap input:focus {
   border-color: var(--pink);
-  box-shadow: 0 0 0 4px #ec489920;
+  box-shadow: 0 0 0 3px #f0a5d122;
 }
 
-button {
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-  border-radius: 13px;
-  transition: 0.2s;
+.input-wrap input::placeholder {
+  color: #796985;
 }
 
 .analyse {
   width: 100%;
-  margin-top: 15px;
-  padding: 17px;
-  color: white;
-  font-size: 16px;
-  background: linear-gradient(100deg, #ec4899, #be185d);
-  box-shadow: 0 7px 18px #ec489944;
+  padding: 16px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(100deg, #d77db7, #9874e9);
+  color: #1c1023;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s, filter .2s;
 }
 
-button:hover {
+.analyse:hover {
   transform: translateY(-2px);
-  filter: brightness(1.04);
+  filter: brightness(1.1);
 }
 
 .examples {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 17px;
   align-items: center;
+  gap: 9px;
+  margin-top: 20px;
 }
 
-.examples span {
+.examples-label {
+  width: 100%;
   color: var(--muted);
-  font-size: 13px;
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  margin-bottom: 2px;
 }
 
 .example {
-  background: var(--soft);
-  color: var(--deep);
   padding: 9px 14px;
+  color: var(--violet);
+  background: #382947;
+  border: 1px solid #594369;
+  border-radius: 9px;
+  cursor: pointer;
+  font: 12px var(--mono);
+}
+
+.example:hover {
+  border-color: var(--pink);
+  color: var(--pink);
 }
 
 .message {
-  color: #be185d;
-  font-size: 14px;
-  margin-top: 13px;
-  min-height: 18px;
+  min-height: 20px;
+  margin-top: 15px;
+  color: var(--pink);
+  font-size: 13px;
+}
+
+.side-panel {
+  padding: 22px;
+  background: #211729;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.side-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  background: #45314f;
+  color: var(--pink);
+  font: 24px var(--mono);
+}
+
+.side-panel h3 {
+  font: 700 16px var(--display);
+  margin-bottom: 10px;
+}
+
+.side-panel p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  color: #d8c9de;
+  font-size: 12px;
+}
+
+.feature-list li span {
+  color: var(--mint);
 }
 
 .results {
   display: none;
   margin-top: 25px;
+  scroll-margin-top: 20px;
 }
 
-.results h2 {
-  color: var(--deep);
-  margin-bottom: 7px;
-}
-
-.result-intro {
-  color: var(--muted);
-  font-size: 14px;
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 17px;
 }
 
-.grid {
+.results-heading h2 {
+  font: 700 21px var(--display);
+  margin: 0;
+}
+
+.results-heading h2 span {
+  color: var(--pink);
+}
+
+.report-intro {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.report-tag {
+  color: var(--mint);
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  padding: 8px 10px;
+  border: 1px solid #496c59;
+  border-radius: 7px;
+}
+
+.result-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .result-card {
-  background: #fff7fb;
-  border: 1px solid #f7d5e6;
-  padding: 18px;
-  border-radius: 17px;
   min-width: 0;
+  padding: 18px;
+  background: #261b30;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  animation: appear .35s ease both;
+}
+
+.result-card:nth-child(3n + 1) {
+  border-top: 2px solid var(--pink);
+}
+
+.result-card:nth-child(3n + 2) {
+  border-top: 2px solid var(--violet);
+}
+
+.result-card:nth-child(3n) {
+  border-top: 2px solid var(--mint);
 }
 
 .result-card .label {
   color: var(--muted);
-  font-size: 12px;
+  font: 10px var(--mono);
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-bottom: 9px;
+  margin-bottom: 12px;
 }
 
 .result-card .value {
-  color: #9d174d;
-  font-size: 19px;
-  font-weight: bold;
+  color: var(--white);
+  font: 700 18px var(--display);
   overflow-wrap: anywhere;
 }
 
 .result-card .detail {
   color: var(--muted);
-  font-size: 12px;
-  margin-top: 7px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 8px;
 }
 
 .full {
@@ -203,28 +430,72 @@ button:hover {
 }
 
 footer {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  margin-top: 55px;
+  padding: 22px 0;
   color: var(--muted);
-  font-size: 12px;
-  padding: 28px 10px;
-  line-height: 1.7;
+  font: 10px var(--mono);
 }
 
 footer strong {
-  color: var(--deep);
+  color: var(--pink);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 720px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    display: none;
+  }
 }
 
 @media(max-width: 480px) {
-  .panel {
-    padding: 20px;
+  body {
+    padding: 17px 13px;
   }
 
-  .grid {
+  .hero {
+    padding-top: 42px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  .result-grid {
     grid-template-columns: 1fr;
   }
 
   .full {
     grid-column: auto;
+  }
+
+  footer {
+    margin-top: 35px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -233,73 +504,189 @@ footer strong {
 <body>
 <div class="container">
 
-<header>
-  <div class="logo">ASENATHICODES</div>
-  <h1>Number Information Checker</h1>
-  <p>
-    Discover the mathematical properties of any number.
-    Enter a number and let the checker do the analysis.
-  </p>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">A.</span>
+    <span class="brand-text">
+      <strong>ASENATHI MALEKE</strong>
+      <small>ASENATHICODES · PROJECT 01</small>
+    </span>
+  </a>
+  <a class="back-link" href="index.html">← Portfolio</a>
 </header>
 
+<section class="hero">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> NUMBER ANALYSIS TOOL / 01</p>
+  <h1>Number Information <span>Checker.</span></h1>
+  <p class="hero-description">
+    Explore the mathematical properties of any number.
+    Enter a value to discover its classification, number
+    properties and useful calculations in one clear report.
+  </p>
+</section>
+
 <main>
-<section class="panel">
-  <h2>Let's explore your number ✨</h2>
+  <div class="workspace">
 
-  <label class="input-label" for="numberInput">
-    Enter a number
-  </label>
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Explore a number</h2>
+        <span class="panel-number">TOOL_001</span>
+      </div>
 
-  <input
-    id="numberInput"
-    type="number"
-    step="any"
-    placeholder="Example: 24"
-  >
+      <label class="input-label" for="numberInput">Enter your number</label>
 
-  <button class="analyse" onclick="analyseNumber()">
-    Analyse My Number →
-  </button>
+      <div class="input-wrap">
+        <input
+          id="numberInput"
+          type="number"
+          step="any"
+          placeholder="e.g. 24"
+          inputmode="decimal"
+        >
+      </div>
 
-  <div class="examples">
-    <span>Try an example:</span>
-    <button class="example" onclick="setNumber(24)">24</button>
-    <button class="example" onclick="setNumber(17)">17</button>
-    <button class="example" onclick="setNumber(-8)">-8</button>
-    <button class="example" onclick="setNumber(0)">0</button>
+      <button class="analyse" id="analyseButton" type="button">
+        Analyse number <span aria-hidden="true">↗</span>
+      </button>
+
+      <div class="examples">
+        <span class="examples-label">QUICK EXAMPLES</span>
+        <button class="example" type="button" data-number="24">24</button>
+        <button class="example" type="button" data-number="17">17</button>
+        <button class="example" type="button" data-number="-8">-8</button>
+        <button class="example" type="button" data-number="0">0</button>
+      </div>
+
+      <p class="message" id="message" role="alert" aria-live="polite"></p>
+    </section>
+
+    <aside class="side-panel">
+      <div class="side-icon">±</div>
+      <h3>What can it discover?</h3>
+      <p>
+        A single number can reveal several mathematical
+        properties. This tool brings them together in one report.
+      </p>
+      <ul class="feature-list">
+        <li><span>✦</span> Positive, negative or zero</li>
+        <li><span>✦</span> Even and odd classification</li>
+        <li><span>✦</span> Prime and composite status</li>
+        <li><span>✦</span> Squares and cubes</li>
+        <li><span>✦</span> Divisibility and factors</li>
+      </ul>
+    </aside>
+
   </div>
 
-  <div class="message" id="message" role="alert"></div>
+  <section class="results" id="results" aria-live="polite" aria-atomic="false">
+    <div class="results-heading">
+      <div>
+        <h2>Your number <span>report.</span></h2>
+        <p class="report-intro" id="reportIntro"></p>
+      </div>
+      <span class="report-tag">ANALYSIS COMPLETE</span>
+    </div>
 
-  <section class="results" id="results" aria-live="polite">
-    <h2>Your Number Report 💗</h2>
-    <p class="result-intro" id="reportIntro"></p>
-
-    <div class="grid" id="resultGrid"></div>
+    <div class="result-grid" id="resultGrid"></div>
   </section>
-</section>
 </main>
 
 <footer>
-  Created with care by <strong>AsenathiCodes</strong><br>
-  Making mathematics easier to explore.
+  <span>© 2026 <strong>ASENATHICODES</strong></span>
+  <span>SMALL TOOLS. PRACTICAL THINKING.</span>
 </footer>
 
 </div>
 
 <script>
+"use strict";
+
+const numberInput = document.getElementById("numberInput");
+const message = document.getElementById("message");
+const results = document.getElementById("results");
+const resultGrid = document.getElementById("resultGrid");
+const reportIntro = document.getElementById("reportIntro");
+
 function setNumber(value) {
-  document.getElementById("numberInput").value = value;
+  numberInput.value = value;
   analyseNumber();
 }
 
-function analyseNumber() {
-  const input = document.getElementById("numberInput");
-  const message = document.getElementById("message");
-  const results = document.getElementById("results");
-  const grid = document.getElementById("resultGrid");
+function isPrime(number) {
+  if (!Number.isSafeInteger(number) || number < 2) {
+    return false;
+  }
 
-  const raw = input.value.trim();
+  for (let i = 2; i <= Math.sqrt(number); i++) {
+    if (number % i === 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function getFactors(number) {
+  const absolute = Math.abs(number);
+
+  if (number === 0) {
+    return "Zero has infinitely many factors";
+  }
+
+  if (!Number.isSafeInteger(number) || absolute > 100000) {
+    return "Factor listing is limited to whole numbers up to 100,000";
+  }
+
+  const factors = [];
+
+  for (let i = 1; i <= Math.sqrt(absolute); i++) {
+    if (absolute % i === 0) {
+      factors.push(i);
+
+      if (i !== absolute / i) {
+        factors.push(absolute / i);
+      }
+    }
+  }
+
+  factors.sort((a, b) => a - b);
+
+  return factors.join(", ");
+}
+
+function formatNumber(number) {
+  if (!Number.isFinite(number)) {
+    return "Outside display range";
+  }
+
+  return number.toLocaleString("en-US", {
+    maximumFractionDigits: 10
+  });
+}
+
+function addResultCard(label, value, detail) {
+  const card = document.createElement("article");
+  card.className = "result-card";
+
+  const labelElement = document.createElement("div");
+  labelElement.className = "label";
+  labelElement.textContent = label;
+
+  const valueElement = document.createElement("div");
+  valueElement.className = "value";
+  valueElement.textContent = value;
+
+  const detailElement = document.createElement("div");
+  detailElement.className = "detail";
+  detailElement.textContent = detail;
+
+  card.append(labelElement, valueElement, detailElement);
+  resultGrid.appendChild(card);
+}
+
+function analyseNumber() {
+  const raw = numberInput.value.trim();
 
   if (raw === "") {
     message.textContent = "Please enter a number first.";
@@ -316,115 +703,138 @@ function analyseNumber() {
   }
 
   message.textContent = "";
-  results.style.display = "block";
+  resultGrid.replaceChildren();
 
   const isInteger = Number.isInteger(number);
   const isPositive = number > 0;
   const isNegative = number < 0;
   const isZero = number === 0;
+
   const isEven = isInteger && number % 2 === 0;
   const isOdd = isInteger && number % 2 !== 0;
 
-  function isPrime(n) {
-    if (!Number.isSafeInteger(n) || n < 2) return false;
-    for (let i = 2; i <= Math.sqrt(n); i++) {
-      if (n % i === 0) return false;
-    }
-    return true;
-  }
+  const type = isZero
+    ? "Zero"
+    : isPositive
+      ? "Positive"
+      : "Negative";
+
+  const parity = isInteger
+    ? isEven ? "Even number" : "Odd number"
+    : "Not a whole number";
 
   const prime = isPrime(number);
 
-  let type = isZero ? "Zero" :
-    isPositive ? "Positive" : "Negative";
-
-  let parity = isInteger
-    ? (isEven ? "Even number" : "Odd number")
-    : "Not a whole number";
-
-  let primeResult = isInteger
-    ? (prime ? "Prime number" :
-       number > 1 ? "Composite number" :
-       "Neither prime nor composite")
+  const primeResult = isInteger
+    ? prime
+      ? "Prime number"
+      : number > 1
+        ? "Composite number"
+        : "Neither prime nor composite"
     : "Not applicable";
 
   const absolute = Math.abs(number);
-
   const square = number * number;
   const cube = number * number * number;
 
   const divisibleBy = isInteger
-    ? [2, 3, 5, 10].filter(n => number % n === 0)
+    ? [2, 3, 5, 10].filter(divisor => number % divisor === 0)
     : [];
 
-  let factors = "Available for whole numbers only";
+  const divisibility = isInteger
+    ? divisibleBy.length
+      ? "Divisible by " + divisibleBy.join(", ")
+      : "Not divisible by 2, 3, 5 or 10"
+    : "Available for whole numbers only";
 
-  if (Number.isSafeInteger(number) && number !== 0 &&
-      Math.abs(number) <= 100000) {
-    const found = [];
-    for (let i = 1; i <= absolute; i++) {
-      if (absolute % i === 0) found.push(i);
-    }
-    factors = found.join(", ");
-  } else if (number === 0) {
-    factors = "Zero has infinitely many factors";
-  }
+  const factors = getFactors(number);
 
-  const cards = [
-    ["Number entered", number.toLocaleString("en-US", {
-      maximumFractionDigits: 10
-    }), "Your original number"],
+  addResultCard(
+    "Number entered",
+    formatNumber(number),
+    "Your original number"
+  );
 
-    ["Number type", type, "Based on its value"],
+  addResultCard(
+    "Number type",
+    type,
+    "Positive, negative or zero"
+  );
 
-    ["Parity", parity, "Even or odd classification"],
+  addResultCard(
+    "Parity",
+    parity,
+    "Even or odd classification"
+  );
 
-    ["Prime status", primeResult, "Mathematical classification"],
+  addResultCard(
+    "Prime status",
+    primeResult,
+    "Mathematical classification"
+  );
 
-    ["Whole number?", isInteger ? "Yes" : "No",
-      "Checks whether the number is an integer"],
+  addResultCard(
+    "Whole number?",
+    isInteger ? "Yes" : "No",
+    "Checks whether the value is an integer"
+  );
 
-    ["Absolute value", absolute.toLocaleString("en-US"),
-      "Distance from zero"],
+  addResultCard(
+    "Absolute value",
+    formatNumber(absolute),
+    "Distance from zero"
+  );
 
-    ["Square", square.toLocaleString("en-US"),
-      "The number multiplied by itself"],
+  addResultCard(
+    "Square",
+    formatNumber(square),
+    "The number multiplied by itself"
+  );
 
-    ["Cube", cube.toLocaleString("en-US"),
-      "The number multiplied three times"],
+  addResultCard(
+    "Cube",
+    formatNumber(cube),
+    "The number multiplied three times"
+  );
 
-    ["Divisibility", isInteger
-      ? (divisibleBy.length
-        ? "Divisible by " + divisibleBy.join(", ")
-        : "Not divisible by 2, 3, 5 or 10")
-      : "Available for whole numbers only",
-      "Checks common divisibility rules"],
+  addResultCard(
+    "Divisibility",
+    divisibility,
+    "Checks divisibility by 2, 3, 5 and 10"
+  );
 
-    ["Factors", factors, "Positive factors of the absolute value"]
-  ];
+  addResultCard(
+    "Factors",
+    factors,
+    "Positive factors of the absolute value"
+  );
 
-  document.getElementById("reportIntro").textContent =
-    "Here is the mathematical report for " + number + ".";
+  reportIntro.textContent =
+    "Here is the mathematical report for " + formatNumber(number) + ".";
 
-  grid.innerHTML = cards.map(card => `
-    <div class="result-card">
-      <div class="label">${card[0]}</div>
-      <div class="value">${card[1]}</div>
-      <div class="detail">${card[2]}</div>
-    </div>
-  `).join("");
+  results.style.display = "block";
 
   results.scrollIntoView({
     behavior: "smooth",
-    block: "nearest"
+    block: "start"
   });
 }
 
-document.getElementById("numberInput")
-  .addEventListener("keydown", function(event) {
-    if (event.key === "Enter") analyseNumber();
+document.getElementById("analyseButton")
+  .addEventListener("click", analyseNumber);
+
+document.querySelectorAll(".example").forEach(button => {
+  button.addEventListener("click", () => {
+    setNumber(button.dataset.number);
   });
+});
+
+numberInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    analyseNumber();
+  }
+});
 </script>
 
 </body>
-      </html>
+</html>
