@@ -4,198 +4,908 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211725">
 <title>Personal Budget Manager | AsenathiCodes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+:root{
+  --bg:#211725;
+  --panel:#2b1d30;
+  --panel2:#34243a;
+  --pink:#f0a5d1;
+  --pink2:#f7c6e2;
+  --violet:#b99af5;
+  --mint:#a9e4c6;
+  --text:#fff3fa;
+  --muted:#c3a9bd;
+  --line:#65445f;
+  --danger:#ff9baf;
+  --shadow:0 16px 40px #100b164d;
+}
+
 *{box-sizing:border-box}
+
 body{
-margin:0;padding:25px 16px;
-background:#fff5fa;color:#492b3c;
-font-family:Arial,sans-serif
+  margin:0;
+  padding:28px 16px 45px;
+  background:
+    radial-gradient(ellipse at 10% 0%,#743b7050,transparent 38%),
+    radial-gradient(ellipse at 100% 30%,#54408a35,transparent 38%),
+    var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
 }
-main{max-width:650px;margin:auto}
-header{text-align:center;margin:25px 0 30px}
-h1{color:#c65391;font-size:30px}
-p{line-height:1.6;color:#76566a}
+
+main{max-width:950px;margin:auto}
+
+header{text-align:center;padding:28px 0 24px}
+
+.eyebrow{
+  color:var(--mint);
+  font-family:"DM Mono",monospace;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1{
+  margin:12px 0;
+  font-family:Manrope,sans-serif;
+  font-size:clamp(30px,6vw,46px);
+  letter-spacing:-1.8px;
+  background:linear-gradient(100deg,#fff0fa,var(--pink),var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+header p,.muted{color:var(--muted);line-height:1.6}
+
 .panel{
-background:#ffffff;border:1px solid #f0c5dc;
-border-radius:16px;padding:20px;margin:16px 0;
-box-shadow:0 5px 18px #e9cbdc55
+  background:linear-gradient(145deg,#34243bdf,#291d30f5);
+  border:1px solid #76516e80;
+  border-radius:19px;
+  padding:22px;
+  margin:17px 0;
+  box-shadow:var(--shadow),inset 0 1px #ffffff0b;
 }
-label{display:block;margin:13px 0 7px;color:#814466;font-weight:bold}
+
+.panel h2{
+  margin:0 0 16px;
+  font-family:Manrope,sans-serif;
+  font-size:19px;
+}
+
+.panel-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+label{
+  display:block;
+  margin:13px 0 7px;
+  color:var(--pink2);
+  font-size:13px;
+  font-weight:700;
+}
+
 input,select{
-width:100%;padding:13px;border-radius:9px;
-border:1px solid #e5a9c9;background:#fff8fc;
-color:#492b3c;font-size:15px
+  width:100%;
+  min-width:0;
+  padding:13px 14px;
+  border-radius:11px;
+  border:1px solid #805a78;
+  background:#211725;
+  color:var(--text);
+  font:inherit;
+  font-size:14px;
+  outline:none;
 }
+
+input:focus,select:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px #f0a5d126;
+}
+
+input::placeholder{color:#987f96}
+
 button{
-padding:12px 17px;border:0;border-radius:9px;
-background:#c65391;color:white;font-weight:bold;
-cursor:pointer;margin-top:14px
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  background:linear-gradient(110deg,var(--pink),var(--violet));
+  color:#281829;
+  font:700 13px "DM Sans",sans-serif;
+  cursor:pointer;
+  transition:transform .2s,filter .2s;
 }
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#fff0f7;padding:14px;border-radius:10px;text-align:center}
-.stat small{display:block;color:#875c75;font-size:11px}
-.stat strong{display:block;margin-top:8px;color:#c65391;font-size:18px}
+
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+
+button.secondary{
+  background:#49334d;
+  color:var(--pink2);
+  border:1px solid #795773;
+}
+
+button.danger{
+  background:#542b42;
+  color:#ffb5c3;
+  border:1px solid #94506c;
+}
+
+button.small{padding:8px 11px;font-size:12px}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px 14px;
+}
+
+.full{grid-column:1/-1}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:16px;
+}
+
+#message{
+  min-height:20px;
+  margin:12px 0 0;
+  color:var(--mint);
+  font-size:13px;
+}
+
+.month-control{max-width:260px}
+
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.stat{
+  padding:17px 14px;
+  background:linear-gradient(145deg,#493047,#35243b);
+  border:1px solid #76516e80;
+  border-radius:14px;
+  min-width:0;
+}
+
+.stat small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stat strong{
+  display:block;
+  margin-top:10px;
+  font-family:Manrope,sans-serif;
+  font-size:clamp(17px,3vw,23px);
+  overflow-wrap:anywhere;
+}
+
+.stat:nth-child(1) strong{color:var(--pink)}
+.stat:nth-child(2) strong{color:var(--violet)}
+.stat:nth-child(3) strong{color:var(--mint)}
+
+.track{
+  height:12px;
+  margin-top:19px;
+  background:#50394e;
+  border-radius:30px;
+  overflow:hidden;
+}
+
+#progress{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--pink),var(--violet),var(--mint));
+  border-radius:30px;
+  transition:width .3s;
+}
+
+#budgetStatus{
+  margin:12px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+#budgetStatus.warning{color:var(--danger)}
+#budgetStatus.good{color:var(--mint)}
+
+.breakdown-item{margin:17px 0}
+
+.breakdown-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.breakdown-top span:last-child{
+  color:var(--pink2);
+  font-family:"DM Mono",monospace;
+}
+
+.bar{
+  height:8px;
+  border-radius:20px;
+  background:#513a50;
+  overflow:hidden;
+}
+
+.bar-fill{
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--pink),var(--violet));
+}
+
+.filters{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:10px;
+  margin:12px 0 17px;
+}
+
 .entry{
-display:flex;justify-content:space-between;align-items:center;
-gap:10px;border-bottom:1px solid #f2d5e4;padding:12px 0
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:15px 0;
+  border-bottom:1px solid #76516e65;
 }
-.entry button{margin:0;padding:8px 10px}
-#message{color:#c65391;min-height:20px}
-.track{height:13px;background:#f6dce9;border-radius:20px;overflow:hidden;margin-top:12px}
-#progress{height:100%;width:0;background:#c65391;transition:width .2s}
-footer{text-align:center;color:#a47b93;margin-top:30px;font-size:13px}
-@media(max-width:420px){
-.summary{grid-template-columns:1fr}
-.entry{align-items:flex-start}
+
+.entry:last-child{border-bottom:0}
+
+.entry-info{min-width:0}
+
+.entry-name{
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.entry-meta{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+  line-height:1.5;
+}
+
+.entry-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+
+.entry-amount{
+  color:var(--pink2);
+  font-family:"DM Mono",monospace;
+  font-size:13px;
+}
+
+.entry-buttons{display:flex;gap:6px}
+
+.empty{
+  padding:22px 5px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.badge{
+  display:inline-block;
+  margin-top:6px;
+  padding:4px 8px;
+  border-radius:20px;
+  background:#523b56;
+  color:var(--pink2);
+  font-size:10px;
+}
+
+footer{
+  text-align:center;
+  color:#a98ba4;
+  margin-top:32px;
+  font-size:12px;
+}
+
+footer a{color:var(--pink);text-decoration:none}
+
+@media(max-width:600px){
+  .summary{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .filters{grid-template-columns:1fr}
+  .entry{align-items:flex-start;flex-direction:column}
+  .entry-right{width:100%;justify-content:space-between}
+  .panel{padding:18px}
 }
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
-<h1>Personal Budget Manager</h1>
-<p>Plan your budget, record your expenses and see how much money remains.</p>
+  <div class="eyebrow">ASENATHICODES · PROJECT 05</div>
+  <h1>Personal Budget Manager</h1>
+  <p>Give your money direction. Plan monthly budgets, record spending and understand where your money goes.</p>
 </header>
 
 <section class="panel">
-<h2>Set your budget</h2>
-<label for="budget">Your total budget (R)</label>
-<input id="budget" type="number" min="0" step="0.01" placeholder="e.g. 2000">
-<button onclick="saveBudget()">Save budget</button>
-<p id="message" aria-live="polite"></p>
+  <div class="panel-heading">
+    <h2>Monthly budget</h2>
+    <div class="month-control">
+      <label for="selectedMonth">Choose month</label>
+      <input type="month" id="selectedMonth">
+    </div>
+  </div>
+
+  <label for="budget">Budget for this month (R)</label>
+  <input type="number" id="budget" min="0.01" step="0.01" placeholder="e.g. 5000">
+
+  <div class="actions">
+    <button type="button" id="saveBudget">Save monthly budget</button>
+  </div>
+  <p id="message" aria-live="polite"></p>
 </section>
 
 <section class="panel">
-<h2>Add an expense</h2>
-<label for="expenseName">Expense name</label>
-<input id="expenseName" placeholder="e.g. Groceries">
-<label for="amount">Amount (R)</label>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 250">
-<label for="category">Category</label>
-<select id="category">
-<option>Food</option>
-<option>Transport</option>
-<option>Education</option>
-<option>Shopping</option>
-<option>Other</option>
-</select>
-<button onclick="addExpense()">Add expense</button>
+  <h2 id="expenseFormTitle">Record an expense</h2>
+
+  <form id="expenseForm">
+    <div class="form-grid">
+      <div>
+        <label for="expenseName">Expense name</label>
+        <input id="expenseName" maxlength="80" placeholder="e.g. Groceries" required>
+      </div>
+
+      <div>
+        <label for="amount">Amount (R)</label>
+        <input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 450" required>
+      </div>
+
+      <div>
+        <label for="category">Category</label>
+        <select id="category">
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Education</option>
+          <option>Shopping</option>
+          <option>Bills</option>
+          <option>Health</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="expenseDate">Expense date</label>
+        <input id="expenseDate" type="date" required>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" id="submitExpense">Add expense</button>
+      <button type="button" class="secondary" id="cancelEdit" hidden>Cancel editing</button>
+    </div>
+  </form>
 </section>
 
 <section class="panel">
-<h2>Budget summary</h2>
-<div class="summary">
-<div class="stat"><small>Total budget</small><strong id="totalBudget">R0.00</strong></div>
-<div class="stat"><small>Total spent</small><strong id="spent">R0.00</strong></div>
-<div class="stat"><small>Money remaining</small><strong id="remaining">R0.00</strong></div>
-</div>
-<div class="track"><div id="progress"></div></div>
-<p id="budgetStatus">Set a budget to begin.</p>
+  <div class="panel-heading">
+    <h2>Budget overview</h2>
+    <span class="badge" id="overviewMonth">Current month</span>
+  </div>
+
+  <div class="summary">
+    <div class="stat">
+      <small>Monthly budget</small>
+      <strong id="totalBudget">R0.00</strong>
+    </div>
+    <div class="stat">
+      <small>Total spent</small>
+      <strong id="spent">R0.00</strong>
+    </div>
+    <div class="stat">
+      <small>Money remaining</small>
+      <strong id="remaining">R0.00</strong>
+    </div>
+  </div>
+
+  <div class="track">
+    <div id="progress"></div>
+  </div>
+  <p id="budgetStatus" aria-live="polite">Set a budget to begin.</p>
 </section>
 
 <section class="panel">
-<h2>Expense records</h2>
-<div id="expenseList">No expenses recorded yet.</div>
-<button onclick="clearAll()">Clear all records</button>
+  <h2>Spending by category</h2>
+  <div id="categoryBreakdown" class="empty">No spending recorded for this month yet.</div>
 </section>
 
-<p><a href="index.html" style="color:#c65391">← Back to Portfolio</a></p>
-<footer>Created by AsenathiCodes</footer>
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Expense records</h2>
+    <button type="button" class="secondary small" id="exportCSV">Export CSV</button>
+  </div>
+
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search expenses...">
+    <select id="categoryFilter">
+      <option value="">All categories</option>
+      <option>Food</option>
+      <option>Transport</option>
+      <option>Education</option>
+      <option>Shopping</option>
+      <option>Bills</option>
+      <option>Health</option>
+      <option>Entertainment</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div id="expenseList" aria-live="polite"></div>
+
+  <div class="actions">
+    <button type="button" class="danger" id="clearMonth">Clear this month's records</button>
+  </div>
+</section>
+
+<p><a href="index.html" style="color:#f0a5d1;text-decoration:none">← Back to Portfolio</a></p>
+
+<footer>Designed and developed by AsenathiCodes</footer>
 </main>
 
 <script>
-let budget = 0;
-let expenses = [];
+"use strict";
+
+const STORAGE_KEY = "asenathicodesPersonalBudget_v1";
+
+const $ = id => document.getElementById(id);
+
+const categories = [
+  "Food","Transport","Education","Shopping",
+  "Bills","Health","Entertainment","Other"
+];
+
+let data = {
+  budgets: {},
+  expenses: []
+};
+
+let editingId = null;
+
+function today(){
+  const date = new Date();
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0,10);
+}
+
+function currentMonth(){
+  return today().slice(0,7);
+}
 
 function money(value){
-return "R" + value.toFixed(2);
+  return "R" + Number(value).toLocaleString("en-ZA", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
+function createId(){
+  return "expense-" + Date.now() + "-" + Math.random().toString(36).slice(2,9);
+}
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  }catch(error){
+    showMessage("Could not save data. Check your browser storage.", true);
+    return false;
+  }
+}
+
+function loadData(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(!saved) return;
+
+    const parsed = JSON.parse(saved);
+
+    if(parsed && typeof parsed === "object"){
+      data.budgets =
+        parsed.budgets && typeof parsed.budgets === "object"
+          ? parsed.budgets : {};
+
+      data.expenses =
+        Array.isArray(parsed.expenses)
+          ? parsed.expenses.filter(item =>
+              item &&
+              typeof item.id === "string" &&
+              typeof item.name === "string" &&
+              Number.isFinite(Number(item.amount)) &&
+              Number(item.amount) > 0 &&
+              typeof item.date === "string"
+            )
+          : [];
+    }
+  }catch(error){
+    showMessage("Saved data could not be loaded.", true);
+  }
+}
+
+function showMessage(message,error=false){
+  $("message").textContent = message;
+  $("message").style.color = error ? "var(--danger)" : "var(--mint)";
+}
+
+function selectedMonth(){
+  return $("selectedMonth").value || currentMonth();
+}
+
+function monthlyExpenses(){
+  return data.expenses.filter(item => item.date.slice(0,7) === selectedMonth());
+}
+
+function monthlyBudget(){
+  return Number(data.budgets[selectedMonth()] || 0);
 }
 
 function saveBudget(){
-const value = Number(document.getElementById("budget").value);
-if(!Number.isFinite(value) || value <= 0){
-document.getElementById("message").textContent = "Enter a valid budget.";
-return;
-}
-budget = value;
-document.getElementById("message").textContent = "Budget saved successfully.";
-updateDisplay();
-}
+  const input = $("budget");
+  const value = Number(input.value);
 
-function addExpense(){
-const name = document.getElementById("expenseName").value.trim();
-const amount = Number(document.getElementById("amount").value);
-const category = document.getElementById("category").value;
+  if(!Number.isFinite(value) || value <= 0){
+    showMessage("Enter a valid budget greater than zero.",true);
+    return;
+  }
 
-if(!name || !Number.isFinite(amount) || amount <= 0){
-document.getElementById("message").textContent = "Enter a valid expense name and amount.";
-return;
+  data.budgets[selectedMonth()] = Math.round(value * 100) / 100;
+  saveData();
+  render();
+  showMessage("Monthly budget saved successfully.");
 }
 
-expenses.push({name,amount,category});
-document.getElementById("expenseName").value = "";
-document.getElementById("amount").value = "";
-document.getElementById("message").textContent = "Expense added.";
-updateDisplay();
+function addOrUpdateExpense(event){
+  event.preventDefault();
+
+  const name = $("expenseName").value.trim();
+  const amount = Number($("amount").value);
+  const category = $("category").value;
+  const date = $("expenseDate").value;
+
+  if(!name || name.length > 80){
+    showMessage("Enter an expense name of up to 80 characters.",true);
+    return;
+  }
+
+  if(!Number.isFinite(amount) || amount <= 0){
+    showMessage("Enter a valid amount greater than zero.",true);
+    return;
+  }
+
+  if(!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)){
+    showMessage("Choose a valid expense date.",true);
+    return;
+  }
+
+  const cleanAmount = Math.round(amount * 100) / 100;
+
+  if(editingId){
+    const item = data.expenses.find(expense => expense.id === editingId);
+    if(!item) return;
+
+    Object.assign(item,{name,amount:cleanAmount,category,date});
+    showMessage("Expense updated successfully.");
+  }else{
+    data.expenses.push({
+      id:createId(),
+      name,
+      amount:cleanAmount,
+      category,
+      date
+    });
+    showMessage("Expense added successfully.");
+  }
+
+  saveData();
+  resetForm();
+  render();
 }
 
-function removeExpense(index){
-expenses.splice(index,1);
-updateDisplay();
+function resetForm(){
+  editingId = null;
+  $("expenseForm").reset();
+  $("expenseDate").value = today();
+  $("expenseFormTitle").textContent = "Record an expense";
+  $("submitExpense").textContent = "Add expense";
+  $("cancelEdit").hidden = true;
 }
 
-function clearAll(){
-expenses = [];
-document.getElementById("message").textContent = "Expense records cleared.";
-updateDisplay();
+function editExpense(id){
+  const item = data.expenses.find(expense => expense.id === id);
+  if(!item) return;
+
+  editingId = id;
+  $("expenseName").value = item.name;
+  $("amount").value = item.amount;
+  $("category").value = item.category;
+  $("expenseDate").value = item.date;
+
+  $("expenseFormTitle").textContent = "Edit expense";
+  $("submitExpense").textContent = "Save changes";
+  $("cancelEdit").hidden = false;
+
+  $("expenseFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function updateDisplay(){
-const spent = expenses.reduce((sum,item)=>sum+item.amount,0);
-const remaining = budget-spent;
-const percent = budget > 0 ? Math.min((spent/budget)*100,100) : 0;
+function removeExpense(id){
+  const item = data.expenses.find(expense => expense.id === id);
+  if(!item) return;
 
-document.getElementById("totalBudget").textContent = money(budget);
-document.getElementById("spent").textContent = money(spent);
-document.getElementById("remaining").textContent = money(remaining);
-document.getElementById("progress").style.width = percent + "%";
+  if(!confirm("Delete this expense record?")) return;
 
-const status = document.getElementById("budgetStatus");
-if(budget <= 0){
-status.textContent = "Set a budget to begin.";
-}else if(remaining < 0){
-status.textContent = "You have exceeded your budget by " + money(Math.abs(remaining)) + ".";
-}else{
-status.textContent = money(remaining) + " remaining in your budget.";
+  data.expenses = data.expenses.filter(expense => expense.id !== id);
+
+  if(editingId === id) resetForm();
+
+  saveData();
+  render();
+  showMessage("Expense deleted.");
 }
 
-const list = document.getElementById("expenseList");
-list.replaceChildren();
+function clearMonth(){
+  const records = monthlyExpenses();
 
-if(expenses.length === 0){
-list.textContent = "No expenses recorded yet.";
-return;
+  if(records.length === 0){
+    showMessage("There are no records to clear.",true);
+    return;
+  }
+
+  if(!confirm("Delete all expense records for " + selectedMonth() + "? This cannot be undone.")){
+    return;
+  }
+
+  const ids = new Set(records.map(item => item.id));
+  data.expenses = data.expenses.filter(item => !ids.has(item.id));
+
+  if(editingId && ids.has(editingId)) resetForm();
+
+  saveData();
+  render();
+  showMessage("This month's expense records have been cleared.");
 }
 
-expenses.forEach((item,index)=>{
-const row = document.createElement("div");
-row.className = "entry";
+function createElement(tag,className,text){
+  const element = document.createElement(tag);
+  if(className) element.className = className;
+  if(text !== undefined) element.textContent = text;
+  return element;
+}
 
-const details = document.createElement("span");
-details.textContent = item.name + " · " + item.category + " · " + money(item.amount);
+function renderSummary(){
+  const expenses = monthlyExpenses();
+  const budget = monthlyBudget();
+  const spent = expenses.reduce((sum,item) => sum + Number(item.amount),0);
+  const remaining = budget - spent;
+  const percentage = budget > 0 ? (spent / budget) * 100 : 0;
 
-const remove = document.createElement("button");
-remove.textContent = "Remove";
-remove.type = "button";
-remove.addEventListener("click",()=>removeExpense(index));
+  $("budget").value = budget || "";
+  $("totalBudget").textContent = money(budget);
+  $("spent").textContent = money(spent);
+  $("remaining").textContent = money(remaining);
+  $("overviewMonth").textContent = selectedMonth();
 
-row.append(details,remove);
-list.appendChild(row);
+  $("progress").style.width = Math.min(percentage,100) + "%";
+
+  const status = $("budgetStatus");
+  status.className = "";
+
+  if(budget <= 0){
+    status.textContent = "Set a monthly budget to start tracking your spending.";
+  }else if(remaining < 0){
+    status.textContent = "You are over budget by " + money(Math.abs(remaining)) +
+      ". Your spending is " + percentage.toFixed(1) + "% of your budget.";
+    status.className = "warning";
+  }else if(remaining === 0){
+    status.textContent = "You have used your entire monthly budget.";
+    status.className = "warning";
+  }else{
+    status.textContent = money(remaining) + " remaining. You have used " +
+      percentage.toFixed(1) + "% of your monthly budget.";
+    status.className = "good";
+  }
+}
+
+function renderBreakdown(){
+  const container = $("categoryBreakdown");
+  container.replaceChildren();
+
+  const expenses = monthlyExpenses();
+
+  if(expenses.length === 0){
+    container.textContent = "No spending recorded for this month yet.";
+    container.className = "empty";
+    return;
+  }
+
+  container.className = "";
+
+  const totals = {};
+
+  expenses.forEach(item => {
+    totals[item.category] = (totals[item.category] || 0) + Number(item.amount);
+  });
+
+  const sorted = Object.entries(totals).sort((a,b) => b[1] - a[1]);
+  const maximum = Math.max(...sorted.map(item => item[1]));
+
+  sorted.forEach(([category,total]) => {
+    const wrapper = createElement("div","breakdown-item");
+    const top = createElement("div","breakdown-top");
+    top.append(
+      createElement("span","",category),
+      createElement("span","",money(total))
+    );
+
+    const bar = createElement("div","bar");
+    const fill = createElement("div","bar-fill");
+    fill.style.width = (total / maximum * 100) + "%";
+
+    bar.append(fill);
+    wrapper.append(top,bar);
+    container.append(wrapper);
+  });
+}
+
+function renderExpenses(){
+  const container = $("expenseList");
+  container.replaceChildren();
+
+  const search = $("search").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+
+  const records = monthlyExpenses()
+    .filter(item =>
+      item.name.toLowerCase().includes(search) &&
+      (!category || item.category === category)
+    )
+    .sort((a,b) => b.date.localeCompare(a.date));
+
+  if(records.length === 0){
+    container.append(
+      createElement("div","empty",
+        monthlyExpenses().length === 0
+          ? "No expenses recorded for this month yet."
+          : "No expenses match your search or category filter."
+      )
+    );
+    return;
+  }
+
+  records.forEach(item => {
+    const row = createElement("div","entry");
+    const info = createElement("div","entry-info");
+    const right = createElement("div","entry-right");
+    const buttons = createElement("div","entry-buttons");
+
+    info.append(
+      createElement("div","entry-name",item.name),
+      createElement("div","entry-meta",item.category + " · " + item.date)
+    );
+
+    right.append(createElement("div","entry-amount",money(item.amount)));
+
+    const edit = createElement("button","secondary small","Edit");
+    edit.type = "button";
+    edit.addEventListener("click",() => editExpense(item.id));
+
+    const remove = createElement("button","danger small","Delete");
+    remove.type = "button";
+    remove.addEventListener("click",() => removeExpense(item.id));
+
+    buttons.append(edit,remove);
+    right.append(buttons);
+    row.append(info,right);
+    container.append(row);
+  });
+}
+
+function render(){
+  renderSummary();
+  renderBreakdown();
+  renderExpenses();
+}
+
+function csvCell(value){
+  let text = String(value ?? "");
+
+  if(/^[\s]*[=+\-@]/.test(text)){
+    text = "'" + text;
+  }
+
+  return '"' + text.replace(/"/g,'""') + '"';
+}
+
+function exportCSV(){
+  const search = $("search").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+
+  const records = monthlyExpenses().filter(item =>
+    item.name.toLowerCase().includes(search) &&
+    (!category || item.category === category)
+  );
+
+  if(records.length === 0){
+    showMessage("No matching records to export.",true);
+    return;
+  }
+
+  const rows = [
+    ["Expense name","Amount (R)","Category","Date"],
+    ...records.map(item => [
+      item.name,
+      Number(item.amount).toFixed(2),
+      item.category,
+      item.date
+    ])
+  ];
+
+  const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv],{type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "personal-budget-" + selectedMonth() + ".csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+  showMessage("CSV file prepared successfully.");
+}
+
+$("saveBudget").addEventListener("click",saveBudget);
+$("expenseForm").addEventListener("submit",addOrUpdateExpense);
+$("cancelEdit").addEventListener("click",resetForm);
+$("clearMonth").addEventListener("click",clearMonth);
+$("exportCSV").addEventListener("click",exportCSV);
+
+$("selectedMonth").addEventListener("change",() => {
+  showMessage("");
+  resetForm();
+  render();
 });
-}
 
-updateDisplay();
+$("search").addEventListener("input",renderExpenses);
+$("categoryFilter").addEventListener("change",renderExpenses);
+
+loadData();
+
+$("selectedMonth").value = currentMonth();
+$("expenseDate").value = today();
+
+render();
 </script>
 </body>
 </html>
