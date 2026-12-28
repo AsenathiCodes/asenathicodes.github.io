@@ -4,150 +4,431 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Inventory Manager</title>
+<meta name="theme-color" content="#211725">
+<title>Smart Inventory Manager | AsenathiCodes</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --pink:#e85d9e;
-  --light:#fff0f6;
-  --dark:#632344;
-  --border:#f2c6da;
+  --bg:#211725;
+  --panel:#2b2031;
+  --panel2:#33263a;
+  --pink:#f0a5d1;
+  --pink2:#f7c6e2;
+  --violet:#bd9af5;
+  --mint:#a9e4c6;
+  --text:#fff5fc;
+  --muted:#b9a8bb;
+  --border:rgba(247,198,226,.15);
+  --red:#ff9cae;
+  --amber:#f4ce91;
+  --shadow:0 15px 40px rgba(0,0,0,.2);
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
-  padding:20px;
-  font-family:Arial,sans-serif;
-  background:#fff7fb;
-  color:#44283a;
+  padding:24px 16px 45px;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(240,165,209,.13),transparent 35%),
+    radial-gradient(ellipse at 95% 20%,rgba(189,154,245,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
 }
-.container{max-width:1000px;margin:auto}
-header{text-align:center;margin-bottom:25px}
-header h1{color:var(--dark);margin-bottom:8px}
-header p{color:#79546a}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--pink);
+  outline-offset:3px;
+}
+
+.container{max-width:1180px;margin:auto}
+
+.topbar{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  margin-bottom:28px;
+}
+
+.brand{
+  color:var(--pink2);
+  font-family:'DM Mono',monospace;
+  font-size:12px;letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.back-link{
+  color:var(--muted);text-decoration:none;font-size:13px;
+}
+.back-link:hover{color:var(--pink2)}
+
+header{margin-bottom:28px}
+.eyebrow{
+  color:var(--mint);font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+}
+h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(30px,6vw,48px);
+  line-height:1.12;margin:10px 0;
+  letter-spacing:-1.8px;
+}
+h1 span{
+  background:linear-gradient(100deg,var(--pink2),var(--violet));
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+header p{color:var(--muted);max-width:600px;line-height:1.7;margin:0}
+
 .stats{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-  gap:12px;margin-bottom:22px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;margin-bottom:22px;
 }
+
 .stat,.panel{
-  background:white;
-  padding:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
   border:1px solid var(--border);
-  border-radius:14px;
+  border-radius:17px;
+  box-shadow:var(--shadow);
 }
-.stat h3{font-size:13px;color:#80546d;margin:0 0 10px}
-.stat strong{font-size:25px;color:var(--pink)}
-.panel{margin-bottom:20px}
-h2{color:var(--dark);font-size:19px;margin-top:0}
+
+.stat{padding:18px}
+.stat-label{
+  color:var(--muted);font-size:12px;margin-bottom:12px;
+}
+.stat-value{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(21px,3vw,29px);
+  font-weight:800;color:var(--pink2);
+  overflow-wrap:anywhere;
+}
+.stat-note{font-size:11px;color:var(--muted);margin-top:7px}
+
+.panel{padding:22px;margin-bottom:20px}
+.panel-heading{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:17px;
+}
+h2{
+  font-family:Manrope,sans-serif;
+  font-size:18px;margin:0;
+}
+.panel-description{color:var(--muted);font-size:12px;margin:6px 0 0}
+
 .form-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:12px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
 }
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
-input,select{
-  width:100%;padding:11px;
+.field label{
+  display:block;font-size:12px;
+  font-weight:700;color:var(--pink2);
+  margin-bottom:7px;
+}
+input,select,textarea{
+  width:100%;min-width:0;
+  padding:12px 13px;
+  color:var(--text);
+  background:rgba(20,13,24,.65);
   border:1px solid var(--border);
-  border-radius:8px;font-size:14px;
-  background:white;
+  border-radius:10px;
+  font-size:13px;
 }
-button{
-  border:0;border-radius:8px;
-  padding:11px 16px;
-  cursor:pointer;font-weight:bold;
+input::placeholder,textarea::placeholder{color:#8f8094}
+select option{background:#2b2031;color:white}
+textarea{resize:vertical;min-height:75px}
+
+.actions{
+  display:flex;flex-wrap:wrap;gap:9px;margin-top:17px;
 }
-.primary{background:var(--pink);color:white}
-.secondary{background:var(--light);color:var(--dark)}
-.danger{background:#ffe7e7;color:#a52b40}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.search{margin-bottom:14px}
+.btn{
+  border:1px solid transparent;
+  border-radius:10px;padding:11px 16px;
+  font-size:12px;font-weight:700;
+  transition:transform .18s,opacity .18s;
+}
+.btn:hover{transform:translateY(-1px);opacity:.92}
+.btn-primary{
+  background:linear-gradient(110deg,var(--pink),var(--violet));
+  color:#26172b;
+}
+.btn-secondary{
+  background:rgba(240,165,209,.1);
+  border-color:var(--border);color:var(--pink2);
+}
+.btn-mint{
+  background:rgba(169,228,198,.13);
+  border-color:rgba(169,228,198,.25);color:var(--mint);
+}
+.btn-danger{
+  background:rgba(255,156,174,.1);
+  border-color:rgba(255,156,174,.2);color:var(--red);
+}
+.btn-small{padding:7px 10px;font-size:11px}
+
+.toolbar{
+  display:grid;
+  grid-template-columns:minmax(180px,2fr) repeat(2,minmax(130px,1fr));
+  gap:10px;margin-bottom:15px;
+}
+
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #f5dce8;font-size:13px}
-th{background:var(--light);color:var(--dark)}
-.status{font-weight:bold}
-.in-stock{color:#23834b}
-.low-stock{color:#c27a13}
-.out-stock{color:#c03950}
-.empty{text-align:center;color:#92778a;padding:25px}
-.small{font-size:12px;color:#92778a}
-footer{text-align:center;color:#92778a;font-size:12px;margin-top:25px}
+table{width:100%;border-collapse:collapse;min-width:790px}
+th,td{
+  text-align:left;padding:13px 11px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;vertical-align:middle;
+}
+th{
+  color:var(--pink2);font-size:10px;
+  text-transform:uppercase;letter-spacing:.8px;
+  background:rgba(240,165,209,.06);
+}
+td{color:#eee2ee}
+tbody tr:hover{background:rgba(240,165,209,.035)}
+
+.product-name{font-weight:700;color:var(--text)}
+.subtext{font-size:10px;color:var(--muted);margin-top:4px}
+
+.status{
+  display:inline-block;padding:5px 9px;
+  border-radius:20px;font-size:10px;font-weight:700;
+}
+.in-stock{color:var(--mint);background:rgba(169,228,198,.1)}
+.low-stock{color:var(--amber);background:rgba(244,206,145,.1)}
+.out-stock{color:var(--red);background:rgba(255,156,174,.1)}
+
+.row-actions{display:flex;gap:5px;flex-wrap:wrap}
+.empty{
+  text-align:center;padding:28px 12px;
+  color:var(--muted);font-size:13px;
+}
+.hidden{display:none!important}
+
+.alert-list{display:grid;gap:9px}
+.alert-item{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
+  padding:12px 14px;border-radius:11px;
+  background:rgba(244,206,145,.06);
+  border:1px solid rgba(244,206,145,.13);
+  font-size:12px;
+}
+.alert-item strong{color:var(--amber)}
+.alert-item.out{background:rgba(255,156,174,.06);border-color:rgba(255,156,174,.16)}
+.alert-item.out strong{color:var(--red)}
+
+.message{
+  padding:11px 13px;border-radius:9px;
+  font-size:12px;margin-top:13px;
+  background:rgba(169,228,198,.08);
+  color:var(--mint);
+  border:1px solid rgba(169,228,198,.15);
+}
+.message.error{
+  color:var(--red);
+  background:rgba(255,156,174,.08);
+  border-color:rgba(255,156,174,.15);
+}
+
+.export-row{display:flex;gap:9px;flex-wrap:wrap}
+.history-type{font-weight:700}
+.history-in{color:var(--mint)}
+.history-out{color:var(--red)}
+
+footer{
+  text-align:center;color:var(--muted);
+  font-size:11px;line-height:1.8;margin-top:28px;
+}
+footer span{color:var(--pink2)}
+
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .toolbar input{grid-column:1/-1}
+}
+@media(max-width:480px){
+  body{padding:19px 12px 35px}
+  .panel{padding:16px}
+  .form-grid{grid-template-columns:1fr}
+  .toolbar{grid-template-columns:1fr}
+  .toolbar input{grid-column:auto}
+  .stat{padding:14px}
+  .actions .btn{flex:1}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
+<div class="topbar">
+  <div class="brand">ASENATHI MALEKE · ASENATHICODES</div>
+  <a class="back-link" href="index.html">← Back to portfolio</a>
+</div>
+
 <header>
-  <h1>Smart Inventory Manager</h1>
-  <p>Manage products, monitor stock and track inventory value.</p>
+  <div class="eyebrow">Project 07 · Business Operations</div>
+  <h1>Smart <span>Inventory Manager</span></h1>
+  <p>Manage products, record stock movements, monitor low-stock items and understand the value of your inventory.</p>
 </header>
 
 <section class="stats">
   <div class="stat">
-    <h3>Total Products</h3>
-    <strong id="totalProducts">0</strong>
+    <div class="stat-label">Total Products</div>
+    <div class="stat-value" id="totalProducts">0</div>
+    <div class="stat-note">Products in your inventory</div>
   </div>
   <div class="stat">
-    <h3>Total Units</h3>
-    <strong id="totalUnits">0</strong>
+    <div class="stat-label">Total Units</div>
+    <div class="stat-value" id="totalUnits">0</div>
+    <div class="stat-note">Available stock quantity</div>
   </div>
   <div class="stat">
-    <h3>Low Stock Items</h3>
-    <strong id="lowStock">0</strong>
+    <div class="stat-label">Stock Alerts</div>
+    <div class="stat-value" id="stockAlerts">0</div>
+    <div class="stat-note">Low or out-of-stock products</div>
   </div>
   <div class="stat">
-    <h3>Inventory Value</h3>
-    <strong id="inventoryValue">R0.00</strong>
+    <div class="stat-label">Inventory Value</div>
+    <div class="stat-value" id="inventoryValue">R0.00</div>
+    <div class="stat-note">Quantity × unit price</div>
   </div>
 </section>
 
-<section class="panel">
-  <h2 id="formTitle">Add a Product</h2>
+<section class="panel" id="productPanel">
+  <div class="panel-heading">
+    <div>
+      <h2 id="formTitle">Add a Product</h2>
+      <p class="panel-description">Create a product record or update its details.</p>
+    </div>
+  </div>
 
   <form id="productForm">
     <div class="form-grid">
-      <div>
+      <div class="field">
         <label for="productName">Product Name</label>
-        <input id="productName" required maxlength="80"
-          placeholder="e.g. Notebook">
+        <input id="productName" required maxlength="80" placeholder="e.g. Notebook">
       </div>
-      <div>
+      <div class="field">
         <label for="category">Category</label>
-        <input id="category" required maxlength="50"
-          placeholder="e.g. Stationery">
+        <input id="category" required maxlength="50" placeholder="e.g. Stationery">
       </div>
-      <div>
-        <label for="quantity">Quantity</label>
-        <input id="quantity" type="number" min="0"
-          step="1" required placeholder="0">
+      <div class="field">
+        <label for="quantity">Opening Quantity</label>
+        <input id="quantity" type="number" min="0" step="1" required placeholder="0">
       </div>
-      <div>
+      <div class="field">
         <label for="price">Unit Price (R)</label>
-        <input id="price" type="number" min="0"
-          step="0.01" required placeholder="0.00">
+        <input id="price" type="number" min="0" step="0.01" required placeholder="0.00">
       </div>
-      <div>
+      <div class="field">
         <label for="minimum">Minimum Stock Level</label>
-        <input id="minimum" type="number" min="0"
-          step="1" value="5" required>
+        <input id="minimum" type="number" min="0" step="1" value="5" required>
       </div>
     </div>
 
     <div class="actions">
-      <button class="primary" type="submit" id="saveButton">
-        Add Product
-      </button>
-      <button class="secondary" type="button"
-        id="cancelButton" hidden>Cancel Edit</button>
+      <button class="btn btn-primary" type="submit" id="saveButton">Add Product</button>
+      <button class="btn btn-secondary hidden" type="button" id="cancelButton">Cancel Edit</button>
     </div>
+    <div id="productMessage" aria-live="polite"></div>
   </form>
 </section>
 
 <section class="panel">
-  <h2>Product Inventory</h2>
+  <div class="panel-heading">
+    <div>
+      <h2>Record Stock Movement</h2>
+      <p class="panel-description">Record stock received or stock removed from inventory.</p>
+    </div>
+  </div>
 
-  <input class="search" id="search"
-    placeholder="Search by product name or category...">
+  <form id="movementForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="movementProduct">Product</label>
+        <select id="movementProduct" required>
+          <option value="">Select a product</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="movementType">Movement Type</label>
+        <select id="movementType" required>
+          <option value="in">Stock In — received</option>
+          <option value="out">Stock Out — removed</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="movementQuantity">Quantity</label>
+        <input id="movementQuantity" type="number" min="1" step="1" required placeholder="e.g. 10">
+      </div>
+      <div class="field">
+        <label for="movementDate">Date</label>
+        <input id="movementDate" type="date" required>
+      </div>
+      <div class="field">
+        <label for="movementReason">Reason</label>
+        <select id="movementReason" required>
+          <option value="Purchase / Restock">Purchase / Restock</option>
+          <option value="Customer Sale">Customer Sale</option>
+          <option value="Return">Return</option>
+          <option value="Damaged Goods">Damaged Goods</option>
+          <option value="Internal Use">Internal Use</option>
+          <option value="Stock Correction">Stock Correction</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="movementNote">Additional Notes (optional)</label>
+        <input id="movementNote" maxlength="150" placeholder="Reference or extra details">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-mint" type="submit">Save Stock Movement</button>
+    </div>
+    <div id="movementMessage" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Stock Alerts</h2>
+      <p class="panel-description">Products that need your attention.</p>
+    </div>
+  </div>
+  <div class="alert-list" id="alertList"></div>
+  <div class="empty hidden" id="noAlerts">No stock alerts. All products are above their minimum levels.</div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Product Inventory</h2>
+      <p class="panel-description">Search, filter, edit or remove product records.</p>
+    </div>
+    <button class="btn btn-secondary btn-small" id="exportProducts" type="button">Export Products CSV</button>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search products or categories...">
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+    </select>
+    <select id="statusFilter">
+      <option value="">All Stock Statuses</option>
+      <option value="in">In Stock</option>
+      <option value="low">Low Stock</option>
+      <option value="out">Out of Stock</option>
+    </select>
+  </div>
 
   <div class="table-wrap">
     <table>
@@ -158,145 +439,436 @@ footer{text-align:center;color:#92778a;font-size:12px;margin-top:25px}
           <th>Quantity</th>
           <th>Unit Price</th>
           <th>Total Value</th>
-          <th>Stock Status</th>
+          <th>Minimum</th>
+          <th>Status</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody id="inventoryBody"></tbody>
     </table>
   </div>
-  <p class="empty" id="emptyMessage">No products added yet.</p>
+  <div class="empty" id="emptyMessage">No products added yet.</div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Stock Movement History</h2>
+      <p class="panel-description">A record of stock received, removed and adjusted.</p>
+    </div>
+    <button class="btn btn-secondary btn-small" id="exportMovements" type="button">Export History CSV</button>
+  </div>
+
+  <div class="toolbar">
+    <input id="historySearch" type="search" placeholder="Search movement history...">
+    <select id="historyType">
+      <option value="">All Movements</option>
+      <option value="in">Stock In</option>
+      <option value="out">Stock Out</option>
+    </select>
+    <select id="historyProduct">
+      <option value="">All Products</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Product</th>
+          <th>Movement</th>
+          <th>Quantity</th>
+          <th>Reason</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="historyEmpty">No stock movements recorded yet.</div>
 </section>
 
 <footer>
-  Smart Inventory Manager · Inventory made simple
+  <span>ASENATHICODES</span> · Smart Inventory Manager<br>
+  Inventory management made practical.
 </footer>
 </div>
 
 <script>
-const STORAGE_KEY = "smartInventoryProducts";
+"use strict";
+
+const STORAGE_KEY = "asenathicodesInventory_v2";
+const OLD_STORAGE_KEY = "smartInventoryProducts";
 
 let products = [];
+let movements = [];
 let editingId = null;
 
 const $ = id => document.getElementById(id);
 
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  if (Array.isArray(saved)) products = saved;
-} catch {
-  products = [];
+function makeId(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 
-function saveData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-  } catch {
-    alert("Could not save data in this browser.");
+function validProduct(p){
+  return p && typeof p.name === "string" &&
+    typeof p.category === "string" &&
+    Number.isSafeInteger(p.quantity) && p.quantity >= 0 &&
+    Number.isFinite(p.price) && p.price >= 0 &&
+    Number.isSafeInteger(p.minimum) && p.minimum >= 0;
+}
+
+function loadData(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+    if(saved && Array.isArray(saved.products) && Array.isArray(saved.movements)){
+      products = saved.products.filter(validProduct).map(p => ({
+        ...p,
+        id:String(p.id || makeId())
+      }));
+
+      movements = saved.movements.filter(m =>
+        m && typeof m.productName === "string" &&
+        (m.type === "in" || m.type === "out") &&
+        Number.isSafeInteger(m.quantity) && m.quantity > 0
+      );
+      return;
+    }
+
+    // Import records from the original project.
+    const old = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || "[]");
+
+    if(Array.isArray(old)){
+      products = old.filter(validProduct).map(p => ({
+        id:String(p.id || makeId()),
+        name:p.name.trim(),
+        category:p.category.trim(),
+        quantity:p.quantity,
+        price:p.price,
+        minimum:p.minimum
+      }));
+    }
+    saveData();
+  }catch(error){
+    products = [];
+    movements = [];
   }
 }
 
-function money(amount) {
-  return "R" + amount.toFixed(2);
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({products,movements}));
+    return true;
+  }catch(error){
+    showMessage("productMessage","Could not save data. Browser storage may be full.","error");
+    return false;
+  }
 }
 
-function stockStatus(product) {
-  if (product.quantity === 0) {
-    return ["Out of Stock", "out-stock"];
-  }
-  if (product.quantity <= product.minimum) {
-    return ["Low Stock", "low-stock"];
-  }
-  return ["In Stock", "in-stock"];
+function money(amount){
+  return "R" + Number(amount).toFixed(2);
 }
 
-function render() {
+function stockStatus(product){
+  if(product.quantity === 0) return ["Out of Stock","out-stock","out"];
+  if(product.quantity <= product.minimum) return ["Low Stock","low-stock","low"];
+  return ["In Stock","in-stock","in"];
+}
+
+function showMessage(id,message,type="success"){
+  const box = $(id);
+  box.textContent = message;
+  box.className = "message" + (type === "error" ? " error" : "");
+}
+
+function clearMessage(id){
+  $(id).textContent = "";
+  $(id).className = "";
+}
+
+function addCell(row,value,className=""){
+  const cell = document.createElement("td");
+  cell.textContent = value;
+  if(className) cell.className = className;
+  row.appendChild(cell);
+  return cell;
+}
+
+function addButton(parent,label,className,handler){
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.className = "btn btn-small " + className;
+  button.addEventListener("click",handler);
+  parent.appendChild(button);
+}
+
+function renderStats(){
   $("totalProducts").textContent = products.length;
 
   $("totalUnits").textContent =
-    products.reduce((sum, p) => sum + p.quantity, 0);
+    products.reduce((sum,p) => sum + p.quantity,0).toLocaleString();
 
-  $("lowStock").textContent =
-    products.filter(p => p.quantity <= p.minimum).length;
+  const alerts = products.filter(p => p.quantity <= p.minimum);
+  $("stockAlerts").textContent = alerts.length;
 
-  const value = products.reduce(
-    (sum, p) => sum + p.quantity * p.price, 0
-  );
-
+  const value = products.reduce((sum,p) => sum + p.quantity * p.price,0);
   $("inventoryValue").textContent = money(value);
 
-  const query = $("search").value.trim().toLowerCase();
+  const alertList = $("alertList");
+  alertList.replaceChildren();
+  $("noAlerts").classList.toggle("hidden",alerts.length > 0);
 
-  const filtered = products.filter(p =>
-    p.name.toLowerCase().includes(query) ||
-    p.category.toLowerCase().includes(query)
-  );
+  alerts.forEach(p => {
+    const item = document.createElement("div");
+    const isOut = p.quantity === 0;
+    item.className = "alert-item" + (isOut ? " out" : "");
 
-  $("inventoryBody").replaceChildren();
-  $("emptyMessage").hidden = filtered.length > 0;
+    const name = document.createElement("strong");
+    name.textContent = p.name;
 
-  if (filtered.length === 0) {
-    $("emptyMessage").textContent =
-      products.length ? "No matching products found." :
-      "No products added yet.";
-  }
+    const detail = document.createElement("span");
+    detail.textContent = isOut
+      ? "Out of stock"
+      : p.quantity + " remaining · Minimum " + p.minimum;
 
-  filtered.forEach(product => {
-    const row = document.createElement("tr");
-    const [status, className] = stockStatus(product);
-
-    const values = [
-      product.name,
-      product.category,
-      product.quantity,
-      money(product.price),
-      money(product.quantity * product.price)
-    ];
-
-    values.forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.appendChild(cell);
-    });
-
-    const statusCell = document.createElement("td");
-    statusCell.textContent = status;
-    statusCell.className = "status " + className;
-    row.appendChild(statusCell);
-
-    const actionCell = document.createElement("td");
-
-    const edit = document.createElement("button");
-    edit.textContent = "Edit";
-    edit.className = "secondary";
-    edit.type = "button";
-    edit.addEventListener("click", () => editProduct(product.id));
-
-    const remove = document.createElement("button");
-    remove.textContent = "Delete";
-    remove.className = "danger";
-    remove.type = "button";
-    remove.style.marginLeft = "5px";
-    remove.addEventListener("click", () => deleteProduct(product.id));
-
-    actionCell.append(edit, remove);
-    row.appendChild(actionCell);
-
-    $("inventoryBody").appendChild(row);
+    item.append(name,detail);
+    alertList.appendChild(item);
   });
 }
 
-function resetForm() {
+function renderFilters(){
+  const categories = [...new Set(products.map(p => p.category))]
+    .sort((a,b) => a.localeCompare(b));
+
+  const categoryFilter = $("categoryFilter");
+  const selectedCategory = categoryFilter.value;
+  categoryFilter.replaceChildren();
+
+  const all = document.createElement("option");
+  all.value = "";
+  all.textContent = "All Categories";
+  categoryFilter.appendChild(all);
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categoryFilter.appendChild(option);
+  });
+
+  categoryFilter.value = categories.includes(selectedCategory) ? selectedCategory : "";
+
+  const movementProduct = $("movementProduct");
+  const previousMovementProduct = movementProduct.value;
+  movementProduct.replaceChildren();
+
+  const choose = document.createElement("option");
+  choose.value = "";
+  choose.textContent = "Select a product";
+  movementProduct.appendChild(choose);
+
+  products.forEach(p => {
+    const option = document.createElement("option");
+    option.value = p.id;
+    option.textContent = p.name + " (" + p.quantity + " available)";
+    movementProduct.appendChild(option);
+  });
+
+  movementProduct.value = products.some(p => p.id === previousMovementProduct)
+    ? previousMovementProduct : "";
+
+  const historyProduct = $("historyProduct");
+  const previousHistoryProduct = historyProduct.value;
+  historyProduct.replaceChildren();
+
+  const allProducts = document.createElement("option");
+  allProducts.value = "";
+  allProducts.textContent = "All Products";
+  historyProduct.appendChild(allProducts);
+
+  products.forEach(p => {
+    const option = document.createElement("option");
+    option.value = p.id;
+    option.textContent = p.name;
+    historyProduct.appendChild(option);
+  });
+
+  historyProduct.value = products.some(p => p.id === previousHistoryProduct)
+    ? previousHistoryProduct : "";
+}
+
+function renderInventory(){
+  const query = $("search").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+  const statusFilter = $("statusFilter").value;
+
+  const filtered = products.filter(p => {
+    const matchesSearch =
+      p.name.toLowerCase().includes(query) ||
+      p.category.toLowerCase().includes(query);
+
+    const matchesCategory = !category || p.category === category;
+    const matchesStatus = !statusFilter || stockStatus(p)[2] === statusFilter;
+
+    return matchesSearch && matchesCategory && matchesStatus;
+  });
+
+  const body = $("inventoryBody");
+  body.replaceChildren();
+
+  $("emptyMessage").classList.toggle("hidden",filtered.length > 0);
+
+  if(!filtered.length){
+    $("emptyMessage").textContent = products.length
+      ? "No products match your filters."
+      : "No products added yet.";
+  }
+
+  filtered.forEach(p => {
+    const row = document.createElement("tr");
+    const [status,statusClass] = stockStatus(p);
+
+    const nameCell = addCell(row,p.name,"product-name");
+    const nameSub = document.createElement("div");
+    nameSub.className = "subtext";
+    nameSub.textContent = "Product ID: " + p.id.slice(0,8);
+    nameCell.appendChild(nameSub);
+
+    addCell(row,p.category);
+    addCell(row,p.quantity.toLocaleString());
+    addCell(row,money(p.price));
+    addCell(row,money(p.quantity * p.price));
+    addCell(row,p.minimum.toLocaleString());
+
+    const statusCell = addCell(row,status);
+    statusCell.className = "status " + statusClass;
+
+    const actions = document.createElement("td");
+    const group = document.createElement("div");
+    group.className = "row-actions";
+
+    addButton(group,"Edit","btn-secondary",() => editProduct(p.id));
+    addButton(group,"Delete","btn-danger",() => deleteProduct(p.id));
+
+    actions.appendChild(group);
+    row.appendChild(actions);
+    body.appendChild(row);
+  });
+}
+
+function renderHistory(){
+  const query = $("historySearch").value.trim().toLowerCase();
+  const type = $("historyType").value;
+  const productId = $("historyProduct").value;
+
+  const filtered = movements
+    .filter(m => {
+      const matchesText =
+        m.productName.toLowerCase().includes(query) ||
+        (m.reason || "").toLowerCase().includes(query) ||
+        (m.note || "").toLowerCase().includes(query);
+
+      return matchesText &&
+        (!type || m.type === type) &&
+        (!productId || m.productId === productId);
+    })
+    .sort((a,b) => (b.date || "").localeCompare(a.date || "") ||
+      (b.createdAt || 0) - (a.createdAt || 0));
+
+  const body = $("historyBody");
+  body.replaceChildren();
+  $("historyEmpty").classList.toggle("hidden",filtered.length > 0);
+
+  if(!filtered.length){
+    $("historyEmpty").textContent = movements.length
+      ? "No matching stock movements."
+      : "No stock movements recorded yet.";
+  }
+
+  filtered.forEach(m => {
+    const row = document.createElement("tr");
+    addCell(row,m.date || "—");
+    addCell(row,m.productName);
+
+    const typeCell = addCell(row,m.type === "in" ? "Stock In" : "Stock Out");
+    typeCell.className = "history-type " +
+      (m.type === "in" ? "history-in" : "history-out");
+
+    addCell(row,m.quantity.toLocaleString());
+    addCell(row,m.reason || "—");
+    addCell(row,m.note || "—");
+    body.appendChild(row);
+  });
+}
+
+function render(){
+  renderStats();
+  renderFilters();
+  renderInventory();
+  renderHistory();
+}
+
+function resetProductForm(){
   $("productForm").reset();
   $("minimum").value = 5;
+  $("quantity").disabled = false;
   editingId = null;
   $("formTitle").textContent = "Add a Product";
   $("saveButton").textContent = "Add Product";
-  $("cancelButton").hidden = true;
+  $("cancelButton").classList.add("hidden");
+  clearMessage("productMessage");
 }
 
-$("productForm").addEventListener("submit", event => {
+function editProduct(id){
+  const p = products.find(item => item.id === id);
+  if(!p) return;
+
+  editingId = id;
+  $("productName").value = p.name;
+  $("category").value = p.category;
+  $("quantity").value = p.quantity;
+  $("price").value = p.price;
+  $("minimum").value = p.minimum;
+
+  $("formTitle").textContent = "Edit Product";
+  $("saveButton").textContent = "Save Changes";
+  $("cancelButton").classList.remove("hidden");
+
+  clearMessage("productMessage");
+  $("productPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function deleteProduct(id){
+  const p = products.find(item => item.id === id);
+  if(!p) return;
+
+  const confirmed = confirm(
+    "Delete " + p.name + "?\n\nThis also removes its recorded stock movement history."
+  );
+  if(!confirmed) return;
+
+  const oldProducts = products;
+  const oldMovements = movements;
+
+  products = products.filter(item => item.id !== id);
+  movements = movements.filter(m => m.productId !== id);
+
+  if(!saveData()){
+    products = oldProducts;
+    movements = oldMovements;
+    return;
+  }
+
+  if(editingId === id) resetProductForm();
+  render();
+}
+
+$("productForm").addEventListener("submit",event => {
   event.preventDefault();
+  clearMessage("productMessage");
 
   const name = $("productName").value.trim();
   const category = $("category").value.trim();
@@ -304,66 +876,212 @@ $("productForm").addEventListener("submit", event => {
   const price = Number($("price").value);
   const minimum = Number($("minimum").value);
 
-  if (!name || !category ||
-      !Number.isSafeInteger(quantity) || quantity < 0 ||
-      !Number.isFinite(price) || price < 0 ||
-      !Number.isSafeInteger(minimum) || minimum < 0) {
-    alert("Please enter valid product information.");
+  if(!name || !category ||
+    !Number.isSafeInteger(quantity) || quantity < 0 ||
+    !Number.isFinite(price) || price < 0 ||
+    !Number.isSafeInteger(minimum) || minimum < 0){
+    showMessage("productMessage","Please enter valid product information.","error");
     return;
   }
 
-  if (editingId !== null) {
-    const product = products.find(p => p.id === editingId);
-    if (!product) return;
+  if(editingId !== null){
+    const p = products.find(item => item.id === editingId);
+    if(!p) return;
 
-    Object.assign(product, {name, category, quantity, price, minimum});
-  } else {
-    products.push({
-      id: Date.now().toString() + Math.random().toString(16).slice(2),
-      name, category, quantity, price, minimum
-    });
+    const oldQuantity = p.quantity;
+    const oldProduct = {...p};
+
+    Object.assign(p,{name,category,quantity,price,minimum});
+
+    if(quantity !== oldQuantity){
+      movements.push({
+        id:makeId(),
+        productId:p.id,
+        productName:name,
+        type:quantity > oldQuantity ? "in" : "out",
+        quantity:Math.abs(quantity - oldQuantity),
+        date:new Date().toISOString().slice(0,10),
+        reason:"Manual quantity correction",
+        note:"Quantity changed while editing product details.",
+        createdAt:Date.now()
+      });
+    }
+
+    if(!saveData()){
+      Object.assign(p,oldProduct);
+      return;
+    }
+
+    resetProductForm();
+    render();
+    showMessage("productMessage","Product details updated successfully.");
+  }else{
+    const p = {
+      id:makeId(),name,category,quantity,price,minimum
+    };
+
+    products.push(p);
+
+    if(quantity > 0){
+      movements.push({
+        id:makeId(),
+        productId:p.id,
+        productName:name,
+        type:"in",
+        quantity,
+        date:new Date().toISOString().slice(0,10),
+        reason:"Opening stock",
+        note:"Initial inventory quantity.",
+        createdAt:Date.now()
+      });
+    }
+
+    if(!saveData()){
+      products.pop();
+      if(quantity > 0) movements.pop();
+      return;
+    }
+
+    resetProductForm();
+    render();
+    showMessage("productMessage","Product added successfully.");
   }
-
-  saveData();
-  resetForm();
-  render();
 });
 
-function editProduct(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
+$("cancelButton").addEventListener("click",resetProductForm);
 
-  editingId = id;
-  $("productName").value = product.name;
-  $("category").value = product.category;
-  $("quantity").value = product.quantity;
-  $("price").value = product.price;
-  $("minimum").value = product.minimum;
+$("movementForm").addEventListener("submit",event => {
+  event.preventDefault();
+  clearMessage("movementMessage");
 
-  $("formTitle").textContent = "Edit Product";
-  $("saveButton").textContent = "Save Changes";
-  $("cancelButton").hidden = false;
+  const productId = $("movementProduct").value;
+  const type = $("movementType").value;
+  const quantity = Number($("movementQuantity").value);
+  const date = $("movementDate").value;
+  const reason = $("movementReason").value;
+  const note = $("movementNote").value.trim();
 
-  $("productForm").scrollIntoView({behavior:"smooth"});
-}
+  const p = products.find(item => item.id === productId);
 
-function deleteProduct(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
+  if(!p || !Number.isSafeInteger(quantity) || quantity <= 0 || !date){
+    showMessage("movementMessage","Please complete all required fields correctly.","error");
+    return;
+  }
 
-  if (!confirm("Delete " + product.name + "?")) return;
+  if(type === "out" && quantity > p.quantity){
+    showMessage(
+      "movementMessage",
+      "Not enough stock available. Current quantity: " + p.quantity + ".",
+      "error"
+    );
+    return;
+  }
 
-  products = products.filter(p => p.id !== id);
+  const previousQuantity = p.quantity;
 
-  if (editingId === id) resetForm();
+  p.quantity = type === "in"
+    ? p.quantity + quantity
+    : p.quantity - quantity;
 
-  saveData();
+  if(!Number.isSafeInteger(p.quantity)){
+    p.quantity = previousQuantity;
+    showMessage("movementMessage","This quantity is too large.","error");
+    return;
+  }
+
+  const movement = {
+    id:makeId(),
+    productId:p.id,
+    productName:p.name,
+    type,
+    quantity,
+    date,
+    reason,
+    note,
+    createdAt:Date.now()
+  };
+
+  movements.push(movement);
+
+  if(!saveData()){
+    p.quantity = previousQuantity;
+    movements.pop();
+    return;
+  }
+
+  $("movementForm").reset();
+  $("movementDate").value = new Date().toISOString().slice(0,10);
   render();
+  showMessage(
+    "movementMessage",
+    type === "in"
+      ? "Stock received successfully."
+      : "Stock removed successfully."
+  );
+});
+
+function csvEscape(value){
+  let text = String(value ?? "");
+
+  // Prevent spreadsheet formula injection.
+  if(/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
+
+  return '"' + text.replace(/"/g,'""') + '"';
 }
 
-$("cancelButton").addEventListener("click", resetForm);
-$("search").addEventListener("input", render);
+function downloadCSV(filename,rows){
+  if(!rows.length){
+    alert("There is no data to export yet.");
+    return;
+  }
 
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(csvEscape).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+$("exportProducts").addEventListener("click",() => {
+  downloadCSV("inventory-products.csv",[
+    ["Product","Category","Quantity","Unit Price","Total Value","Minimum Stock","Status"],
+    ...products.map(p => [
+      p.name,p.category,p.quantity,p.price,
+      (p.quantity * p.price).toFixed(2),p.minimum,stockStatus(p)[0]
+    ])
+  ]);
+});
+
+$("exportMovements").addEventListener("click",() => {
+  downloadCSV("inventory-movement-history.csv",[
+    ["Date","Product","Movement","Quantity","Reason","Notes"],
+    ...movements.map(m => [
+      m.date,m.productName,m.type === "in" ? "Stock In" : "Stock Out",
+      m.quantity,m.reason,m.note
+    ])
+  ]);
+});
+
+["search","categoryFilter","statusFilter"].forEach(id => {
+  $(id).addEventListener(id === "search" ? "input" : "change",renderInventory);
+});
+
+["historySearch","historyType","historyProduct"].forEach(id => {
+  $(id).addEventListener(id === "historySearch" ? "input" : "change",renderHistory);
+});
+
+$("movementDate").value = new Date().toISOString().slice(0,10);
+
+loadData();
 render();
 </script>
 </body>
