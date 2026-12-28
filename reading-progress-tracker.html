@@ -2,140 +2,1017 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reading Progress Tracker | Asenathi's Portfolio</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 30px 18px;
-            font-family: Arial, sans-serif;
-            background: #fff5fa;
-            color: #333;
-            line-height: 1.7;
-        }
-        main {
-            max-width: 750px;
-            margin: auto;
-        }
-        .card {
-            background: white;
-            padding: 24px;
-            margin: 20px 0;
-            border-radius: 16px;
-            border: 1px solid #f3c5dc;
-        }
-        h1, h2 {
-            color: #c04483;
-        }
-        .button {
-            display: inline-block;
-            background: #d95b9b;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            margin: 8px 5px 8px 0;
-        }
-        input {
-            padding: 10px;
-            width: 90%;
-            max-width: 350px;
-            margin: 6px 0 14px;
-            border: 1px solid #d9a2bf;
-            border-radius: 7px;
-        }
-        button {
-            padding: 11px 20px;
-            background: #d95b9b;
-            color: white;
-            border: 0;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        #result {
-            margin-top: 18px;
-            font-weight: bold;
-            color: #a32e6b;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211725">
+<title>Reading Progress Tracker | AsenathiCodes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#211725;
+  --panel:#2b1d30;
+  --pink:#f0a5d1;
+  --pink2:#f7c6e2;
+  --violet:#b99af5;
+  --mint:#a9e4c6;
+  --text:#fff3fa;
+  --muted:#c3a9bd;
+  --line:#76516e;
+  --danger:#ff9baf;
+  --shadow:0 16px 40px #100b164d;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:28px 16px 45px;
+  background:
+    radial-gradient(ellipse at 10% 0%,#743b7050,transparent 38%),
+    radial-gradient(ellipse at 100% 30%,#54408a35,transparent 38%),
+    var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+}
+
+main{max-width:950px;margin:auto}
+
+header{text-align:center;padding:28px 0 24px}
+
+.eyebrow{
+  color:var(--mint);
+  font:11px "DM Mono",monospace;
+  letter-spacing:2px;
+}
+
+h1{
+  margin:12px 0;
+  font:800 clamp(30px,6vw,46px) Manrope,sans-serif;
+  letter-spacing:-1.8px;
+  background:linear-gradient(100deg,#fff0fa,var(--pink),var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+header p,.muted{color:var(--muted);line-height:1.6}
+
+.panel{
+  background:linear-gradient(145deg,#34243bdf,#291d30f5);
+  border:1px solid #76516e80;
+  border-radius:19px;
+  padding:22px;
+  margin:17px 0;
+  box-shadow:var(--shadow),inset 0 1px #ffffff0b;
+}
+
+h2{
+  margin:0 0 16px;
+  font:700 19px Manrope,sans-serif;
+}
+
+.panel-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+label{
+  display:block;
+  margin:13px 0 7px;
+  color:var(--pink2);
+  font-size:13px;
+  font-weight:700;
+}
+
+input,select,textarea{
+  width:100%;
+  min-width:0;
+  padding:13px 14px;
+  border-radius:11px;
+  border:1px solid #805a78;
+  background:#211725;
+  color:var(--text);
+  font:inherit;
+  font-size:14px;
+  outline:none;
+}
+
+textarea{resize:vertical;min-height:85px}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px #f0a5d126;
+}
+
+input::placeholder,textarea::placeholder{color:#987f96}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  background:linear-gradient(110deg,var(--pink),var(--violet));
+  color:#281829;
+  font:700 13px "DM Sans",sans-serif;
+  cursor:pointer;
+  transition:transform .2s,filter .2s;
+}
+
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+
+button.secondary{
+  background:#49334d;
+  color:var(--pink2);
+  border:1px solid #795773;
+}
+
+button.danger{
+  background:#542b42;
+  color:#ffb5c3;
+  border:1px solid #94506c;
+}
+
+button.small{padding:8px 11px;font-size:12px}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px 14px;
+}
+
+.full{grid-column:1/-1}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:16px;
+}
+
+#message{
+  min-height:20px;
+  margin:12px 0 0;
+  color:var(--mint);
+  font-size:13px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:11px;
+}
+
+.stat{
+  padding:16px 13px;
+  background:linear-gradient(145deg,#493047,#35243b);
+  border:1px solid #76516e80;
+  border-radius:14px;
+  min-width:0;
+}
+
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{
+  display:block;
+  margin-top:9px;
+  font:800 clamp(18px,3vw,25px) Manrope,sans-serif;
+  overflow-wrap:anywhere;
+}
+
+.stat:nth-child(1) strong{color:var(--pink)}
+.stat:nth-child(2) strong{color:var(--violet)}
+.stat:nth-child(3) strong{color:var(--mint)}
+.stat:nth-child(4) strong{color:var(--pink2)}
+
+.filters{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:10px;
+  margin:12px 0 17px;
+}
+
+.book-card{
+  padding:18px 0;
+  border-bottom:1px solid #76516e65;
+}
+
+.book-card:last-child{border-bottom:0}
+
+.book-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.book-title{
+  font:700 17px Manrope,sans-serif;
+  overflow-wrap:anywhere;
+}
+
+.book-author{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#49334d;
+  color:var(--pink2);
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.status.completed{background:#294a3b;color:var(--mint)}
+.status.unread{background:#49334d;color:var(--violet)}
+
+.progress-track{
+  height:9px;
+  background:#51394e;
+  border-radius:30px;
+  overflow:hidden;
+  margin:15px 0 8px;
+}
+
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--pink),var(--violet),var(--mint));
+  border-radius:30px;
+}
+
+.book-details{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.book-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:13px;
+}
+
+.empty{
+  padding:24px 5px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.session{
+  padding:13px 0;
+  border-bottom:1px solid #76516e65;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+
+.session:last-child{border-bottom:0}
+.session-name{font-weight:700;font-size:13px}
+.session-meta{font-size:12px;color:var(--muted);margin-top:5px}
+.session-pages{color:var(--mint);font:13px "DM Mono",monospace;white-space:nowrap}
+
+footer{
+  text-align:center;
+  color:#a98ba4;
+  margin-top:32px;
+  font-size:12px;
+}
+
+footer a{color:var(--pink);text-decoration:none}
+
+@media(max-width:700px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:500px){
+  .form-grid,.filters{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .panel{padding:18px}
+  .book-top{flex-direction:column}
+  .session{align-items:flex-start}
+}
+</style>
 </head>
+
 <body>
 <main>
-    <h1>Reading Progress Tracker</h1>
-    <p>A Python project by AsenathiCodes</p>
 
-    <section class="card">
-        <h2>About the Project</h2>
-        <p>
-            Reading Progress Tracker is a Python program that helps
-            readers monitor their progress through a book.
-            It calculates the number of pages remaining and the
-            percentage of the book completed.
-        </p>
-    </section>
+<header>
+  <div class="eyebrow">ASENATHICODES · PROJECT 06</div>
+  <h1>Reading Progress Tracker</h1>
+  <p>Build a reading habit, manage your books and keep track of every page you complete.</p>
+</header>
 
-    <section class="card">
-        <h2>Key Features</h2>
-        <ul>
-            <li>Accepts a book title and page information.</li>
-            <li>Calculates remaining pages.</li>
-            <li>Calculates reading progress as a percentage.</li>
-            <li>Checks for invalid page-number entries.</li>
-            <li>Displays a completion message.</li>
-        </ul>
-    </section>
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Your reading overview</h2>
+    <span class="status">Reading library</span>
+  </div>
 
-    <section class="card">
-        <h2>Try the Demonstration</h2>
-        <p>Enter your book information below.</p>
+  <div class="stats">
+    <div class="stat">
+      <small>Books in library</small>
+      <strong id="bookCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Books completed</small>
+      <strong id="completedCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Pages read</small>
+      <strong id="pagesRead">0</strong>
+    </div>
+    <div class="stat">
+      <small>Reading sessions</small>
+      <strong id="sessionCount">0</strong>
+    </div>
+  </div>
+</section>
 
-        <label>Book title</label><br>
-        <input id="book" type="text" placeholder="Enter book title"><br>
+<section class="panel">
+  <h2 id="bookFormTitle">Add a book</h2>
 
-        <label>Total pages</label><br>
-        <input id="total" type="number" min="1" placeholder="Enter total pages"><br>
+  <form id="bookForm">
+    <div class="form-grid">
+      <div>
+        <label for="bookTitle">Book title</label>
+        <input id="bookTitle" maxlength="120" placeholder="e.g. The Great Gatsby" required>
+      </div>
 
-        <label>Pages completed</label><br>
-        <input id="completed" type="number" min="0" placeholder="Enter pages completed"><br>
+      <div>
+        <label for="author">Author</label>
+        <input id="author" maxlength="100" placeholder="Author's name">
+      </div>
 
-        <button onclick="calculateProgress()">Calculate Progress</button>
+      <div>
+        <label for="totalPages">Total pages</label>
+        <input id="totalPages" type="number" min="1" step="1" placeholder="e.g. 300" required>
+      </div>
 
-        <div id="result" aria-live="polite"></div>
-    </section>
+      <div>
+        <label for="initialPages">Pages already read</label>
+        <input id="initialPages" type="number" min="0" step="1" value="0" required>
+      </div>
 
-    <section class="card">
-        <h2>Project Source Code</h2>
-        <p>Explore the original Python program on GitHub.</p>
-        <a class="button" href="reading_progress_tracker.py">
-            View Python Code
-        </a>
-    </section>
+      <div class="full">
+        <label for="bookNotes">Notes (optional)</label>
+        <textarea id="bookNotes" maxlength="500" placeholder="Your thoughts, goals or notes about this book..."></textarea>
+      </div>
+    </div>
 
-    <p><a href="index.html">← Back to My Portfolio</a></p>
+    <div class="actions">
+      <button type="submit" id="saveBook">Add book to library</button>
+      <button type="button" class="secondary" id="cancelBookEdit" hidden>Cancel editing</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Record a reading session</h2>
+
+  <form id="sessionForm">
+    <label for="sessionBook">Choose a book</label>
+    <select id="sessionBook" required>
+      <option value="">Select a book</option>
+    </select>
+
+    <div class="form-grid">
+      <div>
+        <label for="pagesThisSession">Pages read in this session</label>
+        <input id="pagesThisSession" type="number" min="1" step="1" placeholder="e.g. 20" required>
+      </div>
+
+      <div>
+        <label for="sessionDate">Reading date</label>
+        <input id="sessionDate" type="date" required>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Save reading session</button>
+    </div>
+    <p class="muted">Each session adds pages to the selected book's progress. You cannot record more pages than the book has remaining.</p>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2>My reading library</h2>
+    <button type="button" class="secondary small" id="exportCSV">Export library CSV</button>
+  </div>
+
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search titles or authors...">
+    <select id="statusFilter">
+      <option value="">All books</option>
+      <option value="unread">Not started</option>
+      <option value="reading">Currently reading</option>
+      <option value="completed">Completed</option>
+    </select>
+  </div>
+
+  <div id="bookList"></div>
+</section>
+
+<section class="panel">
+  <h2>Recent reading sessions</h2>
+  <div id="sessionList"></div>
+</section>
+
+<section class="panel">
+  <h2>Project information</h2>
+  <p class="muted">
+    Reading Progress Tracker helps readers organise their books, record reading sessions and measure progress. It calculates pages remaining and completion percentages automatically.
+  </p>
+  <p class="muted">
+    Your library and reading history are stored in your browser on this device.
+  </p>
+  <a href="reading_progress_tracker.py"
+     style="color:#f0a5d1;text-decoration:none;font-weight:700">
+    View original Python source code →
+  </a>
+</section>
+
+<p><a href="index.html" style="color:#f0a5d1;text-decoration:none">← Back to Portfolio</a></p>
+
+<footer>Designed and developed by AsenathiCodes</footer>
 </main>
 
 <script>
-function calculateProgress() {
-    const book = document.getElementById("book").value.trim();
-    const total = Number(document.getElementById("total").value);
-    const completed = Number(document.getElementById("completed").value);
-    const result = document.getElementById("result");
+"use strict";
 
-    if (!book || !Number.isInteger(total) ||
-        !Number.isInteger(completed) || total <= 0 ||
-        completed < 0 || completed > total) {
-        result.textContent = "Please enter a book title and valid page numbers.";
-        return;
+const STORAGE_KEY = "asenathicodesReadingLibrary_v1";
+
+const $ = id => document.getElementById(id);
+
+let data = {
+  books: [],
+  sessions: []
+};
+
+let editingBookId = null;
+
+function today(){
+  const date = new Date();
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+    .toISOString().slice(0,10);
+}
+
+function makeId(){
+  return "reading-" + Date.now() + "-" +
+    Math.random().toString(36).slice(2,9);
+}
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    return true;
+  }catch(error){
+    showMessage("Unable to save data. Check browser storage.",true);
+    return false;
+  }
+}
+
+function loadData(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(!saved) return;
+
+    const parsed = JSON.parse(saved);
+
+    if(parsed && typeof parsed === "object"){
+      data.books = Array.isArray(parsed.books)
+        ? parsed.books.filter(book =>
+            book &&
+            typeof book.id === "string" &&
+            typeof book.title === "string" &&
+            Number.isInteger(book.totalPages) &&
+            book.totalPages > 0 &&
+            Number.isInteger(book.completedPages) &&
+            book.completedPages >= 0 &&
+            book.completedPages <= book.totalPages
+          )
+        : [];
+
+      const bookIds = new Set(data.books.map(book => book.id));
+
+      data.sessions = Array.isArray(parsed.sessions)
+        ? parsed.sessions.filter(session =>
+            session &&
+            typeof session.id === "string" &&
+            bookIds.has(session.bookId) &&
+            Number.isInteger(session.pages) &&
+            session.pages > 0 &&
+            typeof session.date === "string"
+          )
+        : [];
+    }
+  }catch(error){
+    showMessage("Saved reading data could not be loaded.",true);
+  }
+}
+
+function showMessage(message,error=false){
+  $("message").textContent = message;
+  $("message").style.color = error ? "var(--danger)" : "var(--mint)";
+}
+
+function findBook(id){
+  return data.books.find(book => book.id === id);
+}
+
+function getStatus(book){
+  if(book.completedPages === book.totalPages) return "completed";
+  if(book.completedPages === 0) return "unread";
+  return "reading";
+}
+
+function percentage(book){
+  return (book.completedPages / book.totalPages) * 100;
+}
+
+function resetBookForm(){
+  editingBookId = null;
+  $("bookForm").reset();
+  $("initialPages").value = 0;
+  $("bookFormTitle").textContent = "Add a book";
+  $("saveBook").textContent = "Add book to library";
+  $("cancelBookEdit").hidden = true;
+}
+
+function saveBook(event){
+  event.preventDefault();
+
+  const title = $("bookTitle").value.trim();
+  const author = $("author").value.trim();
+  const totalPages = Number($("totalPages").value);
+  const completedPages = Number($("initialPages").value);
+  const notes = $("bookNotes").value.trim();
+
+  if(!title || title.length > 120){
+    showMessage("Enter a valid book title.",true);
+    return;
+  }
+
+  if(!Number.isInteger(totalPages) || totalPages <= 0){
+    showMessage("Total pages must be a positive whole number.",true);
+    return;
+  }
+
+  if(!Number.isInteger(completedPages) ||
+     completedPages < 0 ||
+     completedPages > totalPages){
+    showMessage("Pages read must be between zero and total pages.",true);
+    return;
+  }
+
+  if(editingBookId){
+    const book = findBook(editingBookId);
+    if(!book) return;
+
+    const difference = completedPages - book.completedPages;
+
+    book.title = title;
+    book.author = author;
+    book.totalPages = totalPages;
+    book.completedPages = completedPages;
+    book.notes = notes;
+
+    if(difference !== 0){
+      book.adjustedPages = true;
     }
 
-    const remaining = total - completed;
-    const progress = (completed / total) * 100;
+    showMessage("Book details updated.");
+  }else{
+    data.books.push({
+      id:makeId(),
+      title,
+      author,
+      totalPages,
+      completedPages,
+      notes,
+      addedDate:today()
+    });
 
-    result.textContent =
-        book + ": " + remaining + " pages remaining. " +
-        progress.toFixed(1) + "% completed. Reading session completed!";
+    showMessage("Book added to your library.");
+  }
+
+  saveData();
+  resetBookForm();
+  render();
 }
+
+function editBook(id){
+  const book = findBook(id);
+  if(!book) return;
+
+  editingBookId = id;
+
+  $("bookTitle").value = book.title;
+  $("author").value = book.author || "";
+  $("totalPages").value = book.totalPages;
+  $("initialPages").value = book.completedPages;
+  $("bookNotes").value = book.notes || "";
+
+  $("bookFormTitle").textContent = "Edit book";
+  $("saveBook").textContent = "Save book changes";
+  $("cancelBookEdit").hidden = false;
+
+  $("bookFormTitle").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function deleteBook(id){
+  const book = findBook(id);
+  if(!book) return;
+
+  if(!confirm("Delete this book and all its reading sessions?")){
+    return;
+  }
+
+  data.books = data.books.filter(item => item.id !== id);
+  data.sessions = data.sessions.filter(item => item.bookId !== id);
+
+  if(editingBookId === id) resetBookForm();
+
+  saveData();
+  render();
+  showMessage("Book and its reading history deleted.");
+}
+
+function recordSession(event){
+  event.preventDefault();
+
+  const bookId = $("sessionBook").value;
+  const pages = Number($("pagesThisSession").value);
+  const date = $("sessionDate").value;
+
+  const book = findBook(bookId);
+
+  if(!book){
+    showMessage("Choose a valid book.",true);
+    return;
+  }
+
+  if(!Number.isInteger(pages) || pages <= 0){
+    showMessage("Enter a positive whole number of pages.",true);
+    return;
+  }
+
+  if(!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)){
+    showMessage("Choose a valid reading date.",true);
+    return;
+  }
+
+  const remaining = book.totalPages - book.completedPages;
+
+  if(pages > remaining){
+    showMessage("Only " + remaining + " pages remain in this book.",true);
+    return;
+  }
+
+  book.completedPages += pages;
+
+  data.sessions.push({
+    id:makeId(),
+    bookId,
+    pages,
+    date
+  });
+
+  saveData();
+
+  $("sessionForm").reset();
+  $("sessionDate").value = today();
+
+  render();
+
+  showMessage(
+    book.completedPages === book.totalPages
+      ? "Congratulations! You completed " + book.title + "!"
+      : "Reading session saved. " +
+        (book.totalPages - book.completedPages) +
+        " pages remaining."
+  );
+}
+
+function deleteSession(id){
+  const session = data.sessions.find(item => item.id === id);
+  if(!session) return;
+
+  if(!confirm("Delete this reading session? The book's progress will be adjusted.")){
+    return;
+  }
+
+  const book = findBook(session.bookId);
+
+  if(book){
+    book.completedPages = Math.max(
+      0,
+      book.completedPages - session.pages
+    );
+  }
+
+  data.sessions = data.sessions.filter(item => item.id !== id);
+
+  saveData();
+  render();
+  showMessage("Reading session deleted and progress adjusted.");
+}
+
+function element(tag,className,text){
+  const el = document.createElement(tag);
+  if(className) el.className = className;
+  if(text !== undefined) el.textContent = text;
+  return el;
+}
+
+function renderStats(){
+  const completed = data.books.filter(
+    book => getStatus(book) === "completed"
+  ).length;
+
+  const pages = data.books.reduce(
+    (sum,book) => sum + book.completedPages,0
+  );
+
+  $("bookCount").textContent = data.books.length;
+  $("completedCount").textContent = completed;
+  $("pagesRead").textContent = pages.toLocaleString("en-ZA");
+  $("sessionCount").textContent = data.sessions.length;
+}
+
+function renderBookOptions(){
+  const select = $("sessionBook");
+  const previous = select.value;
+
+  select.replaceChildren();
+
+  const placeholder = element("option","","Select a book");
+  placeholder.value = "";
+  select.append(placeholder);
+
+  data.books
+    .filter(book => getStatus(book) !== "completed")
+    .forEach(book => {
+      const option = element(
+        "option",
+        "",
+        book.title + " (" +
+        (book.totalPages - book.completedPages) +
+        " pages remaining)"
+      );
+      option.value = book.id;
+      select.append(option);
+    });
+
+  if(findBook(previous) &&
+     getStatus(findBook(previous)) !== "completed"){
+    select.value = previous;
+  }
+}
+
+function renderBooks(){
+  const container = $("bookList");
+  container.replaceChildren();
+
+  const query = $("search").value.trim().toLowerCase();
+  const filter = $("statusFilter").value;
+
+  const books = data.books.filter(book => {
+    const matchesSearch =
+      book.title.toLowerCase().includes(query) ||
+      (book.author || "").toLowerCase().includes(query);
+
+    const matchesStatus = !filter || getStatus(book) === filter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  if(books.length === 0){
+    container.append(element(
+      "div",
+      "empty",
+      data.books.length === 0
+        ? "Your reading library is empty. Add your first book above."
+        : "No books match your search or filter."
+    ));
+    return;
+  }
+
+  books.forEach(book => {
+    const card = element("article","book-card");
+    const top = element("div","book-top");
+    const info = element("div","");
+    const status = getStatus(book);
+    const percent = percentage(book);
+    const remaining = book.totalPages - book.completedPages;
+
+    info.append(
+      element("div","book-title",book.title),
+      element(
+        "div",
+        "book-author",
+        book.author || "Author not specified"
+      )
+    );
+
+    const badge = element(
+      "span",
+      "status " + status,
+      status === "completed"
+        ? "Completed"
+        : status === "unread"
+          ? "Not started"
+          : "Currently reading"
+    );
+
+    top.append(info,badge);
+
+    const track = element("div","progress-track");
+    const fill = element("div","progress-fill");
+    fill.style.width = percent + "%";
+    track.append(fill);
+
+    const details = element("div","book-details");
+    details.append(
+      element(
+        "span",
+        "",
+        book.completedPages + " of " + book.totalPages + " pages"
+      ),
+      element("span","",percent.toFixed(1) + "% complete"),
+      element("span","",remaining + " pages remaining")
+    );
+
+    const actions = element("div","book-actions");
+
+    const edit = element("button","secondary small","Edit book");
+    edit.type = "button";
+    edit.addEventListener("click",() => editBook(book.id));
+
+    const remove = element("button","danger small","Delete");
+    remove.type = "button";
+    remove.addEventListener("click",() => deleteBook(book.id));
+
+    actions.append(edit,remove);
+
+    card.append(top,track,details);
+
+    if(book.notes){
+      card.append(element("p","muted",book.notes));
+    }
+
+    card.append(actions);
+    container.append(card);
+  });
+}
+
+function renderSessions(){
+  const container = $("sessionList");
+  container.replaceChildren();
+
+  const sessions = [...data.sessions]
+    .sort((a,b) => b.date.localeCompare(a.date))
+    .slice(0,10);
+
+  if(sessions.length === 0){
+    container.append(element(
+      "div",
+      "empty",
+      "No reading sessions recorded yet. Your latest sessions will appear here."
+    ));
+    return;
+  }
+
+  sessions.forEach(session => {
+    const book = findBook(session.bookId);
+    if(!book) return;
+
+    const row = element("div","session");
+    const info = element("div","");
+    const remove = element("button","danger small","Delete");
+
+    info.append(
+      element("div","session-name",book.title),
+      element("div","session-meta",session.date)
+    );
+
+    const pages = element(
+      "div",
+      "session-pages",
+      "+" + session.pages + " pages"
+    );
+
+    remove.type = "button";
+    remove.addEventListener("click",() => deleteSession(session.id));
+
+    row.append(info,pages,remove);
+    container.append(row);
+  });
+}
+
+function csvCell(value){
+  let text = String(value ?? "");
+
+  if(/^[\s]*[=+\-@]/.test(text)){
+    text = "'" + text;
+  }
+
+  return '"' + text.replace(/"/g,'""') + '"';
+}
+
+function exportCSV(){
+  if(data.books.length === 0){
+    showMessage("Your library is empty. Nothing to export.",true);
+    return;
+  }
+
+  const rows = [
+    [
+      "Book title",
+      "Author",
+      "Total pages",
+      "Pages read",
+      "Pages remaining",
+      "Progress percentage",
+      "Status",
+      "Notes"
+    ],
+    ...data.books.map(book => [
+      book.title,
+      book.author || "",
+      book.totalPages,
+      book.completedPages,
+      book.totalPages - book.completedPages,
+      percentage(book).toFixed(1) + "%",
+      getStatus(book),
+      book.notes || ""
+    ])
+  ];
+
+  const csv = rows
+    .map(row => row.map(csvCell).join(","))
+    .join("\r\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    {type:"text/csv;charset=utf-8;"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "asenathicodes-reading-library.csv";
+
+  document.body.append(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+  showMessage("Reading library CSV exported.");
+}
+
+function render(){
+  renderStats();
+  renderBookOptions();
+  renderBooks();
+  renderSessions();
+}
+
+$("bookForm").addEventListener("submit",saveBook);
+$("sessionForm").addEventListener("submit",recordSession);
+
+$("cancelBookEdit").addEventListener("click",resetBookForm);
+$("exportCSV").addEventListener("click",exportCSV);
+
+$("search").addEventListener("input",renderBooks);
+$("statusFilter").addEventListener("change",renderBooks);
+
+loadData();
+
+$("sessionDate").value = today();
+
+render();
 </script>
 </body>
 </html>
