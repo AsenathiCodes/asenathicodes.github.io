@@ -24,6 +24,7 @@
   --muted:#c4aec3;
   --border:rgba(247,198,226,.15);
   --danger:#ff8c9c;
+  --warning:#f4d58d;
   --shadow:0 14px 35px rgba(0,0,0,.2);
 }
 
@@ -43,8 +44,8 @@ body{
 
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .container{max-width:1150px;margin:auto}
-
 a{color:var(--pink)}
 
 .topbar{
@@ -140,6 +141,12 @@ h2{
   margin:0;
 }
 
+h3{
+  font-family:"Manrope",sans-serif;
+  font-size:15px;
+  margin:0 0 12px;
+}
+
 .muted{color:var(--muted)}
 .small{font-size:12px;color:var(--muted)}
 
@@ -157,10 +164,7 @@ h2{
   border-radius:16px;
 }
 
-.stat-label{
-  color:var(--muted);
-  font-size:12px;
-}
+.stat-label{color:var(--muted);font-size:12px}
 
 .stat strong{
   display:block;
@@ -172,7 +176,7 @@ h2{
 .stat:nth-child(1) strong{color:var(--pink)}
 .stat:nth-child(2) strong{color:var(--mint)}
 .stat:nth-child(3) strong{color:var(--violet)}
-.stat:nth-child(4) strong{color:#f4d58d}
+.stat:nth-child(4) strong{color:var(--warning)}
 
 .form-grid{
   display:grid;
@@ -208,7 +212,6 @@ input:focus,textarea:focus,select:focus{
 input::placeholder,textarea::placeholder{color:#8e7b90}
 textarea{resize:vertical;min-height:90px}
 select option{background:#2c2031}
-
 .full{grid-column:1/-1}
 
 .button-row{
@@ -261,7 +264,7 @@ select option{background:#2c2031}
 
 .toolbar{
   display:grid;
-  grid-template-columns:1fr 190px auto;
+  grid-template-columns:minmax(0,1fr) 170px 150px;
   gap:10px;
   margin-bottom:18px;
 }
@@ -309,20 +312,10 @@ select option{background:#2c2031}
   white-space:nowrap;
 }
 
-.status-Lead{
-  color:#f3d58d;
-  background:rgba(243,213,141,.12);
-}
-
-.status-Active{
-  color:var(--mint);
-  background:rgba(169,228,198,.12);
-}
-
-.status-Inactive{
-  color:#d0b8d2;
-  background:rgba(208,184,210,.1);
-}
+.status-Lead{color:#f3d58d;background:rgba(243,213,141,.12)}
+.status-Active{color:var(--mint);background:rgba(169,228,198,.12)}
+.status-Inactive{color:#d0b8d2;background:rgba(208,184,210,.1)}
+.status-Archived{color:#d9c8ff;background:rgba(185,154,245,.13)}
 
 .details{
   margin-top:15px;
@@ -333,10 +326,7 @@ select option{background:#2c2031}
   overflow-wrap:anywhere;
 }
 
-.detail-label{
-  color:var(--pink2);
-  margin-right:5px;
-}
+.detail-label{color:var(--pink2);margin-right:5px}
 
 .notes-preview{
   border-top:1px solid var(--border);
@@ -356,6 +346,16 @@ select option{background:#2c2031}
   border-radius:9px;
   font-size:11px;
   color:#d9c8ff;
+}
+
+.followup.due{
+  color:var(--warning);
+  background:rgba(244,213,141,.1);
+}
+
+.followup.upcoming{
+  color:var(--mint);
+  background:rgba(169,228,198,.09);
 }
 
 .card-actions{
@@ -382,7 +382,7 @@ select option{background:#2c2031}
 
 .history-entry{
   border-left:2px solid var(--violet);
-  padding:10px 13px;
+  padding:12px 13px;
   margin:10px 0;
   background:rgba(185,154,245,.06);
   border-radius:0 9px 9px 0;
@@ -393,7 +393,7 @@ select option{background:#2c2031}
   color:var(--muted);
   font-size:12px;
   line-height:1.6;
-  margin:6px 0;
+  margin:7px 0;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
@@ -416,7 +416,7 @@ select option{background:#2c2031}
 
 .modal-content{
   width:100%;
-  max-width:560px;
+  max-width:600px;
   max-height:90vh;
   overflow-y:auto;
   background:#302337;
@@ -427,8 +427,20 @@ select option{background:#2c2031}
 }
 
 .modal-content h2{margin-bottom:17px}
+.modal-content form{display:grid;gap:12px}
 
 hr{border:0;border-top:1px solid var(--border);margin:19px 0}
+
+.notice{
+  padding:12px 14px;
+  border-radius:10px;
+  background:rgba(185,154,245,.09);
+  border:1px solid rgba(185,154,245,.16);
+  color:#d9c8ff;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:16px;
+}
 
 .footer{
   text-align:center;
@@ -469,7 +481,7 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
 <header class="hero">
   <div class="eyebrow">PROJECT 09 / BUSINESS MANAGEMENT</div>
   <h1>Customer Management</h1>
-  <p>Keep customer records organised, manage relationships and stay on top of important follow-ups.</p>
+  <p>Organise customer records, manage relationships, track conversations and stay on top of important follow-ups.</p>
 </header>
 
 <section class="stats">
@@ -482,7 +494,7 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
     <strong id="activeCustomers">0</strong>
   </div>
   <div class="stat">
-    <div class="stat-label">Leads</div>
+    <div class="stat-label">Potential Leads</div>
     <strong id="leadCustomers">0</strong>
   </div>
   <div class="stat">
@@ -499,7 +511,6 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
 
   <form id="customerForm">
     <div class="form-grid">
-
       <div class="field">
         <label for="name">Customer name *</label>
         <input id="name" required maxlength="100" placeholder="Full name">
@@ -538,7 +549,6 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
         <label for="notes">Customer notes</label>
         <textarea id="notes" maxlength="3000" placeholder="Customer preferences, requirements, important details..."></textarea>
       </div>
-
     </div>
 
     <div class="button-row">
@@ -555,13 +565,14 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
   </div>
 
   <div class="toolbar">
-    <input id="search" type="search" placeholder="Search customers, companies, phone or email...">
+    <input id="search" type="search" placeholder="Search customers, companies, phone or email..." aria-label="Search customers">
 
-    <select id="statusFilter" aria-label="Filter by status">
+    <select id="statusFilter" aria-label="Filter customers">
       <option value="All">All statuses</option>
       <option value="Lead">Leads</option>
       <option value="Active">Active</option>
       <option value="Inactive">Inactive</option>
+      <option value="Archived">Archived</option>
     </select>
 
     <button class="btn secondary" type="button" id="exportButton">Export CSV</button>
@@ -570,14 +581,31 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
   <div class="customer-list" id="customerList"></div>
 </section>
 
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Data & Backups</h2>
+    <span class="small">RECORD PROTECTION</span>
+  </div>
+
+  <div class="notice">
+    Your records are stored in this browser on this device. Create regular backups so you can restore your information if browser data is cleared or you change devices.
+  </div>
+
+  <div class="button-row">
+    <button class="btn secondary" type="button" id="backupButton">Download JSON Backup</button>
+    <button class="btn neutral" type="button" id="importButton">Restore JSON Backup</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+  <p class="small" id="backupStatus" aria-live="polite"></p>
+</section>
+
 <div class="footer">
   ASENATHI MALEKE · ASENATHICODES<br>
   Customer Management System
 </div>
-
 </div>
 
-<!-- Customer interaction history modal -->
+<!-- Interaction history -->
 <div class="modal" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
   <div class="modal-content">
     <div class="panel-heading">
@@ -586,10 +614,11 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
     </div>
 
     <div class="small" id="historyCustomer"></div>
-
     <hr>
 
     <form id="activityForm">
+      <h3 id="activityFormTitle">Record an Interaction</h3>
+
       <label for="activityType">Interaction type</label>
       <select id="activityType">
         <option value="Call">Phone call</option>
@@ -605,7 +634,10 @@ hr{border:0;border-top:1px solid var(--border);margin:19px 0}
       <label for="activityDetails">What happened?</label>
       <textarea id="activityDetails" maxlength="2000" required placeholder="Record the conversation, outcome or next steps..."></textarea>
 
-      <button class="btn primary" type="submit">Save Interaction</button>
+      <div class="button-row">
+        <button class="btn primary" type="submit" id="activitySaveButton">Save Interaction</button>
+        <button class="btn neutral" type="button" id="cancelActivityEdit" hidden>Cancel Edit</button>
+      </div>
     </form>
 
     <hr>
@@ -625,81 +657,111 @@ const $ = id => document.getElementById(id);
 let customers = [];
 let editingId = null;
 let activeHistoryId = null;
+let editingActivityId = null;
 
 function createId(){
   if(window.crypto && typeof window.crypto.randomUUID === "function"){
     return window.crypto.randomUUID();
   }
-  return "customer-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+  return "record-" + Date.now() + "-" + Math.random().toString(36).slice(2);
 }
 
 function today(){
   const d = new Date();
-  const offset = d.getTimezoneOffset();
-  return new Date(d.getTime() - offset * 60000).toISOString().slice(0,10);
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0,10);
+}
+
+function validDate(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return false;
+  const d = new Date(value + "T00:00:00");
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0,10) === value;
+}
+
+function cleanActivity(activity){
+  if(!activity || typeof activity !== "object") return null;
+
+  const allowedTypes = ["Call","Meeting","Email","Message","Other"];
+
+  return {
+    id:String(activity.id || createId()),
+    type:allowedTypes.includes(activity.type) ? activity.type : "Other",
+    date:validDate(activity.date) ? activity.date : today(),
+    details:String(activity.details || "").slice(0,2000)
+  };
+}
+
+function cleanCustomer(customer){
+  if(!customer || typeof customer !== "object") return null;
+
+  const allowedStatuses = ["Lead","Active","Inactive"];
+
+  return {
+    id:String(customer.id || createId()),
+    name:String(customer.name || "").trim().slice(0,100),
+    company:String(customer.company || "").slice(0,100),
+    phone:String(customer.phone || "").slice(0,35),
+    email:String(customer.email || "").slice(0,150),
+    notes:String(customer.notes || "").slice(0,3000),
+    status:allowedStatuses.includes(customer.status) ? customer.status : "Lead",
+    followup:validDate(customer.followup) ? customer.followup : "",
+    archived:customer.archived === true,
+    createdAt:typeof customer.createdAt === "string" ? customer.createdAt : new Date().toISOString(),
+    updatedAt:typeof customer.updatedAt === "string" ? customer.updatedAt : new Date().toISOString(),
+    activities:Array.isArray(customer.activities)
+      ? customer.activities.map(cleanActivity).filter(Boolean)
+      : []
+  };
 }
 
 function loadCustomers(){
   try{
-    const saved = localStorage.getItem(STORAGE_KEY);
+    let saved = localStorage.getItem(STORAGE_KEY);
 
-    if(saved !== null){
-      const parsed = JSON.parse(saved);
-      if(Array.isArray(parsed)) customers = parsed;
-    }else{
+    if(saved === null){
       const oldData = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || "[]");
 
       if(Array.isArray(oldData)){
-        customers = oldData.map(c => ({
-          id: String(c.id || createId()),
-          name: String(c.name || ""),
-          phone: String(c.phone || ""),
-          email: String(c.email || ""),
-          company: String(c.company || ""),
-          notes: String(c.notes || ""),
-          status: "Lead",
-          followup: "",
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          activities: []
-        }));
+        customers = oldData.map(c => cleanCustomer({
+          ...c,
+          status:"Lead",
+          archived:false,
+          activities:[]
+        })).filter(Boolean);
+
         saveData();
+        return;
       }
     }
+
+    if(saved !== null){
+      const parsed = JSON.parse(saved);
+
+      if(!Array.isArray(parsed)){
+        throw new Error("Customer data is not a valid list.");
+      }
+
+      customers = parsed.map(cleanCustomer).filter(c => c && c.name);
+    }
   }catch(error){
-    console.error("Could not load customer records:", error);
+    console.error("Could not load customer records:",error);
+    alert("Customer records could not be read. Your saved browser data has not been deleted. Check your browser storage before continuing.");
     customers = [];
   }
-
-  customers = customers
-    .filter(c => c && typeof c === "object")
-    .map(c => ({
-      id: String(c.id || createId()),
-      name: String(c.name || ""),
-      phone: String(c.phone || ""),
-      email: String(c.email || ""),
-      company: String(c.company || ""),
-      notes: String(c.notes || ""),
-      status: ["Lead","Active","Inactive"].includes(c.status) ? c.status : "Lead",
-      followup: String(c.followup || ""),
-      createdAt: c.createdAt || new Date().toISOString(),
-      updatedAt: c.updatedAt || c.createdAt || new Date().toISOString(),
-      activities: Array.isArray(c.activities) ? c.activities : []
-    }));
 }
 
 function saveData(){
   try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(customers));
     return true;
   }catch(error){
-    alert("Your browser could not save the records. Storage may be full or unavailable.");
-    console.error(error);
+    console.error("Save failed:",error);
+    alert("Your browser could not save the records. Storage may be full or unavailable. Export a backup if your data is still visible.");
     return false;
   }
 }
 
-function makeElement(tag, className, text){
+function makeElement(tag,className,text){
   const element = document.createElement(tag);
   if(className) element.className = className;
   if(text !== undefined) element.textContent = text;
@@ -707,15 +769,15 @@ function makeElement(tag, className, text){
 }
 
 function updateStats(){
-  $("totalCustomers").textContent = customers.length;
-  $("activeCustomers").textContent = customers.filter(c => c.status === "Active").length;
-  $("leadCustomers").textContent = customers.filter(c => c.status === "Lead").length;
+  const visible = customers.filter(c => !c.archived);
 
-  const due = customers.filter(c =>
+  $("totalCustomers").textContent = visible.length;
+  $("activeCustomers").textContent = visible.filter(c => c.status === "Active").length;
+  $("leadCustomers").textContent = visible.filter(c => c.status === "Lead").length;
+
+  $("dueFollowups").textContent = visible.filter(c =>
     c.followup && c.followup <= today() && c.status !== "Inactive"
   ).length;
-
-  $("dueFollowups").textContent = due;
 }
 
 function resetForm(){
@@ -727,7 +789,7 @@ function resetForm(){
 }
 
 function editCustomer(id){
-  const customer = customers.find(c => c.id === id);
+  const customer = customers.find(c => c.id === id && !c.archived);
   if(!customer) return;
 
   editingId = id;
@@ -744,20 +806,37 @@ function editCustomer(id){
   $("saveButton").textContent = "Update Customer";
   $("cancelButton").hidden = false;
 
-  $("customerFormPanel").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  $("customerFormPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function deleteCustomer(id){
   const customer = customers.find(c => c.id === id);
-  if(!customer) return;
+  if(!customer || !customer.archived) return;
 
-  if(!confirm("Delete the customer record for " + customer.name + "? This also deletes its interaction history.")) return;
+  if(!confirm("Permanently delete " + customer.name + " and all interaction history? This cannot be undone.")) return;
 
   const previous = customers;
   customers = customers.filter(c => c.id !== id);
+
+  if(!saveData()){
+    customers = previous;
+    return;
+  }
+
+  if(activeHistoryId === id) closeHistory();
+  render();
+}
+
+function archiveCustomer(id){
+  const customer = customers.find(c => c.id === id);
+  if(!customer || customer.archived) return;
+
+  if(!confirm("Archive " + customer.name + "? The customer and interaction history will be kept, but hidden from the active directory.")) return;
+
+  const previous = customers;
+  customers = customers.map(c =>
+    c.id === id ? {...c,archived:true,updatedAt:new Date().toISOString()} : c
+  );
 
   if(!saveData()){
     customers = previous;
@@ -769,14 +848,31 @@ function deleteCustomer(id){
   render();
 }
 
-function addDetail(parent, label, value){
+function restoreCustomer(id){
+  const customer = customers.find(c => c.id === id && c.archived);
+  if(!customer) return;
+
+  const previous = customers;
+  customers = customers.map(c =>
+    c.id === id ? {...c,archived:false,updatedAt:new Date().toISOString()} : c
+  );
+
+  if(!saveData()){
+    customers = previous;
+    return;
+  }
+
+  render();
+}
+
+function addDetail(parent,label,value){
   if(!value) return;
 
   const line = makeElement("div");
-  const labelSpan = makeElement("span","detail-label",label + ":");
-  const valueSpan = makeElement("span","",value);
-
-  line.append(labelSpan,valueSpan);
+  line.append(
+    makeElement("span","detail-label",label + ":"),
+    makeElement("span","",value)
+  );
   parent.appendChild(line);
 }
 
@@ -791,64 +887,72 @@ function render(){
       c.name,c.company,c.phone,c.email,c.notes
     ].join(" ").toLowerCase().includes(term);
 
-    const matchesStatus = status === "All" || c.status === status;
+    const matchesStatus = status === "All"
+      ? !c.archived
+      : status === "Archived"
+        ? c.archived
+        : !c.archived && c.status === status;
 
     return matchesSearch && matchesStatus;
   }).sort((a,b) => a.name.localeCompare(b.name));
 
-  $("recordCount").textContent = filtered.length + " OF " + customers.length + " RECORDS";
+  $("recordCount").textContent = filtered.length + " OF " + filtered.length + " SHOWN";
 
   const list = $("customerList");
   list.replaceChildren();
 
   if(filtered.length === 0){
-    const empty = makeElement(
+    list.appendChild(makeElement(
       "div",
       "empty",
-      customers.length === 0
-        ? "Your customer directory is empty. Add your first customer above."
-        : "No matching customers. Try another search or filter."
-    );
-    list.appendChild(empty);
+      status === "Archived"
+        ? "No archived customers."
+        : customers.filter(c => !c.archived).length === 0
+          ? "Your customer directory is empty. Add your first customer above."
+          : "No matching customers. Try another search or filter."
+    ));
     return;
   }
 
   filtered.forEach(customer => {
     const card = makeElement("article","customer-card");
-
     const top = makeElement("div","customer-top");
     const identity = makeElement("div");
 
-    identity.appendChild(makeElement("div","customer-name",customer.name));
-    identity.appendChild(makeElement("div","company-name",customer.company || "Individual customer"));
+    identity.append(
+      makeElement("div","customer-name",customer.name),
+      makeElement("div","company-name",customer.company || "Individual customer")
+    );
 
-    const badge = makeElement("span","status status-" + customer.status,customer.status);
+    const badge = makeElement(
+      "span",
+      "status " + (customer.archived ? "status-Archived" : "status-" + customer.status),
+      customer.archived ? "Archived" : customer.status
+    );
 
     top.append(identity,badge);
     card.appendChild(top);
 
     const details = makeElement("div","details");
-
     addDetail(details,"Phone",customer.phone);
     addDetail(details,"Email",customer.email);
-    addDetail(details,"Customer since",customer.createdAt ? customer.createdAt.slice(0,10) : "");
-
+    addDetail(details,"Customer since",customer.createdAt.slice(0,10));
+    addDetail(details,"Interactions",String(customer.activities.length));
     card.appendChild(details);
 
     if(customer.notes){
       card.appendChild(makeElement("div","notes-preview",customer.notes));
     }
 
-    if(customer.followup){
-      const followup = makeElement(
-        "div",
-        "followup",
-        "Next follow-up: " + customer.followup
-      );
+    if(customer.followup && !customer.archived){
+      const followup = makeElement("div","followup","Next follow-up: " + customer.followup);
 
-      if(customer.followup <= today() && customer.status !== "Inactive"){
+      if(customer.followup < today() || customer.followup === today()){
+        followup.classList.add("due");
         followup.textContent += " · Due";
-        followup.style.color = "#f4d58d";
+      }else{
+        followup.classList.add("upcoming");
+        followup.textContent += " · Upcoming";
       }
 
       card.appendChild(followup);
@@ -856,21 +960,34 @@ function render(){
 
     const actions = makeElement("div","card-actions");
 
-    const edit = makeElement("button","btn secondary","Edit");
-    edit.type = "button";
-    edit.addEventListener("click",() => editCustomer(customer.id));
-
     const history = makeElement("button","btn neutral","Activity");
     history.type = "button";
     history.addEventListener("click",() => openHistory(customer.id));
+    actions.appendChild(history);
 
-    const remove = makeElement("button","btn danger","Delete");
-    remove.type = "button";
-    remove.addEventListener("click",() => deleteCustomer(customer.id));
+    if(customer.archived){
+      const restore = makeElement("button","btn success","Restore");
+      restore.type = "button";
+      restore.addEventListener("click",() => restoreCustomer(customer.id));
 
-    actions.append(edit,history,remove);
+      const remove = makeElement("button","btn danger","Delete permanently");
+      remove.type = "button";
+      remove.addEventListener("click",() => deleteCustomer(customer.id));
+
+      actions.append(restore,remove);
+    }else{
+      const edit = makeElement("button","btn secondary","Edit");
+      edit.type = "button";
+      edit.addEventListener("click",() => editCustomer(customer.id));
+
+      const archive = makeElement("button","btn danger","Archive");
+      archive.type = "button";
+      archive.addEventListener("click",() => archiveCustomer(customer.id));
+
+      actions.append(edit,archive);
+    }
+
     card.appendChild(actions);
-
     list.appendChild(card);
   });
 }
@@ -879,33 +996,53 @@ $("customerForm").addEventListener("submit",event => {
   event.preventDefault();
 
   const name = $("name").value.trim();
-  if(!name) return;
+  const email = $("email").value.trim();
+
+  if(!name){
+    alert("Please enter a customer name.");
+    return;
+  }
 
   const existing = editingId
-    ? customers.find(c => c.id === editingId)
+    ? customers.find(c => c.id === editingId && !c.archived)
     : null;
 
+  if(editingId && !existing){
+    alert("This customer record is no longer available.");
+    resetForm();
+    return;
+  }
+
+  if(email){
+    const duplicate = customers.find(c =>
+      !c.archived &&
+      c.id !== editingId &&
+      c.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if(duplicate && !confirm("Another customer already uses this email address. Save this record anyway?")) return;
+  }
+
   const customer = {
-    id: editingId || createId(),
+    id:editingId || createId(),
     name,
-    company: $("company").value.trim(),
-    phone: $("phone").value.trim(),
-    email: $("email").value.trim(),
-    status: $("status").value,
-    followup: $("followup").value,
-    notes: $("notes").value.trim(),
-    createdAt: existing ? existing.createdAt : new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    activities: existing ? existing.activities : []
+    company:$("company").value.trim(),
+    phone:$("phone").value.trim(),
+    email,
+    status:$("status").value,
+    followup:$("followup").value,
+    notes:$("notes").value.trim(),
+    archived:false,
+    createdAt:existing ? existing.createdAt : new Date().toISOString(),
+    updatedAt:new Date().toISOString(),
+    activities:existing ? existing.activities : []
   };
 
-  const previous = [...customers];
+  const previous = customers;
 
-  if(editingId){
-    customers = customers.map(c => c.id === editingId ? customer : c);
-  }else{
-    customers.push(customer);
-  }
+  customers = editingId
+    ? customers.map(c => c.id === editingId ? customer : c)
+    : [...customers,customer];
 
   if(!saveData()){
     customers = previous;
@@ -917,21 +1054,27 @@ $("customerForm").addEventListener("submit",event => {
 });
 
 $("cancelButton").addEventListener("click",resetForm);
-
 $("search").addEventListener("input",render);
 $("statusFilter").addEventListener("change",render);
+
+/* Interaction history */
+
+function resetActivityForm(){
+  $("activityForm").reset();
+  editingActivityId = null;
+  $("activityFormTitle").textContent = "Record an Interaction";
+  $("activitySaveButton").textContent = "Save Interaction";
+  $("cancelActivityEdit").hidden = true;
+  $("activityDate").value = today();
+}
 
 function openHistory(id){
   const customer = customers.find(c => c.id === id);
   if(!customer) return;
 
   activeHistoryId = id;
-  $("historyTitle").textContent = "Customer Activity";
   $("historyCustomer").textContent = customer.name;
-  $("activityDate").value = today();
-  $("activityForm").reset();
-  $("activityDate").value = today();
-
+  resetActivityForm();
   renderActivities(customer);
   $("historyModal").classList.add("open");
 }
@@ -939,6 +1082,7 @@ function openHistory(id){
 function closeHistory(){
   $("historyModal").classList.remove("open");
   activeHistoryId = null;
+  editingActivityId = null;
 }
 
 function renderActivities(customer){
@@ -950,42 +1094,50 @@ function renderActivities(customer){
   );
 
   if(activities.length === 0){
-    list.appendChild(makeElement(
-      "div",
-      "empty",
-      "No interactions recorded yet."
-    ));
+    list.appendChild(makeElement("div","empty","No interactions recorded yet."));
     return;
   }
 
   activities.forEach(activity => {
     const entry = makeElement("div","history-entry");
 
-    entry.appendChild(makeElement(
-      "strong",
-      "",
-      activity.type || "Interaction"
-    ));
+    entry.append(
+      makeElement("strong","",activity.type || "Interaction"),
+      makeElement("small","",activity.date || ""),
+      makeElement("p","",activity.details || "")
+    );
 
-    entry.appendChild(makeElement(
-      "small",
-      "",
-      activity.date || ""
-    ));
+    const actions = makeElement("div","card-actions");
 
-    entry.appendChild(makeElement(
-      "p",
-      "",
-      activity.details || ""
-    ));
+    const edit = makeElement("button","btn secondary","Edit");
+    edit.type = "button";
+    edit.addEventListener("click",() => editActivity(activity.id));
 
-    const remove = makeElement("button","btn danger","Delete entry");
+    const remove = makeElement("button","btn danger","Delete");
     remove.type = "button";
     remove.addEventListener("click",() => deleteActivity(activity.id));
 
-    entry.appendChild(remove);
+    actions.append(edit,remove);
+    entry.appendChild(actions);
     list.appendChild(entry);
   });
+}
+
+function editActivity(id){
+  const customer = customers.find(c => c.id === activeHistoryId);
+  if(!customer) return;
+
+  const activity = customer.activities.find(a => a.id === id);
+  if(!activity) return;
+
+  editingActivityId = id;
+  $("activityType").value = activity.type;
+  $("activityDate").value = activity.date;
+  $("activityDetails").value = activity.details;
+  $("activityFormTitle").textContent = "Edit Interaction";
+  $("activitySaveButton").textContent = "Update Interaction";
+  $("cancelActivityEdit").hidden = false;
+  $("activityFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 $("activityForm").addEventListener("submit",event => {
@@ -994,47 +1146,74 @@ $("activityForm").addEventListener("submit",event => {
   const customer = customers.find(c => c.id === activeHistoryId);
   if(!customer) return;
 
-  const activity = {
-    id: createId(),
-    type: $("activityType").value,
-    date: $("activityDate").value,
-    details: $("activityDetails").value.trim()
-  };
+  const date = $("activityDate").value;
+  const details = $("activityDetails").value.trim();
 
-  if(!activity.date || !activity.details) return;
-
-  const previous = [...customer.activities];
-  customer.activities.push(activity);
-  customer.updatedAt = new Date().toISOString();
-
-  if(!saveData()){
-    customer.activities = previous;
+  if(!validDate(date) || !details){
+    alert("Please enter a valid date and interaction details.");
     return;
   }
 
-  $("activityForm").reset();
-  $("activityDate").value = today();
-  renderActivities(customer);
+  const activity = {
+    id:editingActivityId || createId(),
+    type:$("activityType").value,
+    date,
+    details
+  };
+
+  const previous = customers;
+
+  customers = customers.map(c => {
+    if(c.id !== activeHistoryId) return c;
+
+    const activities = editingActivityId
+      ? c.activities.map(a => a.id === editingActivityId ? activity : a)
+      : [...c.activities,activity];
+
+    return {...c,activities,updatedAt:new Date().toISOString()};
+  });
+
+  if(!saveData()){
+    customers = previous;
+    return;
+  }
+
+  const updated = customers.find(c => c.id === activeHistoryId);
+  resetActivityForm();
+  renderActivities(updated);
+  render();
 });
 
-function deleteActivity(activityId){
+function deleteActivity(id){
   const customer = customers.find(c => c.id === activeHistoryId);
   if(!customer) return;
 
   if(!confirm("Delete this interaction record?")) return;
 
-  const previous = [...customer.activities];
+  const previous = customers;
 
-  customer.activities = customer.activities.filter(a => a.id !== activityId);
+  customers = customers.map(c =>
+    c.id === activeHistoryId
+      ? {
+          ...c,
+          activities:c.activities.filter(a => a.id !== id),
+          updatedAt:new Date().toISOString()
+        }
+      : c
+  );
 
   if(!saveData()){
-    customer.activities = previous;
+    customers = previous;
     return;
   }
 
-  renderActivities(customer);
+  if(editingActivityId === id) resetActivityForm();
+
+  renderActivities(customers.find(c => c.id === activeHistoryId));
+  render();
 }
 
+$("cancelActivityEdit").addEventListener("click",resetActivityForm);
 $("closeHistory").addEventListener("click",closeHistory);
 
 $("historyModal").addEventListener("click",event => {
@@ -1045,10 +1224,12 @@ document.addEventListener("keydown",event => {
   if(event.key === "Escape") closeHistory();
 });
 
+/* CSV export */
+
 function csvCell(value){
   let text = String(value ?? "");
 
-  if(/^[\s]*[=+\-@]/.test(text)){
+  if(/^[\s\u0000-\u001f]*[=+\-@]/.test(text)){
     text = "'" + text;
   }
 
@@ -1064,7 +1245,13 @@ $("exportButton").addEventListener("click",() => {
       c.name,c.company,c.phone,c.email,c.notes
     ].join(" ").toLowerCase().includes(term);
 
-    return matchesSearch && (status === "All" || c.status === status);
+    const matchesStatus = status === "All"
+      ? !c.archived
+      : status === "Archived"
+        ? c.archived
+        : !c.archived && c.status === status;
+
+    return matchesSearch && matchesStatus;
   });
 
   if(records.length === 0){
@@ -1073,29 +1260,15 @@ $("exportButton").addEventListener("click",() => {
   }
 
   const headers = [
-    "Customer Name",
-    "Company",
-    "Phone",
-    "Email",
-    "Status",
-    "Follow-up Date",
-    "Notes",
-    "Interactions",
-    "Created",
-    "Last Updated"
+    "Customer Name","Company","Phone","Email","Status",
+    "Archived","Follow-up Date","Notes","Interactions",
+    "Created","Last Updated"
   ];
 
   const rows = records.map(c => [
-    c.name,
-    c.company,
-    c.phone,
-    c.email,
-    c.status,
-    c.followup,
-    c.notes,
-    c.activities.length,
-    c.createdAt,
-    c.updatedAt
+    c.name,c.company,c.phone,c.email,c.status,
+    c.archived ? "Yes" : "No",
+    c.followup,c.notes,c.activities.length,c.createdAt,c.updatedAt
   ]);
 
   const csv = [
@@ -1103,20 +1276,101 @@ $("exportButton").addEventListener("click",() => {
     ...rows.map(row => row.map(csvCell).join(","))
   ].join("\r\n");
 
-  const blob = new Blob(["\uFEFF" + csv],{
-    type:"text/csv;charset=utf-8;"
-  });
+  downloadFile(
+    new Blob(["\uFEFF" + csv],{type:"text/csv;charset=utf-8;"}),
+    "asenathicodes-customer-records.csv"
+  );
+});
 
+/* JSON backup and restore */
+
+function downloadFile(blob,filename){
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = "asenathicodes-customer-records.csv";
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   link.remove();
 
-  setTimeout(() => URL.revokeObjectURL(url),1000);
+  setTimeout(() => URL.revokeObjectURL(url),1500);
+}
+
+$("backupButton").addEventListener("click",() => {
+  const backup = {
+    application:"AsenathiCodes Customer Management System",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    customers
+  };
+
+  downloadFile(
+    new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),
+    "asenathicodes-customer-backup.json"
+  );
+
+  $("backupStatus").textContent = "Backup prepared. Keep the downloaded JSON file somewhere safe.";
+});
+
+$("importButton").addEventListener("click",() => {
+  $("importFile").click();
+});
+
+$("importFile").addEventListener("change",async event => {
+  const file = event.target.files[0];
+  if(!file) return;
+
+  try{
+    if(file.size > 10 * 1024 * 1024){
+      throw new Error("The backup file is too large. Maximum size is 10 MB.");
+    }
+
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+
+    const imported = Array.isArray(parsed)
+      ? parsed
+      : parsed && Array.isArray(parsed.customers)
+        ? parsed.customers
+        : null;
+
+    if(!imported){
+      throw new Error("This file does not contain a valid customer backup.");
+    }
+
+    const cleaned = imported.map(cleanCustomer).filter(c => c && c.name);
+
+    if(imported.length > 0 && cleaned.length === 0){
+      throw new Error("No valid customer records were found in this backup.");
+    }
+
+    if(!confirm(
+      "Restore " + cleaned.length + " customer records? This replaces the customer records currently stored in this browser."
+    )) return;
+
+    const previous = customers;
+    customers = cleaned;
+
+    if(!saveData()){
+      customers = previous;
+      return;
+    }
+
+    resetForm();
+    closeHistory();
+    $("search").value = "";
+    $("statusFilter").value = "All";
+    render();
+
+    $("backupStatus").textContent = "Backup restored successfully.";
+    alert("Your customer backup has been restored.");
+  }catch(error){
+    console.error("Backup import failed:",error);
+    alert("Could not restore backup: " + error.message);
+  }finally{
+    event.target.value = "";
+  }
 });
 
 loadCustomers();
@@ -1124,4 +1378,3 @@ render();
 </script>
 </body>
 </html>
- 
