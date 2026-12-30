@@ -6,1503 +6,540 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#211725">
 <title>Sales & Profit Analyzer | AsenathiCodes</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg:#211725;
-  --panel:#2c2032;
-  --panel2:#35263d;
-  --pink:#f0a5d1;
-  --pink-light:#f7c6e2;
-  --violet:#b99af8;
-  --mint:#a9e4c6;
-  --text:#fff4fb;
-  --muted:#b9a9bd;
-  --border:rgba(247,198,226,.14);
-  --danger:#ff9baf;
-  --shadow:0 18px 45px rgba(0,0,0,.22);
+:root{
+--bg:#211725;--panel:#302239;--panel2:#3a2944;
+--pink:#f0a5d1;--light:#f7c6e2;--violet:#b99af8;
+--mint:#a9e4c6;--text:#fff4fb;--muted:#b9a9bd;
+--border:rgba(247,198,226,.15);--danger:#ff9baf;
+--shadow:0 18px 45px rgba(0,0,0,.22)
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  min-height:100vh;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 8% 0%,rgba(240,165,209,.13),transparent 35%),
-    radial-gradient(ellipse at 95% 12%,rgba(185,154,248,.13),transparent 32%),
-    var(--bg);
-  font-family:"DM Sans",sans-serif;
+margin:0;min-height:100vh;color:var(--text);
+background:radial-gradient(ellipse at 8% 0%,rgba(240,165,209,.14),transparent 35%),
+radial-gradient(ellipse at 95% 12%,rgba(185,154,248,.14),transparent 32%),var(--bg);
+font-family:"DM Sans",sans-serif
 }
-
 button,input,select{font:inherit}
 button{cursor:pointer}
-
-.page{
-  width:min(1150px,calc(100% - 32px));
-  margin:auto;
-  padding:28px 0 60px;
-}
-
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:35px;
-}
-
-.brand{
-  color:var(--pink-light);
-  font:500 12px "DM Mono",monospace;
-  letter-spacing:2px;
-}
-
-.back-link{
-  color:var(--muted);
-  text-decoration:none;
-  font-size:13px;
-}
-
-.back-link:hover{color:var(--pink-light)}
-
+.page{width:min(1150px,calc(100% - 28px));margin:auto;padding:25px 0 55px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:35px}
+.brand{color:var(--light);font:500 12px "DM Mono";letter-spacing:2px}
+.back{color:var(--muted);text-decoration:none;font-size:13px}
+.back:hover{color:var(--light)}
 .hero{margin-bottom:28px}
-
-.eyebrow{
-  color:var(--mint);
-  font:12px "DM Mono",monospace;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-
-h1{
-  margin:10px 0;
-  font:800 clamp(32px,6vw,55px) "Manrope",sans-serif;
-  letter-spacing:-2px;
-  background:linear-gradient(100deg,#fff4fb,var(--pink),var(--violet));
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
-.hero p{
-  max-width:680px;
-  color:var(--muted);
-  line-height:1.7;
-  margin:0;
-}
-
-.panel{
-  padding:22px;
-  border:1px solid var(--border);
-  border-radius:20px;
-  background:linear-gradient(145deg,rgba(60,42,68,.88),rgba(42,30,49,.94));
-  box-shadow:var(--shadow);
-  margin-bottom:20px;
-}
-
-.panel-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:18px;
-}
-
-h2{
-  margin:0;
-  font:700 19px "Manrope",sans-serif;
-}
-
-h3{
-  margin:0;
-  font:700 15px "Manrope",sans-serif;
-}
-
-.muted{color:var(--muted)}
+.eyebrow{color:var(--mint);font:12px "DM Mono";letter-spacing:2px;text-transform:uppercase}
+h1{margin:10px 0;font:800 clamp(32px,6vw,55px) Manrope;letter-spacing:-2px;
+background:linear-gradient(100deg,#fff4fb,var(--pink),var(--violet));
+background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:700px;color:var(--muted);line-height:1.7;margin:0}
+.panel{padding:21px;border:1px solid var(--border);border-radius:20px;
+background:linear-gradient(145deg,rgba(60,42,68,.9),rgba(42,30,49,.96));
+box-shadow:var(--shadow);margin-bottom:20px}
+.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+h2{margin:0;font:700 19px Manrope}
+h3{margin:0 0 14px;font:700 15px Manrope}
 .small{font-size:12px}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-  margin-bottom:20px;
-}
-
-.stat{
-  padding:18px;
-  border:1px solid var(--border);
-  border-radius:16px;
-  background:rgba(255,255,255,.035);
-  min-width:0;
-}
-
-.stat-label{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.stat-value{
-  display:block;
-  margin-top:9px;
-  color:var(--pink-light);
-  font:800 clamp(19px,3vw,27px) "Manrope",sans-serif;
-  overflow-wrap:anywhere;
-}
-
-.stat-sub{
-  display:block;
-  margin-top:6px;
-  color:var(--muted);
-  font-size:11px;
-}
-
+.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.stat{padding:16px;border:1px solid var(--border);border-radius:15px;background:rgba(255,255,255,.035);min-width:0}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-value{display:block;margin-top:9px;color:var(--light);font:800 clamp(17px,2.6vw,25px) Manrope;overflow-wrap:anywhere}
+.stat-sub{display:block;margin-top:6px;color:var(--muted);font-size:11px}
 .positive{color:var(--mint)!important}
 .negative{color:var(--danger)!important}
-
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:9px 14px;border-radius:9px;border:1px solid var(--border);
+color:var(--muted);background:rgba(255,255,255,.035);font-weight:700;font-size:12px}
+.tab.active{color:#28172a;background:linear-gradient(110deg,var(--pink),var(--light));border-color:transparent}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .field{min-width:0}
 .field.full{grid-column:1/-1}
-
-label{
-  display:block;
-  margin-bottom:7px;
-  color:var(--muted);
-  font-size:12px;
-  font-weight:600;
-}
-
-input,select{
-  width:100%;
-  min-height:45px;
-  padding:11px 12px;
-  color:var(--text);
-  background:rgba(20,13,25,.55);
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
-}
-
-input:focus,select:focus{
-  border-color:var(--pink);
-  box-shadow:0 0 0 3px rgba(240,165,209,.1);
-}
-
-select option{
-  color:white;
-  background:var(--panel);
-}
-
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:17px;
-}
-
-.btn{
-  min-height:40px;
-  padding:10px 15px;
-  border:1px solid transparent;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s ease;
-}
-
-.btn:hover{transform:translateY(-1px)}
-
-.btn-primary{
-  color:#28172a;
-  background:linear-gradient(110deg,var(--pink),var(--pink-light));
-  box-shadow:0 6px 20px rgba(240,165,209,.16);
-}
-
-.btn-secondary{
-  color:var(--pink-light);
-  background:rgba(240,165,209,.08);
-  border-color:rgba(240,165,209,.25);
-}
-
-.btn-quiet{
-  color:var(--muted);
-  background:rgba(255,255,255,.04);
-  border-color:var(--border);
-}
-
-.btn-danger{
-  color:var(--danger);
-  background:rgba(255,155,175,.08);
-  border-color:rgba(255,155,175,.2);
-}
-
-.btn-small{
-  min-height:32px;
-  padding:6px 10px;
-  font-size:11px;
-}
-
-.toolbar{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:10px;
-  margin-bottom:16px;
-}
-
-.record-list{
-  display:grid;
-  gap:12px;
-}
-
-.record{
-  padding:17px;
-  border:1px solid var(--border);
-  border-radius:15px;
-  background:rgba(255,255,255,.035);
-}
-
-.record-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:12px;
-}
-
-.record-title{
-  font:700 16px "Manrope",sans-serif;
-  overflow-wrap:anywhere;
-}
-
-.record-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px 15px;
-  margin-top:9px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.record-financials{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:15px;
-}
-
-.financial-item{
-  padding:10px;
-  border-radius:9px;
-  background:rgba(255,255,255,.035);
-}
-
-.financial-item span{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.financial-item strong{
-  display:block;
-  margin-top:5px;
-  font:700 14px "Manrope",sans-serif;
-  overflow-wrap:anywhere;
-}
-
-.record-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:13px;
-}
-
-.report-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-}
-
-.report-card{
-  padding:17px;
-  border:1px solid var(--border);
-  border-radius:15px;
-  background:rgba(255,255,255,.025);
-  min-width:0;
-}
-
-.report-card h3{margin-bottom:15px}
-
-.month-selector{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:17px;
-}
-
-.month-selector select{max-width:220px}
-
-.bar-row{margin:13px 0}
-
-.bar-label{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:6px;
-  font-size:12px;
-}
-
-.bar-track{
-  height:9px;
-  background:rgba(255,255,255,.07);
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.bar-fill{
-  height:100%;
-  width:0;
-  border-radius:20px;
-  background:linear-gradient(90deg,var(--pink),var(--violet));
-}
-
-.product-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:11px 0;
-  border-bottom:1px solid var(--border);
-}
-
-.product-row:last-child{border-bottom:0}
-
-.product-name{
-  font-size:13px;
-  font-weight:700;
-  overflow-wrap:anywhere;
-}
-
-.product-detail{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
-}
-
-.product-profit{
-  color:var(--mint);
-  font:12px "DM Mono",monospace;
-  text-align:right;
-  white-space:nowrap;
-}
-
-.summary-lines{
-  display:grid;
-  gap:12px;
-}
-
-.summary-line{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding-bottom:10px;
-  border-bottom:1px solid var(--border);
-  font-size:13px;
-}
-
-.summary-line:last-child{border-bottom:0}
+label{display:block;margin-bottom:7px;color:var(--muted);font-size:12px;font-weight:600}
+input,select{width:100%;min-height:44px;padding:10px 12px;color:var(--text);
+background:rgba(20,13,25,.6);border:1px solid var(--border);border-radius:10px;outline:none}
+input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(240,165,209,.1)}
+select option{background:var(--panel);color:white}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:39px;padding:9px 14px;border:1px solid transparent;border-radius:10px;font-size:12px;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.primary{color:#28172a;background:linear-gradient(110deg,var(--pink),var(--light))}
+.secondary{color:var(--light);background:rgba(240,165,209,.08);border-color:rgba(240,165,209,.25)}
+.quiet{color:var(--muted);background:rgba(255,255,255,.04);border-color:var(--border)}
+.danger{color:var(--danger);background:rgba(255,155,175,.08);border-color:rgba(255,155,175,.2)}
+.btn-small{min-height:31px;padding:6px 10px;font-size:11px}
+.notice{display:none;margin-bottom:16px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5}
+.notice.error{display:block;color:#ffd1da;background:rgba(255,100,130,.1);border:1px solid rgba(255,100,130,.25)}
+.notice.success{display:block;color:var(--mint);background:rgba(169,228,198,.08);border:1px solid rgba(169,228,198,.2)}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.report-card{padding:16px;border:1px solid var(--border);border-radius:15px;background:rgba(255,255,255,.025);min-width:0}
+.summary{display:grid;gap:12px}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--border);font-size:13px}
+.summary-line:last-child{border:0}
 .summary-line span{color:var(--muted)}
 .summary-line strong{text-align:right;overflow-wrap:anywhere}
-
-.notice{
-  display:none;
-  margin-bottom:16px;
-  padding:12px 14px;
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.5;
-}
-
-.notice.error{
-  display:block;
-  color:#ffd1da;
-  background:rgba(255,100,130,.1);
-  border:1px solid rgba(255,100,130,.25);
-}
-
-.notice.success{
-  display:block;
-  color:var(--mint);
-  background:rgba(169,228,198,.08);
-  border:1px solid rgba(169,228,198,.2);
-}
-
-.empty{
-  padding:28px 15px;
-  color:var(--muted);
-  text-align:center;
-  border:1px dashed var(--border);
-  border-radius:14px;
-  font-size:13px;
-}
-
-.footer{
-  margin-top:30px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-  text-align:center;
-}
-
-@media(max-width:850px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .toolbar{grid-template-columns:1fr 1fr}
-}
-
-@media(max-width:600px){
-  .page{width:min(100% - 22px,1150px);padding-top:19px}
-  .panel{padding:16px}
-  .form-grid,.report-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .toolbar{grid-template-columns:1fr}
-  .record-top{flex-direction:column}
-  .record-financials{grid-template-columns:1fr 1fr}
-  .stat{padding:14px}
+.bar-row{margin:13px 0}
+.bar-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:12px}
+.track{height:9px;background:rgba(255,255,255,.08);border-radius:20px;overflow:hidden}
+.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--violet))}
+.product-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.product-row:last-child{border:0}
+.product-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.product-detail{margin-top:4px;color:var(--muted);font-size:11px}
+.product-profit{color:var(--mint);font:12px "DM Mono";white-space:nowrap}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin-bottom:15px}
+.record-list{display:grid;gap:11px}
+.record{padding:16px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.035)}
+.record-top{display:flex;justify-content:space-between;gap:12px}
+.record-title{font:700 15px Manrope;overflow-wrap:anywhere}
+.record-meta{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:8px;color:var(--muted);font-size:11px}
+.record-financials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.financial{padding:10px;border-radius:9px;background:rgba(255,255,255,.035)}
+.financial span{display:block;color:var(--muted);font-size:11px}
+.financial strong{display:block;margin-top:5px;font:700 13px Manrope;overflow-wrap:anywhere}
+.record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.empty{padding:25px 14px;color:var(--muted);text-align:center;border:1px dashed var(--border);border-radius:13px;font-size:13px}
+.month-select{max-width:230px}
+.footer{margin-top:30px;color:var(--muted);font-size:11px;line-height:1.7;text-align:center}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+.page{width:calc(100% - 22px);padding-top:18px}.panel{padding:15px}
+.stats{grid-template-columns:repeat(2,1fr)}.report-grid,.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}.toolbar{grid-template-columns:1fr}
+.record-top{flex-direction:column}.record-financials{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
-
 <body>
 <main class="page">
-
 <header class="topbar">
-  <div class="brand">ASENATHICODES</div>
-  <a class="back-link" href="index.html">← Back to portfolio</a>
+<div class="brand">ASENATHICODES</div>
+<a class="back" href="index.html">← Back to portfolio</a>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">Business intelligence tool · Project 11</div>
-  <h1>Sales & Profit Analyzer</h1>
-  <p>Track business sales, understand your costs, and discover which products contribute most to your profit.</p>
+<div class="eyebrow">Business intelligence tool · Project 11</div>
+<h1>Sales & Profit Analyzer</h1>
+<p>Understand your business performance. Track sales, manage operating expenses, compare products and see what your business actually earns.</p>
 </section>
 
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
 <section class="stats">
-  <div class="stat">
-    <span class="stat-label">Total revenue</span>
-    <strong class="stat-value" id="totalSales">R0.00</strong>
-    <span class="stat-sub">All recorded sales</span>
-  </div>
-
-  <div class="stat">
-    <span class="stat-label">Total costs</span>
-    <strong class="stat-value" id="totalCosts">R0.00</strong>
-    <span class="stat-sub">Cost of recorded units</span>
-  </div>
-
-  <div class="stat">
-    <span class="stat-label">Gross profit</span>
-    <strong class="stat-value" id="netProfit">R0.00</strong>
-    <span class="stat-sub">Revenue minus recorded costs</span>
-  </div>
-
-  <div class="stat">
-    <span class="stat-label">Profit margin</span>
-    <strong class="stat-value" id="profitMargin">0%</strong>
-    <span class="stat-sub">Gross profit as a share of revenue</span>
-  </div>
+<div class="stat"><span class="stat-label">Total revenue</span><strong class="stat-value" id="totalRevenue">R0.00</strong><span class="stat-sub">Recorded sales</span></div>
+<div class="stat"><span class="stat-label">Product costs</span><strong class="stat-value" id="totalCosts">R0.00</strong><span class="stat-sub">Cost of goods sold</span></div>
+<div class="stat"><span class="stat-label">Gross profit</span><strong class="stat-value" id="grossProfit">R0.00</strong><span class="stat-sub">Revenue less product costs</span></div>
+<div class="stat"><span class="stat-label">Expenses</span><strong class="stat-value" id="totalExpenses">R0.00</strong><span class="stat-sub">Operating expenses</span></div>
+<div class="stat"><span class="stat-label">Net profit</span><strong class="stat-value" id="netProfit">R0.00</strong><span class="stat-sub">After operating expenses</span></div>
 </section>
 
 <section class="panel">
-  <div class="panel-heading">
-    <div>
-      <h2 id="formTitle">Record a sale</h2>
-      <div class="muted small">Enter the details of each product or service sale.</div>
-    </div>
-  </div>
+<div class="heading"><div><h2 id="formTitle">Record a sale</h2><div class="muted small">Add a product or service transaction.</div></div></div>
+<div class="tabs">
+<button class="tab active" id="saleTab" type="button">Record a sale</button>
+<button class="tab" id="expenseTab" type="button">Record an expense</button>
+</div>
 
-  <form id="saleForm">
-    <div class="form-grid">
+<form id="saleForm">
+<div class="form-grid">
+<div class="field"><label for="product">Product or service *</label><input id="product" maxlength="100" required placeholder="e.g. Handmade bag"></div>
+<div class="field"><label for="saleDate">Sale date *</label><input id="saleDate" type="date" required></div>
+<div class="field"><label for="quantity">Quantity sold *</label><input id="quantity" type="number" min="1" max="1000000" step="1" required placeholder="e.g. 2"></div>
+<div class="field"><label for="price">Selling price per unit (R) *</label><input id="price" type="number" min="0" max="100000000" step="0.01" required placeholder="150.00"></div>
+<div class="field"><label for="cost">Cost per unit (R) *</label><input id="cost" type="number" min="0" max="100000000" step="0.01" required placeholder="70.00"></div>
+</div>
+<div class="actions">
+<button class="btn primary" id="saleSave" type="submit">Save sale</button>
+<button class="btn quiet" id="saleCancel" type="button" hidden>Cancel edit</button>
+</div>
+</form>
 
-      <div class="field">
-        <label for="product">Product or service *</label>
-        <input id="product" maxlength="100" required placeholder="e.g. Handmade bag">
-      </div>
-
-      <div class="field">
-        <label for="date">Sale date *</label>
-        <input id="date" type="date" required>
-      </div>
-
-      <div class="field">
-        <label for="quantity">Quantity sold *</label>
-        <input id="quantity" type="number" min="1" max="1000000" step="1" required placeholder="e.g. 2">
-      </div>
-
-      <div class="field">
-        <label for="price">Selling price per unit (R) *</label>
-        <input id="price" type="number" min="0" max="100000000" step="0.01" required placeholder="e.g. 150.00">
-      </div>
-
-      <div class="field">
-        <label for="cost">Cost per unit (R) *</label>
-        <input id="cost" type="number" min="0" max="100000000" step="0.01" required placeholder="e.g. 70.00">
-      </div>
-
-    </div>
-
-    <div class="actions">
-      <button class="btn btn-primary" id="saveButton" type="submit">Save sale</button>
-      <button class="btn btn-quiet" id="cancelEdit" type="button" hidden>Cancel edit</button>
-    </div>
-  </form>
+<form id="expenseForm" hidden>
+<div class="form-grid">
+<div class="field"><label for="expenseName">Expense description *</label><input id="expenseName" maxlength="100" placeholder="e.g. Monthly electricity"></div>
+<div class="field"><label for="expenseDate">Expense date *</label><input id="expenseDate" type="date"></div>
+<div class="field"><label for="expenseCategory">Category *</label>
+<select id="expenseCategory">
+<option value="Rent">Rent</option><option value="Utilities">Utilities</option><option value="Transport">Transport</option><option value="Marketing">Marketing</option><option value="Salaries">Salaries</option><option value="Packaging">Packaging</option><option value="Maintenance">Maintenance</option><option value="Other">Other</option>
+</select></div>
+<div class="field"><label for="expenseAmount">Amount (R) *</label><input id="expenseAmount" type="number" min="0.01" max="100000000" step="0.01" placeholder="e.g. 500.00"></div>
+</div>
+<div class="actions">
+<button class="btn primary" id="expenseSave" type="submit">Save expense</button>
+<button class="btn quiet" id="expenseCancel" type="button" hidden>Cancel edit</button>
+</div>
+</form>
 </section>
 
 <section class="panel">
-  <div class="panel-heading">
-    <div>
-      <h2>Business performance</h2>
-      <div class="muted small">Review the results for a selected month.</div>
-    </div>
-  </div>
-
-  <div class="month-selector">
-    <label for="reportMonth" style="margin:0">Reporting month</label>
-    <select id="reportMonth" aria-label="Select reporting month"></select>
-  </div>
-
-  <div class="report-grid">
-
-    <div class="report-card">
-      <h3>Monthly financial summary</h3>
-      <div class="summary-lines">
-        <div class="summary-line">
-          <span>Revenue</span>
-          <strong id="monthRevenue">R0.00</strong>
-        </div>
-        <div class="summary-line">
-          <span>Costs</span>
-          <strong id="monthCosts">R0.00</strong>
-        </div>
-        <div class="summary-line">
-          <span>Gross profit</span>
-          <strong id="monthProfit">R0.00</strong>
-        </div>
-        <div class="summary-line">
-          <span>Profit margin</span>
-          <strong id="monthMargin">0%</strong>
-        </div>
-        <div class="summary-line">
-          <span>Units sold</span>
-          <strong id="monthUnits">0</strong>
-        </div>
-        <div class="summary-line">
-          <span>Number of sales</span>
-          <strong id="monthCount">0</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="report-card">
-      <h3>Monthly revenue and profit</h3>
-      <div id="monthlyBars"></div>
-    </div>
-
-  </div>
+<div class="heading"><div><h2>Business performance</h2><div class="muted small">Review your financial results by month.</div></div>
+<select id="reportMonth" class="month-select" aria-label="Reporting month"></select></div>
+<div class="report-grid">
+<div class="report-card">
+<h3>Monthly financial summary</h3>
+<div class="summary">
+<div class="summary-line"><span>Revenue</span><strong id="mRevenue">R0.00</strong></div>
+<div class="summary-line"><span>Product costs</span><strong id="mCosts">R0.00</strong></div>
+<div class="summary-line"><span>Gross profit</span><strong id="mGross">R0.00</strong></div>
+<div class="summary-line"><span>Operating expenses</span><strong id="mExpenses">R0.00</strong></div>
+<div class="summary-line"><span>Net profit</span><strong id="mNet">R0.00</strong></div>
+<div class="summary-line"><span>Net profit margin</span><strong id="mMargin">0.0%</strong></div>
+<div class="summary-line"><span>Units sold</span><strong id="mUnits">0</strong></div>
+<div class="summary-line"><span>Sales transactions</span><strong id="mSales">0</strong></div>
+</div>
+</div>
+<div class="report-card"><h3>Daily revenue</h3><div id="dailyBars"></div></div>
+</div>
 </section>
 
 <section class="panel">
-  <div class="panel-heading">
-    <div>
-      <h2>Product performance</h2>
-      <div class="muted small">Compare products using recorded revenue and profit.</div>
-    </div>
-  </div>
-
-  <div class="report-grid">
-
-    <div class="report-card">
-      <h3>Top products by profit</h3>
-      <div id="topProducts"></div>
-    </div>
-
-    <div class="report-card">
-      <h3>Product performance overview</h3>
-      <div id="productOverview"></div>
-    </div>
-
-  </div>
+<div class="heading"><div><h2>Product performance</h2><div class="muted small">Discover which products contribute most to gross profit.</div></div></div>
+<div class="report-grid">
+<div class="report-card"><h3>Top products by profit</h3><div id="topProducts"></div></div>
+<div class="report-card"><h3>Revenue comparison</h3><div id="productBars"></div></div>
+</div>
 </section>
 
 <section class="panel">
-  <div class="panel-heading">
-    <div>
-      <h2>Sales records</h2>
-      <div class="muted small">Search, filter, edit and export your recorded sales.</div>
-    </div>
-    <button class="btn btn-secondary" id="exportBtn" type="button">Export CSV</button>
-  </div>
-
-  <div class="toolbar">
-    <input id="search" placeholder="Search products or dates..." aria-label="Search sales">
-
-    <select id="productFilter" aria-label="Filter by product">
-      <option value="all">All products</option>
-    </select>
-
-    <input id="fromDate" type="date" aria-label="Filter from date">
-
-    <input id="toDate" type="date" aria-label="Filter to date">
-  </div>
-
-  <div id="recordCount" class="muted small" style="margin-bottom:12px"></div>
-  <div id="records" class="record-list"></div>
+<div class="heading"><div><h2>Sales records</h2><div class="muted small">Search, filter, edit, delete and export sales.</div></div><button class="btn secondary" id="exportSales" type="button">Export sales CSV</button></div>
+<div class="toolbar">
+<input id="searchSales" placeholder="Search products or dates..." aria-label="Search sales">
+<select id="filterProduct"><option value="all">All products</option></select>
+<input id="fromDate" type="date" aria-label="From date">
+<input id="toDate" type="date" aria-label="To date">
+</div>
+<div class="muted small" id="salesCount" style="margin-bottom:11px"></div>
+<div id="salesRecords" class="record-list"></div>
 </section>
 
-<footer class="footer">
-  ASENATHICODES · Practical tools for everyday business operations.<br>
-  Sales information is saved in this browser on this device.
-</footer>
+<section class="panel">
+<div class="heading"><div><h2>Operating expenses</h2><div class="muted small">Review and manage business expenses.</div></div><button class="btn secondary" id="exportExpenses" type="button">Export expenses CSV</button></div>
+<div id="expenseRecords" class="record-list"></div>
+</section>
 
+<section class="panel">
+<div class="heading"><div><h2>Data management</h2><div class="muted small">Keep a separate backup of your business records.</div></div></div>
+<div class="actions">
+<button class="btn secondary" id="backupBtn" type="button">Download JSON backup</button>
+<button class="btn quiet" id="restoreBtn" type="button">Restore backup</button>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden>
+</div>
+<p class="muted small">Your information is stored in this browser on this device. Download a backup regularly. Restoring a backup replaces the records currently stored in this tool.</p>
+</section>
+
+<footer class="footer">ASENATHICODES · Practical tools for everyday business operations.<br>Financial results are calculated from the information entered. They are not accounting or tax advice.</footer>
 </main>
 
 <script>
-(() => {
+(()=>{
 "use strict";
-
-const STORAGE_KEY = "asenathicodesSalesAnalyzer_v2";
-const LEGACY_KEY = "salesProfitRecords";
-
-const $ = id => document.getElementById(id);
-
-const form = $("saleForm");
-const recordsContainer = $("records");
-
-let sales = [];
-let editingId = null;
-
-function makeId(){
-  return window.crypto && typeof window.crypto.randomUUID === "function"
-    ? window.crypto.randomUUID()
-    : "sale-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+const KEY="asenathicodesSalesAnalyzer_v3";
+const LEGACY="asenathicodesSalesAnalyzer_v2";
+const $=id=>document.getElementById(id);
+let sales=[],expenses=[],editingSale=null,editingExpense=null,activeForm="sale";
+const money=n=>new Intl.NumberFormat("en-ZA",{style:"currency",currency:"ZAR"}).format(Number.isFinite(n)?n:0);
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+const today=()=>{
+const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);
+};
+const validDate=s=>{
+if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+const d=new Date(s+"T00:00:00");
+return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;
+};
+function notice(message,type="success"){
+const el=$("notice");el.textContent=message;el.className="notice "+type;
+clearTimeout(notice.timer);notice.timer=setTimeout(()=>{el.className="notice";el.textContent=""},5000);
 }
-
-function todayString(){
-  const now = new Date();
-  const offset = now.getTimezoneOffset();
-  return new Date(now.getTime() - offset * 60000).toISOString().slice(0,10);
+function id(){return crypto.randomUUID?crypto.randomUUID():"record-"+Date.now()+"-"+Math.random().toString(16).slice(2)}
+function cleanSale(x){
+if(!x||typeof x!=="object")return null;
+const product=String(x.product||"").trim(),date=String(x.date||"");
+const quantity=Number(x.quantity),price=Number(x.price),cost=Number(x.cost);
+if(!product||!validDate(date)||!Number.isSafeInteger(quantity)||quantity<1||quantity>1000000||![price,cost].every(n=>Number.isFinite(n)&&n>=0&&n<=100000000))return null;
+return{id:String(x.id||id()),product:product.slice(0,100),date,quantity,price:round(price),cost:round(cost)};
 }
-
-function money(value){
-  const safe = Number.isFinite(value) ? value : 0;
-
-  return new Intl.NumberFormat("en-ZA",{
-    style:"currency",
-    currency:"ZAR"
-  }).format(safe);
+function cleanExpense(x){
+if(!x||typeof x!=="object")return null;
+const description=String(x.description||"").trim(),date=String(x.date||""),amount=Number(x.amount);
+if(!description||!validDate(date)||!Number.isFinite(amount)||amount<=0||amount>100000000)return null;
+const categories=["Rent","Utilities","Transport","Marketing","Salaries","Packaging","Maintenance","Other"];
+return{id:String(x.id||id()),description:description.slice(0,100),date,amount:round(amount),category:categories.includes(x.category)?x.category:"Other"};
 }
-
-function roundMoney(value){
-  return Math.round((value + Number.EPSILON) * 100) / 100;
+function save(){
+try{localStorage.setItem(KEY,JSON.stringify({version:3,sales,expenses}));return true}
+catch(e){notice("Could not save. Browser storage may be full or unavailable. Download a backup if possible.","error");return false}
 }
-
-function percentage(value){
-  return Number.isFinite(value) ? value.toFixed(1) + "%" : "0.0%";
+function load(){
+try{
+let raw=localStorage.getItem(KEY);
+if(raw){
+const data=JSON.parse(raw);
+if(!data||!Array.isArray(data.sales)||!Array.isArray(data.expenses))throw Error("Invalid saved data");
+sales=data.sales.map(cleanSale).filter(Boolean);
+expenses=data.expenses.map(cleanExpense).filter(Boolean);
+}else{
+raw=localStorage.getItem(LEGACY);
+if(raw){
+const old=JSON.parse(raw);
+if(!Array.isArray(old))throw Error("Invalid older data");
+sales=old.map(cleanSale).filter(Boolean);expenses=[];save();
 }
-
-function showNotice(message,type="success"){
-  const notice = $("notice");
-  notice.textContent = message;
-  notice.className = "notice " + type;
-
-  window.clearTimeout(showNotice.timer);
-  showNotice.timer = window.setTimeout(() => {
-    notice.className = "notice";
-    notice.textContent = "";
-  },5000);
 }
-
-function validDate(value){
-  if(typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)){
-    return false;
-  }
-
-  const date = new Date(value + "T00:00:00");
-
-  return !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0,10) === value;
+}catch(e){sales=[];expenses=[];notice("Saved data could not be read. The original browser storage has not been intentionally deleted. Check it before continuing.","error")}
 }
-
-function normaliseSale(item){
-  if(!item || typeof item !== "object") return null;
-
-  const product = String(item.product || "").trim();
-  const date = String(item.date || "");
-  const quantity = Number(item.quantity);
-  const price = Number(item.price);
-  const cost = Number(item.cost);
-
-  if(
-    !product ||
-    !validDate(date) ||
-    !Number.isSafeInteger(quantity) ||
-    quantity < 1 ||
-    !Number.isFinite(price) ||
-    !Number.isFinite(cost) ||
-    price < 0 ||
-    cost < 0
-  ){
-    return null;
-  }
-
-  return {
-    id:String(item.id || makeId()),
-    product:product.slice(0,100),
-    date,
-    quantity,
-    price:roundMoney(price),
-    cost:roundMoney(cost)
-  };
+function totals(s,e){
+const revenue=round(s.reduce((a,x)=>a+x.quantity*x.price,0));
+const costs=round(s.reduce((a,x)=>a+x.quantity*x.cost,0));
+const gross=round(revenue-costs);
+const operating=round(e.reduce((a,x)=>a+x.amount,0));
+const net=round(gross-operating);
+const units=s.reduce((a,x)=>a+x.quantity,0);
+return{revenue,costs,gross,operating,net,units,count:s.length,margin:revenue?net/revenue*100:0};
 }
-
-function loadData(){
-  try{
-    const current = localStorage.getItem(STORAGE_KEY);
-
-    if(current){
-      const parsed = JSON.parse(current);
-
-      if(!Array.isArray(parsed)){
-        throw new Error("Unexpected saved data format.");
-      }
-
-      sales = parsed.map(normaliseSale).filter(Boolean);
-      return;
-    }
-
-    const legacy = localStorage.getItem(LEGACY_KEY);
-
-    if(legacy){
-      const parsed = JSON.parse(legacy);
-
-      if(!Array.isArray(parsed)){
-        throw new Error("Unexpected legacy data format.");
-      }
-
-      sales = parsed.map(normaliseSale).filter(Boolean);
-      saveData();
-    }else{
-      sales = [];
-    }
-
-  }catch(error){
-    sales = [];
-
-    showNotice(
-      "Saved records could not be loaded. Your original browser data has not been intentionally deleted. Check your browser storage before continuing.",
-      "error"
-    );
-  }
+function colour(el,value){
+el.classList.remove("positive","negative");
+if(value>0)el.classList.add("positive");else if(value<0)el.classList.add("negative");
 }
-
-function saveData(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(sales));
-    return true;
-  }catch(error){
-    showNotice(
-      "Your browser could not save the changes. Storage may be full or unavailable. Export your records if possible.",
-      "error"
-    );
-    return false;
-  }
-}
-
-function calculate(items){
-  const revenue = items.reduce(
-    (sum,item) => sum + item.quantity * item.price,0
-  );
-
-  const costs = items.reduce(
-    (sum,item) => sum + item.quantity * item.cost,0
-  );
-
-  const profit = revenue - costs;
-
-  const units = items.reduce(
-    (sum,item) => sum + item.quantity,0
-  );
-
-  return {
-    revenue:roundMoney(revenue),
-    costs:roundMoney(costs),
-    profit:roundMoney(profit),
-    units,
-    count:items.length,
-    margin:revenue > 0 ? profit / revenue * 100 : 0
-  };
-}
-
-function setFinancialColour(element,value){
-  element.classList.remove("positive","negative");
-
-  if(value > 0){
-    element.classList.add("positive");
-  }else if(value < 0){
-    element.classList.add("negative");
-  }
-}
-
 function updateStats(){
-  const totals = calculate(sales);
-
-  $("totalSales").textContent = money(totals.revenue);
-  $("totalCosts").textContent = money(totals.costs);
-  $("netProfit").textContent = money(totals.profit);
-  $("profitMargin").textContent = percentage(totals.margin);
-
-  setFinancialColour($("netProfit"),totals.profit);
-  setFinancialColour($("profitMargin"),totals.profit);
+const t=totals(sales,expenses);
+[["totalRevenue",t.revenue],["totalCosts",t.costs],["grossProfit",t.gross],["totalExpenses",t.operating],["netProfit",t.net]].forEach(([key,val])=>$(key).textContent=money(val));
+colour($("grossProfit"),t.gross);colour($("netProfit"),t.net);
 }
-
-function getProductGroups(items){
-  const groups = new Map();
-
-  items.forEach(item => {
-    const key = item.product.toLowerCase();
-
-    if(!groups.has(key)){
-      groups.set(key,{
-        name:item.product,
-        revenue:0,
-        costs:0,
-        profit:0,
-        units:0,
-        sales:0
-      });
-    }
-
-    const group = groups.get(key);
-
-    group.revenue += item.quantity * item.price;
-    group.costs += item.quantity * item.cost;
-    group.profit += item.quantity * (item.price - item.cost);
-    group.units += item.quantity;
-    group.sales += 1;
-  });
-
-  return Array.from(groups.values()).map(group => ({
-    ...group,
-    revenue:roundMoney(group.revenue),
-    costs:roundMoney(group.costs),
-    profit:roundMoney(group.profit)
-  }));
+function switchForm(which){
+activeForm=which;
+$("saleForm").hidden=which!=="sale";$("expenseForm").hidden=which!=="expense";
+$("saleTab").classList.toggle("active",which==="sale");
+$("expenseTab").classList.toggle("active",which==="expense");
+$("formTitle").textContent=which==="sale"?(editingSale?"Edit sale":"Record a sale"):(editingExpense?"Edit expense":"Record an expense");
 }
-
-function populateProductFilter(){
-  const select = $("productFilter");
-  const previous = select.value;
-
-  select.replaceChildren();
-
-  const all = document.createElement("option");
-  all.value = "all";
-  all.textContent = "All products";
-  select.appendChild(all);
-
-  const names = [...new Set(sales.map(item => item.product))]
-    .sort((a,b) => a.localeCompare(b));
-
-  names.forEach(name => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    select.appendChild(option);
-  });
-
-  if(names.includes(previous)){
-    select.value = previous;
-  }
+function resetSale(){
+$("saleForm").reset();editingSale=null;$("saleDate").value=today();
+$("saleSave").textContent="Save sale";$("saleCancel").hidden=true;
+$("formTitle").textContent="Record a sale";
 }
-
-function getFilteredSales(){
-  const term = $("search").value.trim().toLowerCase();
-  const product = $("productFilter").value;
-  const from = $("fromDate").value;
-  const to = $("toDate").value;
-
-  return sales.filter(item => {
-    if(term && !(item.product + " " + item.date).toLowerCase().includes(term)){
-      return false;
-    }
-
-    if(product !== "all" && item.product !== product){
-      return false;
-    }
-
-    if(from && item.date < from) return false;
-    if(to && item.date > to) return false;
-
-    return true;
-  }).sort((a,b) =>
-    b.date.localeCompare(a.date) ||
-    b.id.localeCompare(a.id)
-  );
+function resetExpense(){
+$("expenseForm").reset();editingExpense=null;$("expenseDate").value=today();
+$("expenseSave").textContent="Save expense";$("expenseCancel").hidden=true;
+$("formTitle").textContent="Record an expense";
 }
-
-function makeButton(label,className,action){
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "btn " + className + " btn-small";
-  button.textContent = label;
-  button.addEventListener("click",action);
-  return button;
+function addRecordButton(parent,label,style,fn){
+const b=document.createElement("button");b.type="button";b.className="btn "+style+" btn-small";b.textContent=label;b.addEventListener("click",fn);parent.appendChild(b);
 }
-
-function renderRecords(){
-  const filtered = getFilteredSales();
-
-  recordsContainer.replaceChildren();
-
-  $("recordCount").textContent =
-    filtered.length + " of " + sales.length + " sales record(s) shown.";
-
-  if(!filtered.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "No sales records match your current search or filters.";
-    recordsContainer.appendChild(empty);
-    return;
-  }
-
-  filtered.forEach(item => {
-    const revenue = roundMoney(item.quantity * item.price);
-    const cost = roundMoney(item.quantity * item.cost);
-    const profit = roundMoney(revenue - cost);
-    const margin = revenue > 0 ? profit / revenue * 100 : 0;
-
-    const card = document.createElement("article");
-    card.className = "record";
-
-    const top = document.createElement("div");
-    top.className = "record-top";
-
-    const titleArea = document.createElement("div");
-
-    const title = document.createElement("div");
-    title.className = "record-title";
-    title.textContent = item.product;
-
-    const meta = document.createElement("div");
-    meta.className = "record-meta";
-
-    [
-      "Date: " + item.date,
-      "Quantity: " + item.quantity,
-      "Selling price: " + money(item.price) + " per unit",
-      "Unit cost: " + money(item.cost)
-    ].forEach(text => {
-      const span = document.createElement("span");
-      span.textContent = text;
-      meta.appendChild(span);
-    });
-
-    titleArea.append(title,meta);
-
-    const marginLabel = document.createElement("span");
-    marginLabel.className = "muted small";
-    marginLabel.textContent = "Margin: " + percentage(margin);
-
-    top.append(titleArea,marginLabel);
-
-    const financials = document.createElement("div");
-    financials.className = "record-financials";
-
-    [
-      ["Revenue",money(revenue)],
-      ["Costs",money(cost)],
-      ["Profit",money(profit)]
-    ].forEach(([label,value],index) => {
-      const itemBox = document.createElement("div");
-      itemBox.className = "financial-item";
-
-      const name = document.createElement("span");
-      name.textContent = label;
-
-      const amount = document.createElement("strong");
-      amount.textContent = value;
-
-      if(index === 2){
-        setFinancialColour(amount,profit);
-      }
-
-      itemBox.append(name,amount);
-      financials.appendChild(itemBox);
-    });
-
-    const actions = document.createElement("div");
-    actions.className = "record-actions";
-
-    actions.appendChild(makeButton(
-      "Edit",
-      "btn-secondary",
-      () => editSale(item.id)
-    ));
-
-    actions.appendChild(makeButton(
-      "Delete",
-      "btn-danger",
-      () => deleteSale(item.id)
-    ));
-
-    card.append(top,financials,actions);
-    recordsContainer.appendChild(card);
-  });
+function editSale(recordId){
+const x=sales.find(v=>v.id===recordId);if(!x)return;
+editingSale=recordId;switchForm("sale");
+["product","saleDate","quantity","price","cost"].forEach((key,i)=>$(key).value=[x.product,x.date,x.quantity,x.price,x.cost][i]);
+$("saleSave").textContent="Update sale";$("saleCancel").hidden=false;
+$("formTitle").scrollIntoView({behavior:"smooth",block:"center"});
 }
+function editExpense(recordId){
+const x=expenses.find(v=>v.id===recordId);if(!x)return;
+editingExpense=recordId;switchForm("expense");
+$("expenseName").value=x.description;$("expenseDate").value=x.date;
+$("expenseAmount").value=x.amount;$("expenseCategory").value=x.category;
+$("expenseSave").textContent="Update expense";$("expenseCancel").hidden=false;
+$("formTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function deleteRecord(type,recordId){
+if(!confirm("Delete this "+type+" record?"))return;
+const oldSales=sales,oldExpenses=expenses;
+if(type==="sale"){sales=sales.filter(x=>x.id!==recordId);if(editingSale===recordId)resetSale()}
+else{expenses=expenses.filter(x=>x.id!==recordId);if(editingExpense===recordId)resetExpense()}
+if(save()){renderAll();notice(type==="sale"?"Sale deleted.":"Expense deleted.")}else{sales=oldSales;expenses=oldExpenses}
+}
+$("saleForm").addEventListener("submit",e=>{
+e.preventDefault();
+const product=$("product").value.trim(),date=$("saleDate").value;
+const quantity=Number($("quantity").value),price=Number($("price").value),cost=Number($("cost").value);
+if(!product||!validDate(date)||!Number.isSafeInteger(quantity)||quantity<1||quantity>1000000||![price,cost].every(n=>Number.isFinite(n)&&n>=0&&n<=100000000)){
+notice("Check the sale details. Enter a valid product, date, quantity, selling price and cost.","error");return;
+}
+const record={id:editingSale||id(),product:product.slice(0,100),date,quantity,price:round(price),cost:round(cost)};
+const old=sales;
+sales=editingSale?sales.map(x=>x.id===editingSale?record:x):[...sales,record];
+if(save()){resetSale();renderAll();notice(editingSale?"Sale updated.":"Sale recorded successfully.")}else sales=old;
+});
+$("expenseForm").addEventListener("submit",e=>{
+e.preventDefault();
+const description=$("expenseName").value.trim(),date=$("expenseDate").value,amount=Number($("expenseAmount").value),category=$("expenseCategory").value;
+if(!description||!validDate(date)||!Number.isFinite(amount)||amount<=0||amount>100000000){
+notice("Enter a description, valid date and expense amount greater than zero.","error");return;
+}
+const record={id:editingExpense||id(),description:description.slice(0,100),date,amount:round(amount),category};
+const old=expenses;
+expenses=editingExpense?expenses.map(x=>x.id===editingExpense?record:x):[...expenses,record];
+if(save()){resetExpense();renderAll();notice(editingExpense?"Expense updated.":"Expense recorded successfully.")}else expenses=old;
+});
+$("saleTab").addEventListener("click",()=>switchForm("sale"));
+$("expenseTab").addEventListener("click",()=>switchForm("expense"));
+$("saleCancel").addEventListener("click",resetSale);
+$("expenseCancel").addEventListener("click",resetExpense);
 
+function filteredSales(){
+const term=$("searchSales").value.trim().toLowerCase(),product=$("filterProduct").value,from=$("fromDate").value,to=$("toDate").value;
+return sales.filter(x=>(!term||(x.product+" "+x.date).toLowerCase().includes(term))&&(product==="all"||x.product===product)&&(!from||x.date>=from)&&(!to||x.date<=to)).sort((a,b)=>b.date.localeCompare(a.date));
+}
+function renderSales(){
+const list=$("salesRecords");list.replaceChildren();const items=filteredSales();
+$("salesCount").textContent=items.length+" of "+sales.length+" sales record(s) shown.";
+if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No sales records match the current filters.";list.appendChild(empty);return}
+items.forEach(x=>{
+const revenue=round(x.quantity*x.price),cost=round(x.quantity*x.cost),profit=round(revenue-cost);
+const card=document.createElement("article");card.className="record";
+const title=document.createElement("div");title.className="record-title";title.textContent=x.product;
+const meta=document.createElement("div");meta.className="record-meta";meta.textContent="Date: "+x.date+" · Quantity: "+x.quantity+" · Unit price: "+money(x.price)+" · Unit cost: "+money(x.cost);
+const financial=document.createElement("div");financial.className="record-financials";
+[["Revenue",revenue],["Product costs",cost],["Gross profit",profit]].forEach(([label,value],i)=>{
+const box=document.createElement("div");box.className="financial";const span=document.createElement("span");span.textContent=label;
+const strong=document.createElement("strong");strong.textContent=money(value);if(i===2)colour(strong,value);box.append(span,strong);financial.appendChild(box);
+});
+const actions=document.createElement("div");actions.className="record-actions";
+addRecordButton(actions,"Edit","secondary",()=>editSale(x.id));
+addRecordButton(actions,"Delete","danger",()=>deleteRecord("sale",x.id));
+card.append(title,meta,financial,actions);list.appendChild(card);
+});
+}
+function renderExpenses(){
+const list=$("expenseRecords");list.replaceChildren();
+const items=[...expenses].sort((a,b)=>b.date.localeCompare(a.date));
+if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No operating expenses recorded yet.";list.appendChild(empty);return}
+items.forEach(x=>{
+const card=document.createElement("article");card.className="record";
+const title=document.createElement("div");title.className="record-title";title.textContent=x.description;
+const meta=document.createElement("div");meta.className="record-meta";meta.textContent=x.date+" · "+x.category;
+const amount=document.createElement("div");amount.className="record-title negative";amount.style.marginTop="12px";amount.textContent=money(x.amount);
+const actions=document.createElement("div");actions.className="record-actions";
+addRecordButton(actions,"Edit","secondary",()=>editExpense(x.id));
+addRecordButton(actions,"Delete","danger",()=>deleteRecord("expense",x.id));
+card.append(title,meta,amount,actions);list.appendChild(card);
+});
+}
+function populateFilters(){
+const select=$("filterProduct"),previous=select.value;select.replaceChildren();
+const all=document.createElement("option");all.value="all";all.textContent="All products";select.appendChild(all);
+[...new Set(sales.map(x=>x.product))].sort().forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;select.appendChild(o)});
+if([...select.options].some(o=>o.value===previous))select.value=previous;
+}
 function populateMonths(){
-  const select = $("reportMonth");
-  const previous = select.value;
-
-  select.replaceChildren();
-
-  const months = new Set(sales.map(item => item.date.slice(0,7)));
-
-  // Include the current month even if there are no sales yet.
-  months.add(todayString().slice(0,7));
-
-  const sorted = [...months].sort((a,b) => b.localeCompare(a));
-
-  sorted.forEach(month => {
-    const option = document.createElement("option");
-    option.value = month;
-
-    const [year,monthNumber] = month.split("-").map(Number);
-
-    option.textContent = new Intl.DateTimeFormat("en-ZA",{
-      month:"long",
-      year:"numeric"
-    }).format(new Date(year,monthNumber - 1,1));
-
-    select.appendChild(option);
-  });
-
-  if(sorted.includes(previous)){
-    select.value = previous;
-  }
-}
-
-function renderMonthlyReport(){
-  const month = $("reportMonth").value;
-
-  const monthSales = sales.filter(item =>
-    item.date.slice(0,7) === month
-  );
-
-  const totals = calculate(monthSales);
-
-  $("monthRevenue").textContent = money(totals.revenue);
-  $("monthCosts").textContent = money(totals.costs);
-  $("monthProfit").textContent = money(totals.profit);
-  $("monthMargin").textContent = percentage(totals.margin);
-  $("monthUnits").textContent = totals.units.toLocaleString("en-ZA");
-  $("monthCount").textContent = totals.count.toLocaleString("en-ZA");
-
-  setFinancialColour($("monthProfit"),totals.profit);
-  setFinancialColour($("monthMargin"),totals.profit);
-
-  renderMonthlyBars();
-}
-
-function renderMonthlyBars(){
-  const container = $("monthlyBars");
-  container.replaceChildren();
-
-  const month = $("reportMonth").value;
-  const [year,monthNumber] = month.split("-").map(Number);
-
-  const monthStart = new Date(year,monthNumber - 1,1);
-  const monthEnd = new Date(year,monthNumber,0);
-
-  const days = monthEnd.getDate();
-  const daily = [];
-
-  for(let day = 1; day <= days; day++){
-    const date = [
-      year,
-      String(monthNumber).padStart(2,"0"),
-      String(day).padStart(2,"0")
-    ].join("-");
-
-    const items = sales.filter(item => item.date === date);
-    const totals = calculate(items);
-
-    if(items.length){
-      daily.push({
-        day,
-        revenue:totals.revenue,
-        profit:totals.profit
-      });
-    }
-  }
-
-  if(!daily.length){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "No sales recorded for this month.";
-    container.appendChild(empty);
-    return;
-  }
-
-  const max = Math.max(
-    1,
-    ...daily.map(item => Math.max(item.revenue,Math.abs(item.profit)))
-  );
-
-  daily.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "bar-row";
-
-    const label = document.createElement("div");
-    label.className = "bar-label";
-
-    const dateLabel = document.createElement("span");
-    dateLabel.textContent = "Day " + item.day;
-
-    const valueLabel = document.createElement("strong");
-    valueLabel.textContent = money(item.revenue);
-
-    label.append(dateLabel,valueLabel);
-
-    const track = document.createElement("div");
-    track.className = "bar-track";
-
-    const fill = document.createElement("div");
-    fill.className = "bar-fill";
-    fill.style.width = Math.max(2,item.revenue / max * 100) + "%";
-
-    track.appendChild(fill);
-
-    const profit = document.createElement("div");
-    profit.className = "muted small";
-    profit.style.marginTop = "5px";
-    profit.textContent = "Profit: " + money(item.profit);
-
-    row.append(label,track,profit);
-    container.appendChild(row);
-  });
-}
-
-function renderProductReports(){
-  const groups = getProductGroups(sales);
-
-  const topContainer = $("topProducts");
-  const overview = $("productOverview");
-
-  topContainer.replaceChildren();
-  overview.replaceChildren();
-
-  if(!groups.length){
-    [topContainer,overview].forEach(container => {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Record sales to see product performance.";
-      container.appendChild(empty);
-    });
-    return;
-  }
-
-  const sorted = [...groups].sort((a,b) => b.profit - a.profit);
-  const top = sorted.slice(0,5);
-
-  top.forEach((item,index) => {
-    const row = document.createElement("div");
-    row.className = "product-row";
-
-    const left = document.createElement("div");
-
-    const name = document.createElement("div");
-    name.className = "product-name";
-    name.textContent = (index + 1) + ". " + item.name;
-
-    const detail = document.createElement("div");
-    detail.className = "product-detail";
-    detail.textContent = item.units + " units · " + money(item.revenue) + " revenue";
-
-    left.append(name,detail);
-
-    const profit = document.createElement("div");
-    profit.className = "product-profit";
-    profit.textContent = money(item.profit);
-
-    row.append(left,profit);
-    topContainer.appendChild(row);
-  });
-
-  const sortedRevenue = [...groups].sort((a,b) => b.revenue - a.revenue);
-  const maxRevenue = Math.max(1,...groups.map(item => item.revenue));
-
-  sortedRevenue.slice(0,8).forEach(item => {
-    const row = document.createElement("div");
-    row.className = "bar-row";
-
-    const label = document.createElement("div");
-    label.className = "bar-label";
-
-    const name = document.createElement("span");
-    name.textContent = item.name;
-
-    const revenue = document.createElement("strong");
-    revenue.textContent = money(item.revenue);
-
-    label.append(name,revenue);
-
-    const track = document.createElement("div");
-    track.className = "bar-track";
-
-    const fill = document.createElement("div");
-    fill.className = "bar-fill";
-    fill.style.width = Math.max(2,item.revenue / maxRevenue * 100) + "%";
-
-    track.appendChild(fill);
-    row.append(label,track);
-
-    const detail = document.createElement("div");
-    detail.className = "product-detail";
-    detail.textContent =
-      "Profit: " + money(item.profit) +
-      " · Units: " + item.units;
-
-    row.appendChild(detail);
-    overview.appendChild(row);
-  });
-}
-
-function editSale(id){
-  const item = sales.find(sale => sale.id === id);
-  if(!item) return;
-
-  editingId = id;
-
-  ["product","date","quantity","price","cost"].forEach(key => {
-    $(key).value = item[key];
-  });
-
-  $("formTitle").textContent = "Edit sale";
-  $("saveButton").textContent = "Update sale";
-  $("cancelEdit").hidden = false;
-
-  $("formTitle").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-}
-
-function resetForm(){
-  form.reset();
-  editingId = null;
-
-  $("date").value = todayString();
-  $("formTitle").textContent = "Record a sale";
-  $("saveButton").textContent = "Save sale";
-  $("cancelEdit").hidden = true;
-}
-
-function deleteSale(id){
-  if(!window.confirm("Delete this sales record permanently?")) return;
-
-  const previous = sales;
-  sales = sales.filter(item => item.id !== id);
-
-  if(saveData()){
-    if(editingId === id) resetForm();
-    renderAll();
-    showNotice("Sales record deleted.");
-  }else{
-    sales = previous;
-  }
-}
-
-form.addEventListener("submit",event => {
-  event.preventDefault();
-
-  const product = $("product").value.trim();
-  const date = $("date").value;
-  const quantity = Number($("quantity").value);
-  const price = Number($("price").value);
-  const cost = Number($("cost").value);
-
-  if(!product){
-    showNotice("Enter a product or service name.","error");
-    return;
-  }
-
-  if(!validDate(date)){
-    showNotice("Enter a valid sale date.","error");
-    return;
-  }
-
-  if(
-    !Number.isSafeInteger(quantity) ||
-    quantity < 1 ||
-    quantity > 1000000
-  ){
-    showNotice("Quantity must be a whole number between 1 and 1,000,000.","error");
-    return;
-  }
-
-  if(
-    !Number.isFinite(price) ||
-    !Number.isFinite(cost) ||
-    price < 0 ||
-    cost < 0 ||
-    price > 100000000 ||
-    cost > 100000000
-  ){
-    showNotice("Enter valid non-negative unit prices and costs.","error");
-    return;
-  }
-
-  const existing = editingId
-    ? sales.find(item => item.id === editingId)
-    : null;
-
-  const sale = {
-    id:editingId || makeId(),
-    product:product.slice(0,100),
-    date,
-    quantity,
-    price:roundMoney(price),
-    cost:roundMoney(cost)
-  };
-
-  const previous = sales;
-
-  if(editingId){
-    sales = sales.map(item =>
-      item.id === editingId ? sale : item
-    );
-  }else{
-    sales.push(sale);
-  }
-
-  if(saveData()){
-    resetForm();
-    renderAll();
-    showNotice(existing ? "Sales record updated." : "Sale saved successfully.");
-  }else{
-    sales = previous;
-  }
+const select=$("reportMonth"),previous=select.value;select.replaceChildren();
+const months=new Set([...sales.map(x=>x.date.slice(0,7)),...expenses.map(x=>x.date.slice(0,7))]);
+months.add(today().slice(0,7));
+[...months].sort((a,b)=>b.localeCompare(a)).forEach(m=>{
+const [y,n]=m.split("-").map(Number);const o=document.createElement("option");o.value=m;
+o.textContent=new Intl.DateTimeFormat("en-ZA",{month:"long",year:"numeric"}).format(new Date(y,n-1,1));select.appendChild(o);
 });
-
-$("cancelEdit").addEventListener("click",resetForm);
-
-function escapeCsv(value){
-  let text = String(value ?? "");
-
-  if(/^[\s]*[=+\-@]/.test(text)){
-    text = "'" + text;
-  }
-
-  return '"' + text.replace(/"/g,'""') + '"';
+if([...select.options].some(o=>o.value===previous))select.value=previous;
 }
-
-function exportCsv(){
-  const visible = getFilteredSales();
-
-  if(!visible.length){
-    showNotice("There are no records in the current view to export.","error");
-    return;
-  }
-
-  const rows = [[
-    "Product or Service",
-    "Sale Date",
-    "Quantity",
-    "Selling Price per Unit",
-    "Cost per Unit",
-    "Total Revenue",
-    "Total Costs",
-    "Gross Profit",
-    "Profit Margin"
-  ]];
-
-  visible.forEach(item => {
-    const revenue = roundMoney(item.quantity * item.price);
-    const costs = roundMoney(item.quantity * item.cost);
-    const profit = roundMoney(revenue - costs);
-    const margin = revenue > 0 ? profit / revenue * 100 : 0;
-
-    rows.push([
-      item.product,
-      item.date,
-      item.quantity,
-      item.price.toFixed(2),
-      item.cost.toFixed(2),
-      revenue.toFixed(2),
-      costs.toFixed(2),
-      profit.toFixed(2),
-      percentage(margin)
-    ]);
-  });
-
-  const csv = rows.map(row =>
-    row.map(escapeCsv).join(",")
-  ).join("\r\n");
-
-  const blob = new Blob(["\uFEFF" + csv],{
-    type:"text/csv;charset=utf-8;"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "asenathicodes-sales-profit-report.csv";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  URL.revokeObjectURL(url);
-
-  showNotice("CSV report exported.");
+function renderMonthly(){
+const month=$("reportMonth").value;
+const s=sales.filter(x=>x.date.slice(0,7)===month),e=expenses.filter(x=>x.date.slice(0,7)===month),t=totals(s,e);
+[["mRevenue",t.revenue],["mCosts",t.costs],["mGross",t.gross],["mExpenses",t.operating],["mNet",t.net]].forEach(([key,v])=>$(key).textContent=money(v));
+$("mMargin").textContent=t.margin.toFixed(1)+"%";$("mUnits").textContent=t.units.toLocaleString("en-ZA");$("mSales").textContent=t.count.toLocaleString("en-ZA");
+colour($("mGross"),t.gross);colour($("mNet"),t.net);
+const box=$("dailyBars");box.replaceChildren();
+const [year,number]=month.split("-").map(Number),days=new Date(year,number,0).getDate();
+const daily=[];
+for(let d=1;d<=days;d++){
+const date=month+"-"+String(d).padStart(2,"0"),daySales=s.filter(x=>x.date===date);
+if(daySales.length)daily.push({day:d,revenue:totals(daySales,[]).revenue});
 }
-
+if(!daily.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No sales recorded for this month.";box.appendChild(empty);return}
+const max=Math.max(1,...daily.map(x=>x.revenue));
+daily.forEach(x=>{
+const row=document.createElement("div");row.className="bar-row";
+const label=document.createElement("div");label.className="bar-label";
+const day=document.createElement("span");day.textContent="Day "+x.day;
+const value=document.createElement("strong");value.textContent=money(x.revenue);
+label.append(day,value);
+const track=document.createElement("div");track.className="track";
+const fill=document.createElement("div");fill.className="fill";fill.style.width=Math.max(2,x.revenue/max*100)+"%";
+track.appendChild(fill);row.append(label,track);box.appendChild(row);
+});
+}
+function renderProducts(){
+const groups=new Map();
+sales.forEach(x=>{
+const key=x.product.toLowerCase();
+if(!groups.has(key))groups.set(key,{name:x.product,revenue:0,costs:0,profit:0,units:0});
+const g=groups.get(key);g.revenue+=x.quantity*x.price;g.costs+=x.quantity*x.cost;g.profit+=x.quantity*(x.price-x.cost);g.units+=x.quantity;
+});
+const items=[...groups.values()].map(x=>({...x,revenue:round(x.revenue),profit:round(x.profit)}));
+const top=$("topProducts"),bars=$("productBars");top.replaceChildren();bars.replaceChildren();
+if(!items.length){[top,bars].forEach(box=>{const e=document.createElement("div");e.className="empty";e.textContent="Record sales to see product performance.";box.appendChild(e)});return}
+items.sort((a,b)=>b.profit-a.profit);
+items.slice(0,5).forEach((x,i)=>{
+const row=document.createElement("div");row.className="product-row";
+const left=document.createElement("div"),name=document.createElement("div");name.className="product-name";name.textContent=(i+1)+". "+x.name;
+const detail=document.createElement("div");detail.className="product-detail";detail.textContent=x.units+" units · "+money(x.revenue)+" revenue";
+left.append(name,detail);const profit=document.createElement("div");profit.className="product-profit";profit.textContent=money(x.profit);row.append(left,profit);top.appendChild(row);
+});
+const max=Math.max(1,...items.map(x=>x.revenue));
+items.sort((a,b)=>b.revenue-a.revenue).slice(0,8).forEach(x=>{
+const row=document.createElement("div");row.className="bar-row";const label=document.createElement("div");label.className="bar-label";
+const name=document.createElement("span");name.textContent=x.name;const value=document.createElement("strong");value.textContent=money(x.revenue);label.append(name,value);
+const track=document.createElement("div");track.className="track";const fill=document.createElement("div");fill.className="fill";fill.style.width=Math.max(2,x.revenue/max*100)+"%";track.appendChild(fill);
+const detail=document.createElement("div");detail.className="product-detail";detail.textContent="Gross profit: "+money(x.profit)+" · Units: "+x.units;
+row.append(label,track,detail);bars.appendChild(row);
+});
+}
 function renderAll(){
-  updateStats();
-  populateProductFilter();
-  populateMonths();
-  renderMonthlyReport();
-  renderProductReports();
-  renderRecords();
+updateStats();populateFilters();populateMonths();renderMonthly();renderProducts();renderSales();renderExpenses();
 }
+["searchSales","filterProduct","fromDate","toDate"].forEach(key=>$(key).addEventListener(key==="searchSales"?"input":"change",renderSales));
+$("reportMonth").addEventListener("change",renderMonthly);
 
-["search","productFilter","fromDate","toDate"].forEach(id => {
-  $(id).addEventListener(
-    id === "search" ? "input" : "change",
-    renderRecords
-  );
+function csvCell(value){
+let s=String(value??"");
+if(/^[\s]*[=+@]/.test(s))s="'"+s;
+return '"'+s.replace(/"/g,'""')+'"';
+}
+function download(name,content,type){
+const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportSales(){
+const items=filteredSales();if(!items.length){notice("No sales records to export.","error");return}
+const rows=[["Product","Date","Quantity","Unit selling price","Unit cost","Revenue","Product costs","Gross profit"]];
+items.forEach(x=>rows.push([x.product,x.date,x.quantity,x.price.toFixed(2),x.cost.toFixed(2),(x.quantity*x.price).toFixed(2),(x.quantity*x.cost).toFixed(2),(x.quantity*(x.price-x.cost)).toFixed(2)]));
+download("asenathicodes-sales-report.csv","\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+notice("Sales CSV exported.");
+}
+function exportExpenseData(){
+if(!expenses.length){notice("No expense records to export.","error");return}
+const rows=[["Description","Date","Category","Amount"]];
+expenses.forEach(x=>rows.push([x.description,x.date,x.category,x.amount.toFixed(2)]));
+download("asenathicodes-expenses-report.csv","\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+notice("Expense CSV exported.");
+}
+$("exportSales").addEventListener("click",exportSales);
+$("exportExpenses").addEventListener("click",exportExpenseData);
+$("backupBtn").addEventListener("click",()=>{
+const data={application:"AsenathiCodes Sales & Profit Analyzer",version:3,exportedAt:new Date().toISOString(),sales,expenses};
+download("asenathicodes-business-backup.json",JSON.stringify(data,null,2),"application/json");
+notice("Backup downloaded. Keep it somewhere safe.");
+});
+$("restoreBtn").addEventListener("click",()=>$("restoreFile").click());
+$("restoreFile").addEventListener("change",async e=>{
+const file=e.target.files[0];if(!file)return;
+try{
+const data=JSON.parse(await file.text());
+if(!data||!Array.isArray(data.sales)||!Array.isArray(data.expenses))throw Error("Invalid backup");
+const nextSales=data.sales.map(cleanSale),nextExpenses=data.expenses.map(cleanExpense);
+if(nextSales.some(x=>!x)||nextExpenses.some(x=>!x))throw Error("Some records are invalid");
+if(!confirm("Restoring will replace all current sales and expense records. Continue?"))return;
+const oldSales=sales,oldExpenses=expenses;sales=nextSales;expenses=nextExpenses;
+if(save()){resetSale();resetExpense();renderAll();notice("Backup restored successfully.")}else{sales=oldSales;expenses=oldExpenses}
+}catch(err){notice("The selected file is not a valid compatible backup. Your current records were not replaced.","error")}
+finally{e.target.value=""}
 });
 
-$("reportMonth").addEventListener("change",renderMonthlyReport);
-$("exportBtn").addEventListener("click",exportCsv);
-
-loadData();
-$("date").value = todayString();
-renderAll();
-resetForm();
-
+load();$("saleDate").value=today();$("expenseDate").value=today();renderAll();resetSale();resetExpense();switchForm("sale");
 })();
 </script>
 </body>
