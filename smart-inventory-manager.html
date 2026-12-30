@@ -6,1260 +6,660 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#211725">
 <title>Smart Inventory Manager | AsenathiCodes</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root{
-  --bg:#211725;
-  --panel:#2b2031;
-  --panel2:#33263a;
-  --pink:#f0a5d1;
-  --pink2:#f7c6e2;
-  --violet:#b99af8;
-  --mint:#a9e4c6;
-  --text:#f8edf5;
-  --muted:#c1afc1;
-  --border:rgba(247,198,226,.16);
-  --danger:#ff8e9d;
-  --warning:#ffd18c;
-  --shadow:0 14px 40px rgba(0,0,0,.2);
+--bg:#211725;--panel:#2b2031;--panel2:#33263a;
+--pink:#f0a5d1;--pink2:#f7c6e2;--violet:#b99af8;
+--mint:#a9e4c6;--text:#f8edf5;--muted:#c1afc1;
+--border:rgba(247,198,226,.16);--danger:#ff8e9d;
+--warning:#ffd18c;--shadow:0 14px 40px rgba(0,0,0,.2)
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  padding:24px;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 10% 0%,rgba(185,154,248,.15),transparent 34%),
-    radial-gradient(ellipse at 95% 12%,rgba(240,165,209,.13),transparent 30%),
-    var(--bg);
-  font-family:"DM Sans",sans-serif;
-}
+body{margin:0;padding:24px;color:var(--text);background:
+radial-gradient(ellipse at 10% 0%,rgba(185,154,248,.15),transparent 34%),
+radial-gradient(ellipse at 95% 12%,rgba(240,165,209,.13),transparent 30%),var(--bg);
+font-family:"DM Sans",sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .container{max-width:1180px;margin:auto}
 a{color:var(--pink)}
-
-header{
-  position:relative;
-  overflow:hidden;
-  padding:34px;
-  border:1px solid var(--border);
-  border-radius:24px;
-  margin-bottom:22px;
-  background:linear-gradient(125deg,rgba(240,165,209,.18),rgba(185,154,248,.16),rgba(169,228,198,.08));
-  box-shadow:var(--shadow);
-}
-header:after{
-  content:"";
-  position:absolute;
-  width:230px;height:230px;
-  right:-75px;top:-105px;
-  border-radius:50%;
-  background:rgba(240,165,209,.12);
-  filter:blur(5px);
-}
-.brand{
-  font-family:"DM Mono",monospace;
-  color:var(--mint);
-  font-size:12px;
-  letter-spacing:2px;
-}
-h1{
-  position:relative;z-index:1;
-  margin:12px 0 8px;
-  font-family:Manrope,sans-serif;
-  font-size:clamp(30px,6vw,48px);
-  line-height:1.1;
-  letter-spacing:-1.5px;
-}
-h1 span{
-  background:linear-gradient(90deg,var(--pink2),var(--violet));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-header p{color:var(--muted);max-width:650px;line-height:1.6;margin:0}
-.topline{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-  margin-top:22px;
-}
+header{position:relative;overflow:hidden;padding:34px;border:1px solid var(--border);
+border-radius:24px;margin-bottom:22px;
+background:linear-gradient(125deg,rgba(240,165,209,.18),rgba(185,154,248,.16),rgba(169,228,198,.08));
+box-shadow:var(--shadow)}
+header:after{content:"";position:absolute;width:230px;height:230px;right:-75px;top:-105px;
+border-radius:50%;background:rgba(240,165,209,.12);filter:blur(5px)}
+.brand{font:12px "DM Mono",monospace;color:var(--mint);letter-spacing:2px}
+h1{position:relative;z-index:1;margin:12px 0 8px;font-family:Manrope,sans-serif;
+font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(90deg,var(--pink2),var(--violet));
+-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--muted);max-width:680px;line-height:1.6;margin:0}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .today{color:var(--mint);font:12px "DM Mono",monospace}
-
-.panel{
-  background:linear-gradient(145deg,rgba(51,38,58,.96),rgba(43,32,49,.96));
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:22px;
-  margin:20px 0;
-  box-shadow:var(--shadow);
-  min-width:0;
-}
+.panel{background:linear-gradient(145deg,rgba(51,38,58,.96),rgba(43,32,49,.96));
+border:1px solid var(--border);border-radius:19px;padding:22px;margin:20px 0;
+box-shadow:var(--shadow);min-width:0}
 .panel h2{font-family:Manrope,sans-serif;font-size:19px;margin:0 0 17px}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-}
-.stat{
-  padding:19px;
-  border:1px solid var(--border);
-  border-radius:16px;
-  background:linear-gradient(145deg,rgba(240,165,209,.09),rgba(185,154,248,.07));
-  min-width:0;
-}
+.panel h3{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{padding:19px;border:1px solid var(--border);border-radius:16px;
+background:linear-gradient(145deg,rgba(240,165,209,.09),rgba(185,154,248,.07));min-width:0}
 .stat small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
-.stat strong{
-  display:block;margin-top:9px;
-  font:700 clamp(19px,3vw,26px) Manrope,sans-serif;
-  overflow-wrap:anywhere;
-}
-.pink{color:var(--pink2)}
-.violet{color:var(--violet)}
-.mint{color:var(--mint)}
-.warning{color:var(--warning)}
-.danger-text{color:var(--danger)}
-
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 14px;
-}
+.stat strong{display:block;margin-top:9px;font:700 clamp(19px,3vw,26px) Manrope,sans-serif;overflow-wrap:anywhere}
+.pink{color:var(--pink2)}.violet{color:var(--violet)}.mint{color:var(--mint)}
+.warning{color:var(--warning)}.danger-text{color:var(--danger)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .field{min-width:0}
-label{
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin:9px 0 5px;
-}
-input,select,textarea{
-  width:100%;
-  padding:12px 13px;
-  color:var(--text);
-  background:#211925;
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--pink);
-  box-shadow:0 0 0 3px rgba(240,165,209,.1);
-}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+input,select,textarea{width:100%;padding:12px 13px;color:var(--text);
+background:#211925;border:1px solid var(--border);border-radius:10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(240,165,209,.1)}
 input::placeholder,textarea::placeholder{color:#8f7c91}
 select option{background:#211925}
-textarea{resize:vertical;min-height:80px}
-
+textarea{resize:vertical;min-height:75px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.btn{
-  border:1px solid transparent;
-  border-radius:10px;
-  padding:11px 15px;
-  color:#211725;
-  background:linear-gradient(110deg,var(--pink),var(--pink2));
-  font-weight:700;
-  transition:transform .15s,filter .15s;
-}
+.btn{border:1px solid transparent;border-radius:10px;padding:11px 15px;color:#211725;
+background:linear-gradient(110deg,var(--pink),var(--pink2));font-weight:700;transition:transform .15s,filter .15s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
-.btn.secondary{
-  background:rgba(185,154,248,.15);
-  color:var(--violet);
-  border-color:rgba(185,154,248,.25);
-}
-.btn.mint-btn{
-  background:rgba(169,228,198,.15);
-  color:var(--mint);
-  border-color:rgba(169,228,198,.25);
-}
-.btn.danger{
-  background:rgba(255,142,157,.12);
-  color:var(--danger);
-  border-color:rgba(255,142,157,.25);
-}
+.btn.secondary{background:rgba(185,154,248,.15);color:var(--violet);border-color:rgba(185,154,248,.25)}
+.btn.mint-btn{background:rgba(169,228,198,.15);color:var(--mint);border-color:rgba(169,228,198,.25)}
+.btn.danger{background:rgba(255,142,157,.12);color:var(--danger);border-color:rgba(255,142,157,.25)}
 .btn.small{padding:8px 11px;font-size:12px}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-
-.section-head{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .section-head h2{margin-bottom:14px}
-
-.toolbar{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 180px;
-  gap:10px;
-  margin-bottom:14px;
-}
-.record{
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:16px;
-  margin:12px 0;
-  background:rgba(33,25,37,.52);
-}
-.record-top{
-  display:flex;justify-content:space-between;
-  gap:12px;align-items:flex-start;
-}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:10px;margin-bottom:14px}
+.record{border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;background:rgba(33,25,37,.52)}
+.record-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .record h3{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
-.record p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.55;
-  margin:5px 0;
-  overflow-wrap:anywhere;
-}
+.record p{color:var(--muted);font-size:13px;line-height:1.55;margin:5px 0;overflow-wrap:anywhere}
 .record-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tag{
-  display:inline-flex;
-  padding:5px 9px;
-  border-radius:30px;
-  font:11px "DM Mono",monospace;
-  background:rgba(240,165,209,.12);
-  color:var(--pink2);
-  margin:3px 4px 3px 0;
-}
+.tag{display:inline-flex;padding:5px 9px;border-radius:30px;font:11px "DM Mono",monospace;
+background:rgba(240,165,209,.12);color:var(--pink2);margin:3px 4px 3px 0}
 .tag.good{background:rgba(169,228,198,.12);color:var(--mint)}
 .tag.low{background:rgba(255,209,140,.12);color:var(--warning)}
 .tag.out{background:rgba(255,142,157,.13);color:#ffabb5}
 .tag.adjust{background:rgba(185,154,248,.15);color:var(--violet)}
-.empty{
-  color:var(--muted);
-  text-align:center;
-  padding:25px 12px;
-  border:1px dashed var(--border);
-  border-radius:12px;
-  font-size:13px;
-}
-.notice{
-  padding:13px 15px;
-  border-radius:12px;
-  border:1px solid rgba(185,154,248,.2);
-  background:rgba(185,154,248,.08);
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-.alert{
-  border:1px solid rgba(255,142,157,.2);
-  background:rgba(255,142,157,.07);
-  border-radius:13px;
-  padding:14px;
-  margin:12px 0;
-}
+.empty{color:var(--muted);text-align:center;padding:25px 12px;border:1px dashed var(--border);border-radius:12px;font-size:13px}
+.notice{padding:13px 15px;border-radius:12px;border:1px solid rgba(185,154,248,.2);
+background:rgba(185,154,248,.08);color:var(--muted);font-size:12px;line-height:1.6}
+.alert{border:1px solid rgba(255,142,157,.2);background:rgba(255,142,157,.07);
+border-radius:13px;padding:14px;margin:12px 0}
 .alert h3{font-size:14px;color:var(--danger);margin:0 0 8px}
 .alert p{font-size:12px;color:var(--muted);margin:5px 0}
 .breakdown{display:grid;gap:12px}
-.break-row{
-  display:grid;
-  grid-template-columns:110px 1fr auto;
-  gap:10px;align-items:center;
-  font-size:12px;
-}
+.break-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:12px}
 .break-row span:first-child{color:var(--muted);overflow-wrap:anywhere}
 .break-row strong{font-family:"DM Mono",monospace}
 .bar{height:8px;background:#1d1721;border-radius:20px;overflow:hidden}
-.bar i{
-  display:block;height:100%;
-  background:linear-gradient(90deg,var(--pink),var(--violet));
-  border-radius:20px;
-}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--violet));border-radius:20px}
 .hidden{display:none!important}
-footer{
-  text-align:center;color:var(--muted);
-  font:11px "DM Mono",monospace;
-  padding:25px 10px;
-}
-
-@media(max-width:760px){
-  body{padding:14px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  header{padding:25px 20px}
-  .panel{padding:17px}
-}
-@media(max-width:480px){
-  .form-grid,.toolbar{grid-template-columns:1fr}
-  .record-top{display:block}
-  .break-row{grid-template-columns:85px 1fr auto}
-  .stats{gap:8px}
-  .stat{padding:14px}
-}
+footer{text-align:center;color:var(--muted);font:11px "DM Mono",monospace;padding:25px 10px}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:760px){body{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:25px 20px}.panel{padding:17px}}
+@media(max-width:480px){.form-grid,.toolbar{grid-template-columns:1fr}.record-top{display:block}.break-row{grid-template-columns:85px 1fr auto}.stats{gap:8px}.stat{padding:14px}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header>
-  <div class="brand">ASENATHICODES / BUSINESS TOOLS</div>
-  <h1>Smart <span>Inventory</span> Manager</h1>
-  <p>Manage products, monitor stock levels, record stock movements and understand the value of your inventory.</p>
-  <div class="topline">
-    <span class="today" id="todayLabel"></span>
-    <a href="index.html">← Back to portfolio</a>
-  </div>
+<div class="brand">ASENATHICODES / BUSINESS TOOLS</div>
+<h1>Smart <span>Inventory</span> Manager</h1>
+<p>Manage products, suppliers, purchase orders, stock movements and inventory performance in one practical workspace.</p>
+<div class="topline"><span class="today" id="todayLabel"></span><a href="index.html">← Back to portfolio</a></div>
 </header>
 
 <section class="stats">
-  <div class="stat">
-    <small>Total products</small>
-    <strong class="pink" id="totalProducts">0</strong>
-  </div>
-  <div class="stat">
-    <small>Total units in stock</small>
-    <strong class="mint" id="totalUnits">0</strong>
-  </div>
-  <div class="stat">
-    <small>Low / out of stock</small>
-    <strong class="warning" id="lowStock">0</strong>
-  </div>
-  <div class="stat">
-    <small>Inventory value</small>
-    <strong class="violet" id="inventoryValue">R0.00</strong>
-  </div>
+<div class="stat"><small>Active products</small><strong class="pink" id="totalProducts">0</strong></div>
+<div class="stat"><small>Total units in stock</small><strong class="mint" id="totalUnits">0</strong></div>
+<div class="stat"><small>Low / out of stock</small><strong class="warning" id="lowStock">0</strong></div>
+<div class="stat"><small>Inventory cost value</small><strong class="violet" id="inventoryValue">R0.00</strong></div>
 </section>
 
 <section class="panel">
-  <h2>Stock Alerts</h2>
-  <div id="stockAlerts"></div>
+<h2>Stock Alerts</h2><div id="stockAlerts"></div>
 </section>
 
 <section class="panel">
-  <h2 id="productFormTitle">Add Product</h2>
-
-  <form id="productForm">
-    <div class="form-grid">
-      <div class="field">
-        <label for="productName">Product name *</label>
-        <input id="productName" maxlength="120" required placeholder="e.g. Notebook">
-      </div>
-
-      <div class="field">
-        <label for="category">Category *</label>
-        <input id="category" maxlength="60" required placeholder="e.g. Stationery">
-      </div>
-
-      <div class="field">
-        <label for="quantity">Quantity in stock *</label>
-        <input id="quantity" type="number" min="0" max="100000000" step="1" required placeholder="e.g. 20">
-        <p id="quantityHelp" class="notice hidden">To change existing stock, use the Stock Movement section below. This keeps your stock history accurate.</p>
-      </div>
-
-      <div class="field">
-        <label for="price">Unit price (R) *</label>
-        <input id="price" type="number" min="0" max="999999999" step="0.01" required placeholder="e.g. 50">
-      </div>
-
-      <div class="field">
-        <label for="minimum">Minimum stock level *</label>
-        <input id="minimum" type="number" min="0" max="100000000" step="1" required placeholder="e.g. 5">
-      </div>
-    </div>
-
-    <div class="actions">
-      <button class="btn" id="productSave" type="submit">Save Product</button>
-      <button class="btn secondary hidden" id="productCancel" type="button">Cancel Edit</button>
-    </div>
-  </form>
+<h2 id="productFormTitle">Add Product</h2>
+<form id="productForm">
+<div class="form-grid">
+<div class="field"><label for="productName">Product name *</label><input id="productName" maxlength="120" required placeholder="e.g. Notebook"></div>
+<div class="field"><label for="sku">SKU / Product code</label><input id="sku" maxlength="50" placeholder="e.g. NOTE-001"></div>
+<div class="field"><label for="category">Category *</label><input id="category" maxlength="60" required placeholder="e.g. Stationery"></div>
+<div class="field"><label for="supplierId">Main supplier</label><select id="supplierId"><option value="">No supplier selected</option></select></div>
+<div class="field"><label for="location">Storage location</label><input id="location" maxlength="100" placeholder="e.g. Shelf A2"></div>
+<div class="field"><label for="quantity">Opening quantity *</label><input id="quantity" type="number" min="0" max="100000000" step="1" required placeholder="e.g. 20"><p id="quantityHelp" class="notice hidden">Existing stock is changed through Stock Movement so that the movement history remains accurate.</p></div>
+<div class="field"><label for="price">Unit cost (R) *</label><input id="price" type="number" min="0" max="999999999" step="0.01" required placeholder="e.g. 35"></div>
+<div class="field"><label for="minimum">Minimum stock level *</label><input id="minimum" type="number" min="0" max="100000000" step="1" required placeholder="e.g. 5"></div>
+</div>
+<div class="actions"><button class="btn" id="productSave" type="submit">Save Product</button><button class="btn secondary hidden" id="productCancel" type="button">Cancel Edit</button></div>
+</form>
 </section>
 
 <section class="panel">
-  <h2>Stock Movement</h2>
-  <p style="color:var(--muted);font-size:13px;line-height:1.6">
-    Record incoming stock, outgoing stock or corrections. Each movement updates the product quantity and creates a history record.
-  </p>
-
-  <form id="movementForm">
-    <div class="form-grid">
-      <div class="field">
-        <label for="movementProduct">Product *</label>
-        <select id="movementProduct" required>
-          <option value="">Choose a product</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="movementType">Movement type *</label>
-        <select id="movementType" required>
-          <option value="in">Stock received</option>
-          <option value="out">Stock issued / sold</option>
-          <option value="adjustment">Stock correction</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="movementQuantity">Quantity *</label>
-        <input id="movementQuantity" type="number" min="1" max="100000000" step="1" required placeholder="e.g. 10">
-      </div>
-
-      <div class="field">
-        <label for="movementDate">Movement date *</label>
-        <input id="movementDate" type="date" required>
-      </div>
-    </div>
-
-    <label for="movementNote">Reason / reference (optional)</label>
-    <textarea id="movementNote" maxlength="500" placeholder="e.g. Supplier delivery or customer order reference"></textarea>
-
-    <div class="actions">
-      <button class="btn mint-btn" type="submit">Record Movement</button>
-    </div>
-  </form>
+<h2>Supplier Management</h2>
+<form id="supplierForm">
+<div class="form-grid">
+<div class="field"><label for="supplierName">Supplier / Company name *</label><input id="supplierName" maxlength="120" required placeholder="Supplier name"></div>
+<div class="field"><label for="supplierContact">Contact person</label><input id="supplierContact" maxlength="100" placeholder="Contact name"></div>
+<div class="field"><label for="supplierPhone">Phone number</label><input id="supplierPhone" maxlength="40" placeholder="Phone number"></div>
+<div class="field"><label for="supplierEmail">Email address</label><input id="supplierEmail" type="email" maxlength="150" placeholder="name@example.com"></div>
+</div>
+<label for="supplierNotes">Supplier notes</label><textarea id="supplierNotes" maxlength="500" placeholder="Payment terms, delivery details or other notes"></textarea>
+<div class="actions"><button class="btn" type="submit">Add Supplier</button></div>
+</form>
+<div id="supplierRecords"></div>
 </section>
 
 <section class="panel">
-  <div class="section-head">
-    <h2>Inventory Records</h2>
-    <button class="btn secondary small" id="productExport">Export Products CSV</button>
-  </div>
-
-  <div class="toolbar">
-    <input id="productSearch" placeholder="Search product or category...">
-    <select id="productFilter">
-      <option value="all">All stock levels</option>
-      <option value="in">In stock</option>
-      <option value="low">Low stock</option>
-      <option value="out">Out of stock</option>
-    </select>
-  </div>
-
-  <div id="productRecords"></div>
+<h2>Purchase Orders</h2>
+<p class="notice">Create an order for a supplier. When the delivery arrives, mark it as received to automatically add the ordered quantity to stock and create a stock movement record. Each order can only be received once.</p>
+<form id="purchaseForm">
+<div class="form-grid">
+<div class="field"><label for="purchaseSupplier">Supplier *</label><select id="purchaseSupplier" required><option value="">Choose supplier</option></select></div>
+<div class="field"><label for="purchaseProduct">Product *</label><select id="purchaseProduct" required><option value="">Choose product</option></select></div>
+<div class="field"><label for="purchaseQuantity">Quantity ordered *</label><input id="purchaseQuantity" type="number" min="1" max="100000000" step="1" required></div>
+<div class="field"><label for="purchaseCost">Unit cost (R) *</label><input id="purchaseCost" type="number" min="0" max="999999999" step="0.01" required></div>
+<div class="field"><label for="purchaseDate">Order date *</label><input id="purchaseDate" type="date" required></div>
+</div>
+<label for="purchaseReference">Supplier reference / notes</label><textarea id="purchaseReference" maxlength="500" placeholder="Optional purchase order reference"></textarea>
+<div class="actions"><button class="btn" type="submit">Create Purchase Order</button></div>
+</form>
+<div id="purchaseRecords"></div>
 </section>
 
 <section class="panel">
-  <div class="section-head">
-    <h2>Stock Movement History</h2>
-    <button class="btn secondary small" id="movementExport">Export History CSV</button>
-  </div>
-
-  <div class="toolbar">
-    <input id="movementSearch" placeholder="Search product or movement...">
-    <select id="movementFilter">
-      <option value="all">All movements</option>
-      <option value="in">Stock received</option>
-      <option value="out">Stock issued</option>
-      <option value="adjustment">Corrections</option>
-    </select>
-  </div>
-
-  <div id="movementRecords"></div>
+<h2>Stock Movement</h2>
+<p class="notice">Record incoming stock, outgoing stock or a physical stock-count correction. Corrections use the actual quantity counted, not the difference.</p>
+<form id="movementForm">
+<div class="form-grid">
+<div class="field"><label for="movementProduct">Product *</label><select id="movementProduct" required><option value="">Choose a product</option></select></div>
+<div class="field"><label for="movementType">Movement type *</label><select id="movementType"><option value="in">Stock received</option><option value="out">Stock issued / sold</option><option value="adjustment">Stock-count correction</option></select></div>
+<div class="field"><label for="movementQuantity" id="movementQuantityLabel">Quantity *</label><input id="movementQuantity" type="number" min="1" max="100000000" step="1" required></div>
+<div class="field"><label for="movementDate">Movement date *</label><input id="movementDate" type="date" required></div>
+</div>
+<label for="movementNote">Reason / reference</label><textarea id="movementNote" maxlength="500" placeholder="e.g. Supplier delivery or customer order reference"></textarea>
+<div class="actions"><button class="btn mint-btn" type="submit">Record Movement</button></div>
+</form>
 </section>
 
 <section class="panel">
-  <h2>Inventory Category Breakdown</h2>
-  <p style="color:var(--muted);font-size:12px;margin-top:-8px">
-    Understand how much stock value is held in each product category.
-  </p>
-  <div id="categoryBreakdown" class="breakdown"></div>
+<div class="section-head"><h2>Inventory Records</h2><button class="btn secondary small" id="productExport">Export Products CSV</button></div>
+<div class="toolbar"><input id="productSearch" placeholder="Search name, SKU, supplier or category..."><select id="productFilter"><option value="all">All stock levels</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="archived">Archived</option></select></div>
+<div id="productRecords"></div>
 </section>
 
 <section class="panel">
-  <h2>Inventory Data Backup</h2>
-  <p style="color:var(--muted);font-size:13px;line-height:1.6">
-    Download your product records and stock movement history in one backup file. Restore it later if needed.
-  </p>
-
-  <div class="actions">
-    <button class="btn mint-btn" id="backupExport">Download Backup</button>
-    <button class="btn secondary" id="backupImportButton">Restore Backup</button>
-    <input id="backupFile" type="file" accept=".json,application/json" class="hidden">
-  </div>
-
-  <p class="notice" style="margin-top:15px">
-    Your inventory information is stored in this browser on this device. This version does not provide online accounts, shared staff access or cloud synchronisation. Export backups regularly.
-  </p>
+<div class="section-head"><h2>Stock Movement History</h2><button class="btn secondary small" id="movementExport">Export History CSV</button></div>
+<div class="toolbar"><input id="movementSearch" placeholder="Search product, date or reference..."><select id="movementFilter"><option value="all">All movements</option><option value="in">Stock received</option><option value="out">Stock issued</option><option value="adjustment">Corrections</option><option value="purchase">Purchase orders</option></select></div>
+<div id="movementRecords"></div>
 </section>
 
+<section class="panel">
+<h2>Inventory Category Breakdown</h2>
+<p style="color:var(--muted);font-size:12px;margin-top:-8px">Inventory cost value grouped by category.</p>
+<div id="categoryBreakdown" class="breakdown"></div>
+</section>
+
+<section class="panel">
+<h2>Inventory Data Backup</h2>
+<p style="color:var(--muted);font-size:13px;line-height:1.6">Download all products, suppliers, purchase orders and stock movement history in one backup file. Restore it when needed.</p>
+<div class="actions"><button class="btn mint-btn" id="backupExport">Download Backup</button><button class="btn secondary" id="backupImportButton">Restore Backup</button><input id="backupFile" type="file" accept=".json,application/json" class="hidden"></div>
+<p class="notice" style="margin-top:15px">Data is stored in this browser on this device. This version does not provide online accounts, shared staff access or cloud synchronisation. Download backups regularly and keep them somewhere safe.</p>
+</section>
 <footer>ASENATHICODES · PRACTICAL TOOLS FOR EVERYDAY BUSINESS</footer>
 </div>
 
 <script>
 "use strict";
 
-/* ---------------- STORAGE ---------------- */
+const APP_KEY="asenathicodesInventory_v3";
+const OLD_KEY="smartInventoryProducts";
+const MAX_QTY=100000000;
+const $=id=>document.getElementById(id);
+const makeId=()=> "rec_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);
+let products=[],suppliers=[],movements=[],purchaseOrders=[];
+let editingProduct=null;
 
-const OLD_KEY = "smartInventoryProducts";
-const APP_KEY = "asenathicodesInventory_v2";
-
-function makeId(){
-  return "record_" + Date.now().toString(36) + "_" +
-    Math.random().toString(36).slice(2,9);
-}
-
-function readArray(key){
-  try{
-    const value = JSON.parse(localStorage.getItem(key) || "[]");
-    return Array.isArray(value) ? value : [];
-  }catch(error){
-    console.error("Storage read error:",error);
-    return [];
-  }
-}
-
-function normaliseProduct(product){
-  return {
-    id: product.id ?? makeId(),
-    name: String(product.name || product.productName || ""),
-    category: String(product.category || "Other"),
-    quantity: Math.max(0,Math.floor(Number(product.quantity) || 0)),
-    price: Math.max(0,Number(product.price) || 0),
-    minimum: Math.max(0,Math.floor(Number(product.minimum) || 0))
-  };
-}
-
-function normaliseMovement(movement){
-  return {
-    id: movement.id ?? makeId(),
-    productId: movement.productId ?? "",
-    productName: String(movement.productName || ""),
-    type: ["in","out","adjustment"].includes(movement.type) ?
-      movement.type : "adjustment",
-    quantity: Math.max(0,Math.floor(Number(movement.quantity) || 0)),
-    date: String(movement.date || ""),
-    note: String(movement.note || ""),
-    balanceAfter: Math.max(0,Math.floor(Number(movement.balanceAfter) || 0))
-  };
-}
-
-function loadData(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(APP_KEY) || "null");
-
-    if(saved && Array.isArray(saved.products) &&
-       Array.isArray(saved.movements)){
-      return {
-        products:saved.products.map(normaliseProduct),
-        movements:saved.movements.map(normaliseMovement)
-      };
-    }
-  }catch(error){
-    console.error("Could not load inventory data:",error);
-  }
-
-  // Automatically migrate original inventory records.
-  return {
-    products:readArray(OLD_KEY).map(normaliseProduct),
-    movements:[]
-  };
-}
-
-const loaded = loadData();
-let products = loaded.products;
-let movements = loaded.movements;
-let editingProduct = null;
-
-function saveData(){
-  try{
-    const saved = {
-      version:2,
-      products,
-      movements
-    };
-
-    localStorage.setItem(APP_KEY,JSON.stringify(saved));
-    localStorage.setItem(OLD_KEY,JSON.stringify(products));
-    return true;
-  }catch(error){
-    alert("Your information could not be saved. Browser storage may be full or unavailable. Export a backup if possible.");
-    console.error(error);
-    return false;
-  }
-}
-
-/* ---------------- HELPERS ---------------- */
-
-const $ = id => document.getElementById(id);
-
-function money(value){
-  return new Intl.NumberFormat("en-ZA",{
-    style:"currency",
-    currency:"ZAR"
-  }).format(Number(value) || 0);
-}
-
-function today(){
-  const now = new Date();
-  const local = new Date(now.getTime() -
-    now.getTimezoneOffset()*60000);
-  return local.toISOString().slice(0,10);
-}
-
+function number(value){return Number(value)}
+function validQty(value){return Number.isInteger(value)&&value>=0&&value<=MAX_QTY}
+function validMoney(value){return Number.isFinite(value)&&value>=0&&value<=999999999}
 function validDate(value){
-  return /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-    !Number.isNaN(new Date(value+"T00:00:00").getTime());
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const d=new Date(value+"T00:00:00");
+ return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;
 }
-
-function escapeCSV(value){
-  let text = String(value ?? "");
-  if(/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
-  return '"' + text.replace(/"/g,'""') + '"';
+function today(){
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
-
-function downloadFile(filename,content,type){
-  const blob = new Blob([content],{type});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+function money(value){
+ return new Intl.NumberFormat("en-ZA",{style:"currency",currency:"ZAR"}).format(number(value)||0);
 }
-
-function addText(parent,tag,text,className){
-  const element = document.createElement(tag);
-  element.textContent = text;
-  if(className) element.className = className;
-  parent.appendChild(element);
-  return element;
+function text(parent,tag,value,className){
+ const el=document.createElement(tag);el.textContent=String(value??"");
+ if(className)el.className=className;parent.appendChild(el);return el;
 }
-
-function addButton(parent,label,className,action){
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "btn small " + (className || "secondary");
-  button.textContent = label;
-  button.addEventListener("click",action);
-  parent.appendChild(button);
-  return button;
+function button(parent,label,className,handler){
+ const el=document.createElement("button");el.type="button";el.className="btn small "+(className||"secondary");
+ el.textContent=label;el.addEventListener("click",handler);parent.appendChild(el);return el;
 }
-
-function emptyMessage(parent,message){
-  const element = document.createElement("div");
-  element.className = "empty";
-  element.textContent = message;
-  parent.appendChild(element);
+function empty(parent,message){text(parent,"div",message,"empty")}
+function download(filename,content,type){
+ const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-function getProductStatus(product){
-  if(product.quantity<=0) return "out";
-  if(product.quantity<=product.minimum) return "low";
-  return "in";
+function csvCell(value){
+ let s=String(value??"");
+ if(/^[\s]*[=+\-@]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
 }
-
-function getStatusLabel(status){
-  return status==="out" ? "Out of stock" :
-    status==="low" ? "Low stock" : "In stock";
+function exportCSV(filename,rows){
+ download(filename,"\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
 }
-
-/* ---------------- DASHBOARD ---------------- */
-
+function status(p){
+ if(p.quantity===0)return "out";
+ if(p.quantity<=p.minimum)return "low";
+ return "in";
+}
+function statusLabel(s){return s==="out"?"Out of stock":s==="low"?"Low stock":"In stock"}
+function supplierName(id){
+ return suppliers.find(s=>s.id===id)?.name||"No supplier assigned";
+}
+function uniqueId(id,used){
+ let value=String(id||"");
+ if(!value||used.has(value))value=makeId();
+ used.add(value);return value;
+}
+function normaliseProduct(p,used){
+ const price=number(p.price??p.unitCost??0);
+ return {
+ id:uniqueId(p.id,used),
+ name:String(p.name||p.productName||"").trim(),
+ sku:String(p.sku||"").trim(),
+ category:String(p.category||"Other").trim(),
+ supplierId:String(p.supplierId||""),
+ location:String(p.location||"").trim(),
+ quantity:number(p.quantity)||0,
+ price,
+ minimum:number(p.minimum)||0,
+ archived:!!p.archived,
+ createdAt:p.createdAt||new Date().toISOString()
+ };
+}
+function normaliseSupplier(s,used){
+ return {id:uniqueId(s.id,used),name:String(s.name||"").trim(),
+ contact:String(s.contact||""),phone:String(s.phone||""),
+ email:String(s.email||""),notes:String(s.notes||""),
+ createdAt:s.createdAt||new Date().toISOString()};
+}
+function normaliseMovement(m,used){
+ return {id:uniqueId(m.id,used),productId:String(m.productId||""),
+ productName:String(m.productName||""),type:m.type==="purchase"?"in":
+ ["in","out","adjustment"].includes(m.type)?m.type:"adjustment",
+ quantity:number(m.quantity)||0,date:String(m.date||""),
+ note:String(m.note||""),before:number(m.before??0),
+ after:number(m.after??m.balanceAfter??0),
+ source:String(m.source||"manual"),sourceId:String(m.sourceId||""),
+ createdAt:m.createdAt||new Date().toISOString()};
+}
+function normaliseOrder(o,used){
+ return {id:uniqueId(o.id,used),orderNumber:String(o.orderNumber||""),
+ supplierId:String(o.supplierId||""),productId:String(o.productId||""),
+ productName:String(o.productName||""),quantity:number(o.quantity)||0,
+ unitCost:number(o.unitCost)||0,date:String(o.date||""),
+ reference:String(o.reference||""),status:o.status==="received"?"received":"ordered",
+ receivedAt:o.receivedAt||"",createdAt:o.createdAt||new Date().toISOString()};
+}
+function load(){
+ try{
+  const raw=localStorage.getItem(APP_KEY);
+  if(raw){
+   const data=JSON.parse(raw);
+   if(data&&Array.isArray(data.products)){
+    const used=new Set();
+    products=data.products.map(p=>normaliseProduct(p,used));
+    suppliers=(Array.isArray(data.suppliers)?data.suppliers:[]).map(s=>normaliseSupplier(s,used));
+    movements=(Array.isArray(data.movements)?data.movements:[]).map(m=>normaliseMovement(m,used));
+    purchaseOrders=(Array.isArray(data.purchaseOrders)?data.purchaseOrders:[]).map(o=>normaliseOrder(o,used));
+    return;
+   }
+  }
+ }catch(e){console.error("Inventory data could not be read",e);}
+ try{
+  const old=JSON.parse(localStorage.getItem(OLD_KEY)||"[]");
+  if(Array.isArray(old))products=old.map((p,i)=>normaliseProduct(p,new Set()));
+ }catch(e){console.error("Legacy inventory migration failed",e);}
+}
+function snapshot(){
+ return {version:3,products,suppliers,movements,purchaseOrders,updatedAt:new Date().toISOString()};
+}
+function save(){
+ try{
+  localStorage.setItem(APP_KEY,JSON.stringify(snapshot()));
+  try{localStorage.setItem(OLD_KEY,JSON.stringify(products));}catch(e){console.warn("Legacy compatibility copy was not updated",e);}
+  return true;
+ }catch(e){
+  alert("The inventory could not be saved. Your browser storage may be full or unavailable. Download a backup if possible.");
+  console.error(e);return false;
+ }
+}
+function duplicateSKU(sku,id){
+ if(!sku)return false;
+ return products.some(p=>p.id!==id&&p.sku.toLowerCase()===sku.toLowerCase());
+}
+function fillSelect(id,items,placeholder,labelFn,selected){
+ const select=$(id);select.replaceChildren();
+ const first=document.createElement("option");first.value="";first.textContent=placeholder;select.appendChild(first);
+ items.forEach(item=>{
+  const opt=document.createElement("option");opt.value=item.id;opt.textContent=labelFn(item);select.appendChild(opt);
+ });
+ if(selected&&items.some(i=>i.id===selected))select.value=selected;
+}
 function updateDashboard(){
-  const totalUnits = products.reduce((sum,p)=>sum+p.quantity,0);
-  const lowStock = products.filter(p=>getProductStatus(p)!=="in").length;
-  const inventoryValue = products.reduce(
-    (sum,p)=>sum+p.quantity*p.price,0
-  );
-
-  $("totalProducts").textContent = products.length;
-  $("totalUnits").textContent = totalUnits.toLocaleString("en-ZA");
-  $("lowStock").textContent = lowStock;
-  $("inventoryValue").textContent = money(inventoryValue);
-
-  $("todayLabel").textContent = new Intl.DateTimeFormat("en-ZA",{
-    weekday:"long",day:"numeric",month:"long",year:"numeric"
-  }).format(new Date());
+ const active=products.filter(p=>!p.archived);
+ $("totalProducts").textContent=active.length;
+ $("totalUnits").textContent=active.reduce((s,p)=>s+p.quantity,0).toLocaleString("en-ZA");
+ $("lowStock").textContent=active.filter(p=>status(p)!=="in").length;
+ $("inventoryValue").textContent=money(active.reduce((s,p)=>s+p.quantity*p.price,0));
+ $("todayLabel").textContent=new Intl.DateTimeFormat("en-ZA",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 }
-
-/* ---------------- PRODUCT FORM ---------------- */
-
-const productForm = $("productForm");
-
-function resetProductForm(){
-  productForm.reset();
-  editingProduct = null;
-
-  $("productFormTitle").textContent = "Add Product";
-  $("productSave").textContent = "Save Product";
-  $("productCancel").classList.add("hidden");
-  $("quantity").disabled = false;
-  $("quantityHelp").classList.add("hidden");
+function renderSelects(){
+ fillSelect("supplierId",suppliers,"No supplier selected",s=>s.name,$("supplierId").value);
+ fillSelect("purchaseSupplier",suppliers,"Choose supplier",s=>s.name,$("purchaseSupplier").value);
+ fillSelect("purchaseProduct",products.filter(p=>!p.archived),"Choose product",p=>p.name+" · "+p.quantity+" in stock",$("purchaseProduct").value);
+ fillSelect("movementProduct",products.filter(p=>!p.archived),"Choose a product",p=>p.name+" · "+p.quantity+" in stock",$("movementProduct").value);
 }
-
-productForm.addEventListener("submit",event=>{
-  event.preventDefault();
-
-  const name = $("productName").value.trim();
-  const category = $("category").value.trim();
-  const quantity = Number($("quantity").value);
-  const price = Number($("price").value);
-  const minimum = Number($("minimum").value);
-
-  if(!name || !category ||
-     !Number.isInteger(quantity) || quantity<0 ||
-     !Number.isFinite(price) || price<0 ||
-     !Number.isInteger(minimum) || minimum<0){
-    alert("Please enter valid product information.");
-    return;
-  }
-
-  if(editingProduct){
-    products = products.map(product=>{
-      if(product.id!==editingProduct) return product;
-
-      return {
-        ...product,
-        name,
-        category,
-        price,
-        minimum
-      };
-    });
-  }else{
-    products.push({
-      id:makeId(),
-      name,
-      category,
-      quantity,
-      price,
-      minimum
-    });
-  }
-
-  if(saveData()){
-    resetProductForm();
-    renderAll();
-  }
+function resetProduct(){
+ $("productForm").reset();editingProduct=null;
+ $("productFormTitle").textContent="Add Product";$("productSave").textContent="Save Product";
+ $("productCancel").classList.add("hidden");$("quantity").disabled=false;$("quantityHelp").classList.add("hidden");
+}
+$("productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data={name:$("productName").value.trim(),sku:$("sku").value.trim(),
+ category:$("category").value.trim(),supplierId:$("supplierId").value,
+ location:$("location").value.trim(),quantity:number($("quantity").value),
+ price:number($("price").value),minimum:number($("minimum").value)};
+ if(!data.name||!data.category||!validQty(data.quantity)||!validMoney(data.price)||
+ !validQty(data.minimum)){alert("Please enter valid product details.");return;}
+ if(duplicateSKU(data.sku,editingProduct)){alert("That SKU is already assigned to another product.");return;}
+ if(editingProduct){
+  const p=products.find(x=>x.id===editingProduct);if(!p)return;
+  Object.assign(p,{name:data.name,sku:data.sku,category:data.category,
+  supplierId:data.supplierId,location:data.location,price:data.price,minimum:data.minimum});
+ }else{
+  products.push({...data,id:makeId(),archived:false,createdAt:new Date().toISOString()});
+ }
+ if(save()){resetProduct();renderAll();}
 });
-
 function editProduct(id){
-  const product = products.find(item=>item.id===id);
-  if(!product) return;
-
-  editingProduct = id;
-
-  $("productName").value = product.name;
-  $("category").value = product.category;
-  $("quantity").value = product.quantity;
-  $("price").value = product.price;
-  $("minimum").value = product.minimum;
-
-  $("quantity").disabled = true;
-  $("quantityHelp").classList.remove("hidden");
-  $("productFormTitle").textContent = "Edit Product Details";
-  $("productSave").textContent = "Update Product";
-  $("productCancel").classList.remove("hidden");
-
-  productForm.scrollIntoView({behavior:"smooth",block:"start"});
+ const p=products.find(x=>x.id===id);if(!p)return;
+ editingProduct=id;
+ $("productName").value=p.name;$("sku").value=p.sku;$("category").value=p.category;
+ $("supplierId").value=p.supplierId;$("location").value=p.location;
+ $("quantity").value=p.quantity;$("price").value=p.price;$("minimum").value=p.minimum;
+ $("quantity").disabled=true;$("quantityHelp").classList.remove("hidden");
+ $("productFormTitle").textContent="Edit Product Details";$("productSave").textContent="Update Product";
+ $("productCancel").classList.remove("hidden");$("productForm").scrollIntoView({behavior:"smooth"});
 }
-
-function deleteProduct(id){
-  const product = products.find(item=>item.id===id);
-  if(!product) return;
-
-  if(!confirm(
-    "Delete " + product.name +
-    "? Its associated stock movement history will also be deleted."
-  )) return;
-
-  products = products.filter(item=>item.id!==id);
-  movements = movements.filter(item=>item.productId!==id);
-
-  if(editingProduct===id) resetProductForm();
-
-  if(saveData()) renderAll();
+function archiveProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ if(!confirm((p.archived?"Restore ":"Archive ")+p.name+"? Stock and movement history will be preserved."))return;
+ p.archived=!p.archived;if(save())renderAll();
 }
+$("productCancel").addEventListener("click",resetProduct);
 
-$("productCancel").addEventListener("click",resetProductForm);
-
-/* ---------------- STOCK MOVEMENTS ---------------- */
-
-const movementForm = $("movementForm");
-
-function refreshProductOptions(){
-  const select = $("movementProduct");
-  const selected = select.value;
-
-  select.replaceChildren();
-
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Choose a product";
-  select.appendChild(placeholder);
-
-  products
-    .slice()
-    .sort((a,b)=>a.name.localeCompare(b.name))
-    .forEach(product=>{
-      const option = document.createElement("option");
-      option.value = product.id;
-      option.textContent = product.name +
-        " · Current stock: " + product.quantity;
-      select.appendChild(option);
-    });
-
-  if(products.some(p=>p.id===selected)) select.value = selected;
-}
-
-movementForm.addEventListener("submit",event=>{
-  event.preventDefault();
-
-  const productId = $("movementProduct").value;
-  const type = $("movementType").value;
-  const quantity = Number($("movementQuantity").value);
-  const date = $("movementDate").value;
-  const note = $("movementNote").value.trim();
-
-  const product = products.find(p=>p.id===productId);
-
-  if(!product){
-    alert("Choose a valid product.");
-    return;
-  }
-
-  if(!Number.isInteger(quantity) || quantity<1 ||
-     quantity>100000000 || !validDate(date)){
-    alert("Enter a valid movement quantity and date.");
-    return;
-  }
-
-  let newQuantity = product.quantity;
-
-  if(type==="in"){
-    newQuantity += quantity;
-  }else if(type==="out"){
-    newQuantity -= quantity;
-  }else{
-    newQuantity = quantity;
-  }
-
-  if(newQuantity<0){
-    alert("There is not enough stock for this movement. Current stock: " +
-      product.quantity + ".");
-    return;
-  }
-
-  if(newQuantity>100000000){
-    alert("The resulting stock quantity is too large.");
-    return;
-  }
-
-  const movement = {
-    id:makeId(),
-    productId:product.id,
-    productName:product.name,
-    type,
-    quantity,
-    date,
-    note,
-    balanceAfter:newQuantity
-  };
-
-  const previousQuantity = product.quantity;
-  product.quantity = newQuantity;
-  movements.push(movement);
-
-  if(saveData()){
-    movementForm.reset();
-    $("movementDate").value = today();
-    renderAll();
-  }else{
-    product.quantity = previousQuantity;
-    movements = movements.filter(m=>m.id!==movement.id);
-  }
+$("supplierForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("supplierName").value.trim();
+ const email=$("supplierEmail").value.trim();
+ if(!name){alert("Enter the supplier name.");return;}
+ if(email&&!$("supplierEmail").checkValidity()){alert("Enter a valid email address.");return;}
+ suppliers.push({id:makeId(),name,contact:$("supplierContact").value.trim(),
+ phone:$("supplierPhone").value.trim(),email,notes:$("supplierNotes").value.trim(),
+ createdAt:new Date().toISOString()});
+ if(save()){ $("supplierForm").reset();renderAll(); }
 });
-
-/* ---------------- INVENTORY RECORDS ---------------- */
-
+function renderSuppliers(){
+ const box=$("supplierRecords");box.replaceChildren();
+ if(!suppliers.length){empty(box,"No suppliers have been added yet.");return;}
+ suppliers.forEach(s=>{
+  const card=document.createElement("article");card.className="record";
+  text(card,"h3",s.name);
+  if(s.contact)text(card,"p","Contact: "+s.contact);
+  if(s.phone)text(card,"p","Phone: "+s.phone);
+  if(s.email)text(card,"p","Email: "+s.email);
+  if(s.notes)text(card,"p","Notes: "+s.notes);
+  const linked=products.some(p=>p.supplierId===s.id)||purchaseOrders.some(o=>o.supplierId===s.id);
+  if(linked)text(card,"p","This supplier is linked to inventory records or purchase orders.");
+  else button(card,"Delete supplier","danger",()=>{
+   if(confirm("Delete supplier "+s.name+"?")){
+    suppliers=suppliers.filter(x=>x.id!==s.id);if(save())renderAll();
+   }
+  });
+  box.appendChild(card);
+ });
+}
+function nextOrderNumber(){
+ const year=new Date().getFullYear();
+ const count=purchaseOrders.filter(o=>o.orderNumber.startsWith("PO-"+year+"-")).length+1;
+ return "PO-"+year+"-"+String(count).padStart(4,"0");
+}
+$("purchaseForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const supplierId=$("purchaseSupplier").value,productId=$("purchaseProduct").value;
+ const quantity=number($("purchaseQuantity").value),unitCost=number($("purchaseCost").value),date=$("purchaseDate").value;
+ const supplier=suppliers.find(s=>s.id===supplierId),product=products.find(p=>p.id===productId&&!p.archived);
+ if(!supplier||!product){alert("Choose a valid supplier and product.");return;}
+ if(!Number.isInteger(quantity)||quantity<1||quantity>MAX_QTY||!validMoney(unitCost)||!validDate(date)){
+  alert("Check the order quantity, unit cost and date.");return;
+ }
+ const order={id:makeId(),orderNumber:nextOrderNumber(),supplierId,productId,
+ productName:product.name,quantity,unitCost,date,reference:$("purchaseReference").value.trim(),
+ status:"ordered",receivedAt:"",createdAt:new Date().toISOString()};
+ purchaseOrders.push(order);
+ if(save()){ $("purchaseForm").reset();$("purchaseDate").value=today();renderAll(); }
+});
+function receiveOrder(id){
+ const order=purchaseOrders.find(o=>o.id===id);if(!order||order.status==="received")return;
+ const p=products.find(x=>x.id===order.productId);
+ if(!p||p.archived){alert("The linked product is unavailable. Restore it before receiving this order.");return;}
+ if(p.quantity+order.quantity>MAX_QTY){alert("Receiving this order would exceed the allowed stock quantity.");return;}
+ if(!confirm("Confirm receipt of "+order.quantity+" units of "+order.productName+"? This will update stock and cannot be received twice."))return;
+ const before=p.quantity,after=before+order.quantity;
+ p.quantity=after;p.price=order.unitCost;
+ order.status="received";order.receivedAt=new Date().toISOString();
+ const movement={id:makeId(),productId:p.id,productName:p.name,type:"in",
+ quantity:order.quantity,date:today(),note:"Received purchase order "+order.orderNumber,
+ before,after,source:"purchase",sourceId:order.id,createdAt:new Date().toISOString()};
+ movements.push(movement);
+ if(save())renderAll();
+}
+function renderOrders(){
+ const box=$("purchaseRecords");box.replaceChildren();
+ if(!purchaseOrders.length){empty(box,"No purchase orders have been created.");return;}
+ purchaseOrders.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(o=>{
+  const card=document.createElement("article");card.className="record";
+  const top=document.createElement("div");top.className="record-top";
+  text(top,"h3",o.orderNumber+" · "+o.productName);
+  text(top,"span",o.status==="received"?"Received":"Awaiting delivery","tag "+(o.status==="received"?"good":"low"));
+  card.appendChild(top);
+  text(card,"p","Supplier: "+supplierName(o.supplierId));
+  text(card,"p","Order date: "+o.date+" · Quantity: "+o.quantity);
+  text(card,"p","Unit cost: "+money(o.unitCost)+" · Order total: "+money(o.quantity*o.unitCost));
+  if(o.reference)text(card,"p","Reference: "+o.reference);
+  if(o.status==="received")text(card,"p","Received: "+new Date(o.receivedAt).toLocaleString("en-ZA"));
+  else button(card,"Mark as received","mint-btn",()=>receiveOrder(o.id));
+  box.appendChild(card);
+ });
+}
+$("movementType").addEventListener("change",()=>{
+ const correction=$("movementType").value==="adjustment";
+ $("movementQuantityLabel").textContent=correction?"Actual quantity counted *":"Quantity *";
+ $("movementQuantity").min=correction?"0":"1";
+});
+$("movementForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const p=products.find(x=>x.id===$("movementProduct").value&&!x.archived);
+ const type=$("movementType").value,quantity=number($("movementQuantity").value),date=$("movementDate").value;
+ if(!p){alert("Choose an active product.");return;}
+ if(!Number.isInteger(quantity)||quantity<0||quantity>MAX_QTY||!validDate(date)||
+ (type!=="adjustment"&&quantity<1)){alert("Enter a valid quantity and date.");return;}
+ let after=type==="in"?p.quantity+quantity:type==="out"?p.quantity-quantity:quantity;
+ if(after<0){alert("There is not enough stock. Current quantity: "+p.quantity);return;}
+ if(after>MAX_QTY){alert("The resulting stock quantity is too large.");return;}
+ if(after===p.quantity&&type==="adjustment"){alert("The counted quantity matches the current stock. No correction is needed.");return;}
+ const before=p.quantity;
+ const movement={id:makeId(),productId:p.id,productName:p.name,type,quantity,
+ date,note:$("movementNote").value.trim(),before,after,source:"manual",sourceId:"",
+ createdAt:new Date().toISOString()};
+ p.quantity=after;movements.push(movement);
+ if(save()){ $("movementForm").reset();$("movementDate").value=today();renderAll(); }
+ else{p.quantity=before;movements=movements.filter(m=>m.id!==movement.id);}
+});
 function renderProducts(){
-  const container = $("productRecords");
-  container.replaceChildren();
-
-  const term = $("productSearch").value.toLowerCase().trim();
-  const filter = $("productFilter").value;
-
-  const filtered = products
-    .filter(product=>{
-      const content = (product.name+" "+product.category).toLowerCase();
-      const status = getProductStatus(product);
-
-      return content.includes(term) &&
-        (filter==="all" || status===filter);
-    })
-    .sort((a,b)=>a.name.localeCompare(b.name));
-
-  if(!filtered.length){
-    emptyMessage(container,
-      "No matching products. Add a product or change your filters.");
-    return;
-  }
-
-  filtered.forEach(product=>{
-    const status = getProductStatus(product);
-    const card = document.createElement("article");
-    card.className = "record";
-
-    const top = document.createElement("div");
-    top.className = "record-top";
-
-    addText(top,"h3",product.name);
-
-    const tagClass = status==="out" ? "out" :
-      status==="low" ? "low" : "good";
-
-    addText(top,"span",getStatusLabel(status),"tag "+tagClass);
-    card.appendChild(top);
-
-    addText(card,"p","Category: "+product.category);
-    addText(card,"p","Quantity available: "+
-      product.quantity.toLocaleString("en-ZA"));
-    addText(card,"p","Unit price: "+money(product.price));
-    addText(card,"p","Minimum stock level: "+product.minimum);
-    addText(card,"p","Current inventory value: "+
-      money(product.quantity*product.price),"mint");
-
-    const actions = document.createElement("div");
-    actions.className = "record-actions";
-
-    addButton(actions,"Edit details","secondary",
-      ()=>editProduct(product.id));
-
-    addButton(actions,"Record stock movement","mint-btn",()=>{
-      $("movementProduct").value = product.id;
-      $("movementForm").scrollIntoView({
-        behavior:"smooth",block:"start"
-      });
-    });
-
-    addButton(actions,"Delete product","danger",
-      ()=>deleteProduct(product.id));
-
-    card.appendChild(actions);
-    container.appendChild(card);
+ const box=$("productRecords");box.replaceChildren();
+ const term=$("productSearch").value.toLowerCase().trim(),filter=$("productFilter").value;
+ const list=products.filter(p=>{
+  const match=[p.name,p.sku,p.category,p.location,supplierName(p.supplierId)].join(" ").toLowerCase().includes(term);
+  const s=status(p);
+  return match&&(filter==="archived"?p.archived:!p.archived&&(filter==="all"||s===filter));
+ }).sort((a,b)=>a.name.localeCompare(b.name));
+ if(!list.length){empty(box,"No matching products.");return;}
+ list.forEach(p=>{
+  const card=document.createElement("article");card.className="record";
+  const top=document.createElement("div");top.className="record-top";
+  text(top,"h3",p.name);
+  text(top,"span",p.archived?"Archived":statusLabel(status(p)),"tag "+(p.archived?"adjust":status(p)==="out"?"out":status(p)==="low"?"low":"good"));
+  card.appendChild(top);
+  if(p.sku)text(card,"p","SKU: "+p.sku);
+  text(card,"p","Category: "+p.category);
+  text(card,"p","Supplier: "+supplierName(p.supplierId));
+  if(p.location)text(card,"p","Storage location: "+p.location);
+  text(card,"p","Quantity: "+p.quantity.toLocaleString("en-ZA")+" · Minimum: "+p.minimum);
+  text(card,"p","Unit cost: "+money(p.price));
+  text(card,"p","Inventory cost value: "+money(p.quantity*p.price),"mint");
+  const actions=document.createElement("div");actions.className="record-actions";
+  button(actions,"Edit details","secondary",()=>editProduct(p.id));
+  if(!p.archived)button(actions,"Record movement","mint-btn",()=>{
+   $("movementProduct").value=p.id;$("movementForm").scrollIntoView({behavior:"smooth"});
   });
+  button(actions,p.archived?"Restore product":"Archive product",p.archived?"mint-btn":"danger",()=>archiveProduct(p.id));
+  card.appendChild(actions);box.appendChild(card);
+ });
 }
-
-/* ---------------- STOCK ALERTS ---------------- */
-
 function renderAlerts(){
-  const container = $("stockAlerts");
-  container.replaceChildren();
-
-  const alerts = products
-    .filter(product=>getProductStatus(product)!=="in")
-    .sort((a,b)=>a.quantity-b.quantity);
-
-  if(!alerts.length){
-    emptyMessage(container,"All products are above their minimum stock levels.");
-    return;
-  }
-
-  alerts.forEach(product=>{
-    const card = document.createElement("div");
-    card.className = "alert";
-
-    const status = getProductStatus(product);
-
-    addText(card,"h3",
-      status==="out" ? "Out of stock: "+product.name :
-      "Low stock: "+product.name);
-
-    addText(card,"p",
-      "Available: "+product.quantity+
-      " · Minimum level: "+product.minimum);
-
-    addButton(card,"Record stock movement","secondary",()=>{
-      $("movementProduct").value = product.id;
-      $("movementForm").scrollIntoView({
-        behavior:"smooth",block:"start"
-      });
-    });
-
-    container.appendChild(card);
+ const box=$("stockAlerts");box.replaceChildren();
+ const list=products.filter(p=>!p.archived&&status(p)!=="in").sort((a,b)=>a.quantity-b.quantity);
+ if(!list.length){empty(box,"All active products are above their minimum stock levels.");return;}
+ list.forEach(p=>{
+  const card=document.createElement("div");card.className="alert";
+  text(card,"h3",(p.quantity===0?"Out of stock: ":"Low stock: ")+p.name);
+  text(card,"p","Available: "+p.quantity+" · Minimum level: "+p.minimum);
+  button(card,"Record stock movement","secondary",()=>{
+   $("movementProduct").value=p.id;$("movementForm").scrollIntoView({behavior:"smooth"});
   });
+  box.appendChild(card);
+ });
 }
-
-/* ---------------- MOVEMENT HISTORY ---------------- */
-
 function renderMovements(){
-  const container = $("movementRecords");
-  container.replaceChildren();
-
-  const term = $("movementSearch").value.toLowerCase().trim();
-  const filter = $("movementFilter").value;
-
-  const filtered = movements
-    .filter(movement=>{
-      const content = [
-        movement.productName,
-        movement.type,
-        movement.date,
-        movement.note
-      ].join(" ").toLowerCase();
-
-      return content.includes(term) &&
-        (filter==="all" || movement.type===filter);
-    })
-    .sort((a,b)=>b.date.localeCompare(a.date));
-
-  if(!filtered.length){
-    emptyMessage(container,"No stock movements recorded yet.");
-    return;
-  }
-
-  filtered.forEach(movement=>{
-    const card = document.createElement("article");
-    card.className = "record";
-
-    const top = document.createElement("div");
-    top.className = "record-top";
-
-    addText(top,"h3",movement.productName);
-
-    const label = movement.type==="in" ? "Stock received" :
-      movement.type==="out" ? "Stock issued" : "Stock correction";
-
-    const className = movement.type==="in" ? "good" :
-      movement.type==="out" ? "out" : "adjust";
-
-    addText(top,"span",label,"tag "+className);
-    card.appendChild(top);
-
-    const sign = movement.type==="in" ? "+" :
-      movement.type==="out" ? "−" : "";
-
-    addText(card,"p","Quantity change: "+sign+movement.quantity);
-    addText(card,"p","Date: "+movement.date);
-    addText(card,"p","Stock after movement: "+movement.balanceAfter);
-
-    if(movement.note) addText(card,"p","Reference: "+movement.note);
-
-    container.appendChild(card);
-  });
+ const box=$("movementRecords");box.replaceChildren();
+ const term=$("movementSearch").value.toLowerCase().trim(),filter=$("movementFilter").value;
+ const list=movements.filter(m=>{
+  const content=[m.productName,m.type,m.date,m.note].join(" ").toLowerCase();
+  const typeMatch=filter==="all"||(filter==="purchase"?m.source==="purchase":m.type===filter);
+  return content.includes(term)&&typeMatch;
+ }).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt));
+ if(!list.length){empty(box,"No matching stock movements.");return;}
+ list.forEach(m=>{
+  const card=document.createElement("article");card.className="record";
+  const top=document.createElement("div");top.className="record-top";
+  text(top,"h3",m.productName);
+  const label=m.source==="purchase"?"Purchase received":m.type==="in"?"Stock received":m.type==="out"?"Stock issued":"Stock correction";
+  text(top,"span",label,"tag "+(m.type==="in"?"good":m.type==="out"?"out":"adjust"));
+  card.appendChild(top);
+  text(card,"p","Date: "+m.date);
+  text(card,"p","Before: "+m.before+" · After: "+m.after);
+  text(card,"p","Change: "+(m.after-m.before>0?"+":"")+(m.after-m.before));
+  if(m.note)text(card,"p","Reference: "+m.note);
+  box.appendChild(card);
+ });
 }
-
-/* ---------------- CATEGORY REPORT ---------------- */
-
-function renderCategoryBreakdown(){
-  const container = $("categoryBreakdown");
-  container.replaceChildren();
-
-  if(!products.length){
-    emptyMessage(container,"Add products to see your inventory breakdown.");
-    return;
-  }
-
-  const groups = {};
-
-  products.forEach(product=>{
-    if(!groups[product.category]){
-      groups[product.category] = {
-        units:0,
-        value:0,
-        products:0
-      };
-    }
-
-    groups[product.category].units += product.quantity;
-    groups[product.category].value += product.quantity*product.price;
-    groups[product.category].products++;
-  });
-
-  const total = products.reduce(
-    (sum,p)=>sum+p.quantity*p.price,0
-  );
-
-  Object.entries(groups)
-    .sort((a,b)=>b[1].value-a[1].value)
-    .forEach(([category,details])=>{
-      const row = document.createElement("div");
-      row.className = "break-row";
-
-      addText(row,"span",category);
-
-      const bar = document.createElement("div");
-      bar.className = "bar";
-
-      const fill = document.createElement("i");
-      fill.style.width = (total ? details.value/total*100 : 0)+"%";
-
-      bar.appendChild(fill);
-      row.appendChild(bar);
-
-      addText(row,"strong",money(details.value));
-      container.appendChild(row);
-
-      addText(container,"p",
-        details.products+" products · "+
-        details.units+" units",
-        "today");
-    });
+function renderBreakdown(){
+ const box=$("categoryBreakdown");box.replaceChildren();
+ const active=products.filter(p=>!p.archived);
+ if(!active.length){empty(box,"Add active products to see the category breakdown.");return;}
+ const groups={};
+ active.forEach(p=>{
+  if(!groups[p.category])groups[p.category]={units:0,value:0,count:0};
+  groups[p.category].units+=p.quantity;groups[p.category].value+=p.quantity*p.price;groups[p.category].count++;
+ });
+ const total=active.reduce((s,p)=>s+p.quantity*p.price,0);
+ Object.entries(groups).sort((a,b)=>b[1].value-a[1].value).forEach(([name,d])=>{
+  const row=document.createElement("div");row.className="break-row";
+  text(row,"span",name);
+  const bar=document.createElement("div");bar.className="bar";
+  const fill=document.createElement("i");fill.style.width=(total?d.value/total*100:0)+"%";
+  bar.appendChild(fill);row.appendChild(bar);text(row,"strong",money(d.value));box.appendChild(row);
+  text(box,"p",d.count+" products · "+d.units+" units","today");
+ });
 }
-
-/* ---------------- CSV EXPORT ---------------- */
-
-function exportProducts(){
-  const rows = [
-    ["Product","Category","Quantity","Unit price","Minimum stock","Status","Inventory value"],
-    ...products.map(p=>[
-      p.name,
-      p.category,
-      p.quantity,
-      p.price.toFixed(2),
-      p.minimum,
-      getStatusLabel(getProductStatus(p)),
-      (p.quantity*p.price).toFixed(2)
-    ])
-  ];
-
-  downloadFile(
-    "inventory-products.csv",
-    rows.map(row=>row.map(escapeCSV).join(",")).join("\r\n"),
-    "text/csv;charset=utf-8"
-  );
+function renderAll(){
+ updateDashboard();renderSelects();renderSuppliers();renderOrders();
+ renderAlerts();renderProducts();renderMovements();renderBreakdown();
 }
-
-function exportMovements(){
-  const rows = [
-    ["Product","Movement type","Quantity","Date","Stock after movement","Reference"],
-    ...movements.map(m=>[
-      m.productName,
-      m.type,
-      m.quantity,
-      m.date,
-      m.balanceAfter,
-      m.note
-    ])
-  ];
-
-  downloadFile(
-    "inventory-movement-history.csv",
-    rows.map(row=>row.map(escapeCSV).join(",")).join("\r\n"),
-    "text/csv;charset=utf-8"
-  );
-}
-
-$("productExport").addEventListener("click",exportProducts);
-$("movementExport").addEventListener("click",exportMovements);
-
-/* ---------------- BACKUP AND RESTORE ---------------- */
-
+$("productExport").addEventListener("click",()=>{
+ exportCSV("inventory-products.csv",[["Name","SKU","Category","Supplier","Location","Quantity","Unit cost","Minimum","Status","Inventory value","Archived"],
+ ...products.map(p=>[p.name,p.sku,p.category,supplierName(p.supplierId),p.location,p.quantity,p.price,p.minimum,statusLabel(status(p)),(p.quantity*p.price).toFixed(2),p.archived?"Yes":"No"])]);
+});
+$("movementExport").addEventListener("click",()=>{
+ exportCSV("inventory-movement-history.csv",[["Product","Type","Date","Before","After","Change","Reference","Source"],
+ ...movements.map(m=>[m.productName,m.type,m.date,m.before,m.after,m.after-m.before,m.note,m.source])]);
+});
 $("backupExport").addEventListener("click",()=>{
-  const backup = {
-    application:"AsenathiCodes Smart Inventory Manager",
-    version:2,
-    exportedAt:new Date().toISOString(),
-    products,
-    movements
-  };
-
-  downloadFile(
-    "smart-inventory-backup.json",
-    JSON.stringify(backup,null,2),
-    "application/json"
-  );
+ const data={application:"AsenathiCodes Smart Inventory Manager",version:3,exportedAt:new Date().toISOString(),...snapshot()};
+ download("smart-inventory-backup.json",JSON.stringify(data,null,2),"application/json");
 });
-
-$("backupImportButton").addEventListener("click",()=>{
-  $("backupFile").click();
+$("backupImportButton").addEventListener("click",()=>$("backupFile").click());
+$("backupFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw new Error("Backup file is too large.");
+  const data=JSON.parse(await file.text());
+  if(!data||!Array.isArray(data.products)||!Array.isArray(data.suppliers)||
+  !Array.isArray(data.movements)||!Array.isArray(data.purchaseOrders))throw new Error("This file is not a complete Smart Inventory Manager backup.");
+  const used=new Set();
+  const newSuppliers=data.suppliers.map(s=>normaliseSupplier(s,used));
+  const newProducts=data.products.map(p=>normaliseProduct(p,used));
+  const newMovements=data.movements.map(m=>normaliseMovement(m,used));
+  const newOrders=data.purchaseOrders.map(o=>normaliseOrder(o,used));
+  if(newProducts.some(p=>!p.name||!p.category||!validQty(p.quantity)||!validMoney(p.price)||!validQty(p.minimum)))throw new Error("The backup contains invalid product details.");
+  if(newSuppliers.some(s=>!s.name))throw new Error("The backup contains a supplier without a name.");
+  const productIds=new Set(newProducts.map(p=>p.id)),supplierIds=new Set(newSuppliers.map(s=>s.id));
+  if(newProducts.some(p=>p.supplierId&&!supplierIds.has(p.supplierId)))throw new Error("A product refers to a missing supplier.");
+  if(newMovements.some(m=>!productIds.has(m.productId)||!validDate(m.date)||!Number.isInteger(m.before)||!Number.isInteger(m.after)||m.before<0||m.after<0))throw new Error("The backup contains invalid stock history.");
+  if(newOrders.some(o=>!productIds.has(o.productId)||!supplierIds.has(o.supplierId)||!validQty(o.quantity)||o.quantity<1||!validMoney(o.unitCost)||!validDate(o.date)))throw new Error("The backup contains an invalid purchase order.");
+  if(!confirm("Restoring this backup will replace all current inventory data. Download a backup of your current data first if you may need it. Continue?"))return;
+  const old={products,suppliers,movements,purchaseOrders};
+  products=newProducts;suppliers=newSuppliers;movements=newMovements;purchaseOrders=newOrders;
+  if(save()){resetProduct();$("supplierForm").reset();$("purchaseForm").reset();$("movementForm").reset();$("movementDate").value=today();$("purchaseDate").value=today();renderAll();alert("Backup restored successfully.");}
+  else{products=old.products;suppliers=old.suppliers;movements=old.movements;purchaseOrders=old.purchaseOrders;}
+ }catch(err){alert(err.message||"Could not restore this backup.");}
+ finally{e.target.value="";}
 });
-
-$("backupFile").addEventListener("change",async event=>{
-  const file = event.target.files[0];
-  if(!file) return;
-
-  try{
-    if(file.size>5*1024*1024){
-      throw new Error("The backup file is too large.");
-    }
-
-    const backup = JSON.parse(await file.text());
-
-    if(!backup ||
-       !Array.isArray(backup.products) ||
-       !Array.isArray(backup.movements)){
-      throw new Error("This is not a valid inventory backup.");
-    }
-
-    const restoredProducts = backup.products.map(normaliseProduct);
-    const restoredMovements = backup.movements.map(normaliseMovement);
-
-    const productIds = new Set();
-
-    for(const product of restoredProducts){
-      if(!product.name || !product.category ||
-         !Number.isInteger(product.quantity) ||
-         product.quantity<0 ||
-         !Number.isFinite(product.price) ||
-         product.price<0 ||
-         !Number.isInteger(product.minimum) ||
-         product.minimum<0){
-        throw new Error("The backup contains invalid product information.");
-      }
-
-      if(productIds.has(product.id)){
-        throw new Error("The backup contains duplicate product IDs.");
-      }
-
-      productIds.add(product.id);
-    }
-
-    for(const movement of restoredMovements){
-      if(!productIds.has(movement.productId) ||
-         !["in","out","adjustment"].includes(movement.type) ||
-         !Number.isInteger(movement.quantity) ||
-         movement.quantity<1 ||
-         !validDate(movement.date)){
-        throw new Error("The backup contains invalid movement records.");
-      }
-    }
-
-    if(!confirm(
-      "Restoring this backup will replace your current products and movement history. Continue?"
-    )){
-      event.target.value = "";
-      return;
-    }
-
-    const previousProducts = products;
-    const previousMovements = movements;
-
-    products = restoredProducts;
-    movements = restoredMovements;
-
-    if(saveData()){
-      resetProductForm();
-      movementForm.reset();
-      $("movementDate").value = today();
-      renderAll();
-      alert("Inventory backup restored successfully.");
-    }else{
-      products = previousProducts;
-      movements = previousMovements;
-    }
-
-  }catch(error){
-    alert(error.message || "Could not restore this backup.");
-  }
-
-  event.target.value = "";
-});
-
-/* ---------------- EVENTS AND STARTUP ---------------- */
-
 $("productSearch").addEventListener("input",renderProducts);
 $("productFilter").addEventListener("change",renderProducts);
-
 $("movementSearch").addEventListener("input",renderMovements);
 $("movementFilter").addEventListener("change",renderMovements);
-
-function renderAll(){
-  updateDashboard();
-  refreshProductOptions();
-  renderAlerts();
-  renderProducts();
-  renderMovements();
-  renderCategoryBreakdown();
-}
-
-$("movementDate").value = today();
-
+$("movementDate").value=today();
+$("purchaseDate").value=today();
+load();
 renderAll();
 </script>
 </body>
