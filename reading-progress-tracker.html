@@ -5,1013 +5,621 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#211725">
-<title>Reading Progress Tracker | AsenathiCodes</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<title>Asenathi Maleke | Reading Progress Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#211725;
-  --panel:#2b1d30;
-  --pink:#f0a5d1;
-  --pink2:#f7c6e2;
-  --violet:#b99af5;
-  --mint:#a9e4c6;
-  --text:#fff3fa;
-  --muted:#c3a9bd;
-  --line:#76516e;
-  --danger:#ff9baf;
-  --shadow:0 16px 40px #100b164d;
+--bg:#211725;--panel:#302137;--pink:#f0a5d1;--pink2:#f7c6e2;
+--violet:#b99af5;--mint:#a9e4c6;--text:#fff3fa;
+--muted:#c3a9bd;--line:#76516e;--danger:#ff9baf;
+--shadow:0 16px 40px #100b164d;
 }
-
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  padding:28px 16px 45px;
-  background:
-    radial-gradient(ellipse at 10% 0%,#743b7050,transparent 38%),
-    radial-gradient(ellipse at 100% 30%,#54408a35,transparent 38%),
-    var(--bg);
-  color:var(--text);
-  font-family:"DM Sans",sans-serif;
-}
-
-main{max-width:950px;margin:auto}
-
-header{text-align:center;padding:28px 0 24px}
-
-.eyebrow{
-  color:var(--mint);
-  font:11px "DM Mono",monospace;
-  letter-spacing:2px;
-}
-
-h1{
-  margin:12px 0;
-  font:800 clamp(30px,6vw,46px) Manrope,sans-serif;
-  letter-spacing:-1.8px;
-  background:linear-gradient(100deg,#fff0fa,var(--pink),var(--violet));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-header p,.muted{color:var(--muted);line-height:1.6}
-
-.panel{
-  background:linear-gradient(145deg,#34243bdf,#291d30f5);
-  border:1px solid #76516e80;
-  border-radius:19px;
-  padding:22px;
-  margin:17px 0;
-  box-shadow:var(--shadow),inset 0 1px #ffffff0b;
-}
-
-h2{
-  margin:0 0 16px;
-  font:700 19px Manrope,sans-serif;
-}
-
-.panel-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-label{
-  display:block;
-  margin:13px 0 7px;
-  color:var(--pink2);
-  font-size:13px;
-  font-weight:700;
-}
-
-input,select,textarea{
-  width:100%;
-  min-width:0;
-  padding:13px 14px;
-  border-radius:11px;
-  border:1px solid #805a78;
-  background:#211725;
-  color:var(--text);
-  font:inherit;
-  font-size:14px;
-  outline:none;
-}
-
+body{margin:0;padding:25px 15px 45px;background:
+radial-gradient(ellipse at 10% 0%,#743b7050,transparent 38%),
+radial-gradient(ellipse at 100% 30%,#54408a35,transparent 38%),var(--bg);
+color:var(--text);font-family:"DM Sans",sans-serif}
+main{max-width:1000px;margin:auto}
+header{text-align:center;padding:30px 0 25px}
+.eyebrow{color:var(--mint);font:11px "DM Mono";letter-spacing:2px}
+h1{font:800 clamp(30px,6vw,46px) Manrope;margin:13px 0;background:linear-gradient(100deg,#fff0fa,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p,.muted{color:var(--muted);line-height:1.7}
+.panel{background:linear-gradient(145deg,#34243bdf,#291d30f5);border:1px solid #76516e80;border-radius:19px;padding:22px;margin:17px 0;box-shadow:var(--shadow),inset 0 1px #ffffff0b}
+h2{font:700 19px Manrope;margin:0 0 16px}
+h3{font:700 16px Manrope}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+label{display:block;margin:13px 0 7px;color:var(--pink2);font-size:13px;font-weight:700}
+input,select,textarea{width:100%;min-width:0;padding:13px 14px;border-radius:11px;border:1px solid #805a78;background:#211725;color:var(--text);font:inherit;font-size:14px;outline:none}
 textarea{resize:vertical;min-height:85px}
-
-input:focus,select:focus,textarea:focus{
-  border-color:var(--pink);
-  box-shadow:0 0 0 3px #f0a5d126;
-}
-
-input::placeholder,textarea::placeholder{color:#987f96}
-
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px 16px;
-  background:linear-gradient(110deg,var(--pink),var(--violet));
-  color:#281829;
-  font:700 13px "DM Sans",sans-serif;
-  cursor:pointer;
-  transition:transform .2s,filter .2s;
-}
-
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f0a5d126}
+button{border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(110deg,var(--pink),var(--violet));color:#281829;font:700 13px "DM Sans";cursor:pointer;transition:.2s}
 button:hover{filter:brightness(1.08);transform:translateY(-1px)}
 button:focus-visible{outline:2px solid white;outline-offset:3px}
-
-button.secondary{
-  background:#49334d;
-  color:var(--pink2);
-  border:1px solid #795773;
-}
-
-button.danger{
-  background:#542b42;
-  color:#ffb5c3;
-  border:1px solid #94506c;
-}
-
+button.secondary{background:#49334d;color:var(--pink2);border:1px solid #795773}
+button.danger{background:#542b42;color:#ffb5c3;border:1px solid #94506c}
 button.small{padding:8px 11px;font-size:12px}
-
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:4px 14px;
-}
-
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
 .full{grid-column:1/-1}
-
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:16px;
-}
-
-#message{
-  min-height:20px;
-  margin:12px 0 0;
-  color:var(--mint);
-  font-size:13px;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:11px;
-}
-
-.stat{
-  padding:16px 13px;
-  background:linear-gradient(145deg,#493047,#35243b);
-  border:1px solid #76516e80;
-  border-radius:14px;
-  min-width:0;
-}
-
+.actions,.book-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+#message{min-height:20px;margin:12px 0 0;color:var(--mint);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.stat{padding:16px 13px;background:linear-gradient(145deg,#493047,#35243b);border:1px solid #76516e80;border-radius:14px}
 .stat small{display:block;color:var(--muted);font-size:11px}
-.stat strong{
-  display:block;
-  margin-top:9px;
-  font:800 clamp(18px,3vw,25px) Manrope,sans-serif;
-  overflow-wrap:anywhere;
-}
+.stat strong{display:block;margin-top:9px;font:800 clamp(18px,3vw,25px) Manrope;overflow-wrap:anywhere}
+.stat:nth-child(1) strong{color:var(--pink)}.stat:nth-child(2) strong{color:var(--violet)}.stat:nth-child(3) strong{color:var(--mint)}.stat:nth-child(4) strong{color:var(--pink2)}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#49334d;color:var(--pink2);font-size:10px;white-space:nowrap}
+.status.completed{background:#294a3b;color:var(--mint)}.status.unread{color:var(--violet)}
+.filters{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin:12px 0 17px}
+.book-card{padding:18px 0;border-bottom:1px solid #76516e65}.book-card:last-child{border:0}
+.book-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.book-title{font:700 17px Manrope;overflow-wrap:anywhere}
+.book-author{margin-top:5px;color:var(--muted);font-size:12px}
+.progress-track{height:9px;background:#51394e;border-radius:30px;overflow:hidden;margin:15px 0 8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--violet),var(--mint));border-radius:30px}
+.book-details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:12px}
+.empty{padding:24px 5px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.session{padding:13px 0;border-bottom:1px solid #76516e65;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.session:last-child{border:0}.session-name{font-weight:700;font-size:13px}.session-meta{font-size:12px;color:var(--muted);margin-top:5px}.session-pages{color:var(--mint);font:13px "DM Mono";white-space:nowrap}
 
-.stat:nth-child(1) strong{color:var(--pink)}
-.stat:nth-child(2) strong{color:var(--violet)}
-.stat:nth-child(3) strong{color:var(--mint)}
-.stat:nth-child(4) strong{color:var(--pink2)}
-
-.filters{
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:10px;
-  margin:12px 0 17px;
-}
-
-.book-card{
-  padding:18px 0;
-  border-bottom:1px solid #76516e65;
-}
-
-.book-card:last-child{border-bottom:0}
-
-.book-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:12px;
-}
-
-.book-title{
-  font:700 17px Manrope,sans-serif;
-  overflow-wrap:anywhere;
-}
-
-.book-author{
-  margin-top:5px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.status{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#49334d;
-  color:var(--pink2);
-  font-size:10px;
-  white-space:nowrap;
-}
-
-.status.completed{background:#294a3b;color:var(--mint)}
-.status.unread{background:#49334d;color:var(--violet)}
-
-.progress-track{
-  height:9px;
-  background:#51394e;
-  border-radius:30px;
-  overflow:hidden;
-  margin:15px 0 8px;
-}
-
-.progress-fill{
-  height:100%;
-  background:linear-gradient(90deg,var(--pink),var(--violet),var(--mint));
-  border-radius:30px;
-}
-
-.book-details{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:8px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.book-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:13px;
-}
-
-.empty{
-  padding:24px 5px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-
-.session{
-  padding:13px 0;
-  border-bottom:1px solid #76516e65;
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:center;
-}
-
-.session:last-child{border-bottom:0}
-.session-name{font-weight:700;font-size:13px}
-.session-meta{font-size:12px;color:var(--muted);margin-top:5px}
-.session-pages{color:var(--mint);font:13px "DM Mono",monospace;white-space:nowrap}
-
-footer{
-  text-align:center;
-  color:#a98ba4;
-  margin-top:32px;
-  font-size:12px;
-}
-
-footer a{color:var(--pink);text-decoration:none}
-
-@media(max-width:700px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-@media(max-width:500px){
-  .form-grid,.filters{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .panel{padding:18px}
-  .book-top{flex-direction:column}
-  .session{align-items:flex-start}
-}
+/* Built-in novel */
+.novel-hero{position:relative;overflow:hidden;text-align:center;padding:35px 22px;border:1px solid #a76d9c80;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#9d568d65,transparent 65%),linear-gradient(145deg,#402943,#241a2c)}
+.novel-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #f0a5d133;border-radius:50%;right:-75px;bottom:-110px;box-shadow:0 0 0 20px #f0a5d10a,0 0 0 40px #f0a5d108}
+.book-kicker{font:11px "DM Mono";letter-spacing:3px;color:var(--mint)}
+.novel-title{font:600 clamp(32px,8vw,55px) "Playfair Display",serif;letter-spacing:1px;color:#ffe5f4;margin:17px 0 8px;text-shadow:0 0 28px #f0a5d155}
+.novel-subtitle{font:italic 17px "Playfair Display";color:var(--pink2)}
+.novel-description{max-width:580px;margin:17px auto;color:#d7bfd2;line-height:1.8;font-size:13px}
+.novel-progress{margin-top:23px;text-align:left}
+.novel-progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-bottom:8px}
+.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.chapter-button{text-align:left;min-height:75px;background:#39263f;color:var(--text);border:1px solid #76516e;padding:13px}
+.chapter-button span{display:block;color:var(--pink);font:10px "DM Mono";margin-bottom:6px}
+.chapter-button strong{font:600 13px Manrope}
+.chapter-button.active{border-color:var(--pink);background:#52324e}
+.reader{background:linear-gradient(150deg,#f8eaf1,#f2dce9);color:#38253a;border-radius:17px;padding:clamp(20px,5vw,42px);min-height:390px;box-shadow:0 15px 35px #100b1640}
+.reader-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#89627e;font:10px "DM Mono";letter-spacing:1px}
+.reader-chapter{text-align:center;margin:38px 0 25px}
+.reader-chapter small{font:10px "DM Mono";letter-spacing:2px;color:#9c648a}
+.reader-chapter h3{font:600 clamp(23px,5vw,32px) "Playfair Display";color:#50314d;margin:10px 0}
+.reader-text{max-width:620px;margin:auto;font:16px/2 "Playfair Display",serif;color:#49354a;white-space:pre-line}
+.reader-text p{margin:0 0 20px}
+.reader-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px;color:#916d89;font:11px "DM Mono"}
+.reader-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}
+.reader-controls button{min-width:115px}
+.reader-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:13px}
+footer{text-align:center;color:#a98ba4;margin-top:32px;font-size:12px}
+a{color:var(--pink);text-decoration:none}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.form-grid,.filters,.chapter-list{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:18px}.book-top{flex-direction:column}.session{align-items:flex-start}.reader{min-height:420px}}
 </style>
 </head>
-
 <body>
 <main>
-
 <header>
-  <div class="eyebrow">ASENATHICODES · PROJECT 06</div>
-  <h1>Reading Progress Tracker</h1>
-  <p>Build a reading habit, manage your books and keep track of every page you complete.</p>
+<div class="eyebrow">ASENATHICODES · PROJECT 06</div>
+<h1>Reading Progress Tracker</h1>
+<p>A place for the stories you discover, the pages you complete, and the journeys you carry.</p>
 </header>
 
 <section class="panel">
-  <div class="panel-heading">
-    <h2>Your reading overview</h2>
-    <span class="status">Reading library</span>
-  </div>
+<div class="panel-heading"><h2>Your reading overview</h2><span class="status">Reading library</span></div>
+<div class="stats">
+<div class="stat"><small>Books in library</small><strong id="bookCount">0</strong></div>
+<div class="stat"><small>Books completed</small><strong id="completedCount">0</strong></div>
+<div class="stat"><small>Pages read</small><strong id="pagesRead">0</strong></div>
+<div class="stat"><small>Reading sessions</small><strong id="sessionCount">0</strong></div>
+</div>
+</section>
 
-  <div class="stats">
-    <div class="stat">
-      <small>Books in library</small>
-      <strong id="bookCount">0</strong>
-    </div>
-    <div class="stat">
-      <small>Books completed</small>
-      <strong id="completedCount">0</strong>
-    </div>
-    <div class="stat">
-      <small>Pages read</small>
-      <strong id="pagesRead">0</strong>
-    </div>
-    <div class="stat">
-      <small>Reading sessions</small>
-      <strong id="sessionCount">0</strong>
-    </div>
-  </div>
+<!-- ASENATHI MALEKE: BUILT-IN BOOK -->
+<section class="panel" id="featuredBook">
+<div class="novel-hero">
+<div class="book-kicker">AN ORIGINAL PERSONAL STORY</div>
+<div class="novel-title">ASENATHI MALEKE</div>
+<div class="novel-subtitle">A story of becoming</div>
+<p class="novel-description">A journey through ambition, faith, learning, questions, quiet determination and the making of a future. A story still being written.</p>
+<div class="novel-progress">
+<div class="novel-progress-top"><span>Your place in the story</span><span id="novelProgressText">0% read</span></div>
+<div class="progress-track"><div class="progress-fill" id="novelProgressFill" style="width:0%"></div></div>
+</div>
+<div class="actions" style="justify-content:center">
+<button type="button" id="continueNovel">Begin reading</button>
+<button type="button" class="secondary" id="restartNovel">Start from beginning</button>
+</div>
+</div>
+<div style="margin-top:24px">
+<div class="panel-heading"><h2>Inside the book</h2><span class="status">8 chapters · 16 pages</span></div>
+<div class="chapter-list" id="chapterList"></div>
+</div>
+</section>
+
+<section class="panel" id="novelReader" hidden>
+<div class="panel-heading"><h2>Your reading room</h2><span class="status">ASENATHI MALEKE</span></div>
+<div class="reader">
+<div class="reader-top"><span>ASENATHI MALEKE</span><span id="readerPageNumber">PAGE 1 OF 16</span></div>
+<div class="reader-chapter"><small id="readerChapterNumber">CHAPTER ONE</small><h3 id="readerChapterTitle"></h3></div>
+<div class="reader-text" id="readerText"></div>
+<div class="reader-footer"><span>A STORY OF BECOMING</span><span id="readerPageProgress">1 / 16</span></div>
+</div>
+<div class="reader-controls">
+<button type="button" class="secondary" id="previousPage">← Previous page</button>
+<button type="button" id="nextPage">Next page →</button>
+</div>
+<div class="reader-note">Your reading position is saved automatically on this device. You can leave and return to the same page later.</div>
+<button type="button" class="secondary small" id="closeReader" style="margin-top:14px">Close reading room</button>
 </section>
 
 <section class="panel">
-  <h2 id="bookFormTitle">Add a book</h2>
-
-  <form id="bookForm">
-    <div class="form-grid">
-      <div>
-        <label for="bookTitle">Book title</label>
-        <input id="bookTitle" maxlength="120" placeholder="e.g. The Great Gatsby" required>
-      </div>
-
-      <div>
-        <label for="author">Author</label>
-        <input id="author" maxlength="100" placeholder="Author's name">
-      </div>
-
-      <div>
-        <label for="totalPages">Total pages</label>
-        <input id="totalPages" type="number" min="1" step="1" placeholder="e.g. 300" required>
-      </div>
-
-      <div>
-        <label for="initialPages">Pages already read</label>
-        <input id="initialPages" type="number" min="0" step="1" value="0" required>
-      </div>
-
-      <div class="full">
-        <label for="bookNotes">Notes (optional)</label>
-        <textarea id="bookNotes" maxlength="500" placeholder="Your thoughts, goals or notes about this book..."></textarea>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button type="submit" id="saveBook">Add book to library</button>
-      <button type="button" class="secondary" id="cancelBookEdit" hidden>Cancel editing</button>
-    </div>
-  </form>
+<h2 id="bookFormTitle">Add a book to your own library</h2>
+<form id="bookForm">
+<div class="form-grid">
+<div><label for="bookTitle">Book title</label><input id="bookTitle" maxlength="120" placeholder="e.g. The Great Gatsby" required></div>
+<div><label for="author">Author</label><input id="author" maxlength="100" placeholder="Author's name"></div>
+<div><label for="totalPages">Total pages</label><input id="totalPages" type="number" min="1" step="1" placeholder="e.g. 300" required></div>
+<div><label for="initialPages">Pages already read</label><input id="initialPages" type="number" min="0" step="1" value="0" required></div>
+<div class="full"><label for="bookNotes">Notes (optional)</label><textarea id="bookNotes" maxlength="500" placeholder="Your thoughts, goals or notes..."></textarea></div>
+</div>
+<div class="actions"><button type="submit" id="saveBook">Add book to library</button><button type="button" class="secondary" id="cancelBookEdit" hidden>Cancel editing</button></div>
+</form>
 </section>
 
 <section class="panel">
-  <h2>Record a reading session</h2>
-
-  <form id="sessionForm">
-    <label for="sessionBook">Choose a book</label>
-    <select id="sessionBook" required>
-      <option value="">Select a book</option>
-    </select>
-
-    <div class="form-grid">
-      <div>
-        <label for="pagesThisSession">Pages read in this session</label>
-        <input id="pagesThisSession" type="number" min="1" step="1" placeholder="e.g. 20" required>
-      </div>
-
-      <div>
-        <label for="sessionDate">Reading date</label>
-        <input id="sessionDate" type="date" required>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button type="submit">Save reading session</button>
-    </div>
-    <p class="muted">Each session adds pages to the selected book's progress. You cannot record more pages than the book has remaining.</p>
-  </form>
+<h2>Record a reading session</h2>
+<form id="sessionForm">
+<label for="sessionBook">Choose a book</label><select id="sessionBook" required><option value="">Select a book</option></select>
+<div class="form-grid">
+<div><label for="pagesThisSession">Pages read in this session</label><input id="pagesThisSession" type="number" min="1" step="1" placeholder="e.g. 20" required></div>
+<div><label for="sessionDate">Reading date</label><input id="sessionDate" type="date" required></div>
+</div>
+<div class="actions"><button type="submit">Save reading session</button></div>
+<p class="muted">Each session adds pages to the selected book's progress. You cannot record more pages than the book has remaining.</p>
+</form>
 </section>
 
 <section class="panel">
-  <div class="panel-heading">
-    <h2>My reading library</h2>
-    <button type="button" class="secondary small" id="exportCSV">Export library CSV</button>
-  </div>
-
-  <div class="filters">
-    <input id="search" type="search" placeholder="Search titles or authors...">
-    <select id="statusFilter">
-      <option value="">All books</option>
-      <option value="unread">Not started</option>
-      <option value="reading">Currently reading</option>
-      <option value="completed">Completed</option>
-    </select>
-  </div>
-
-  <div id="bookList"></div>
+<div class="panel-heading"><h2>My reading library</h2><button type="button" class="secondary small" id="exportCSV">Export library CSV</button></div>
+<div class="filters">
+<input id="search" type="search" placeholder="Search titles or authors...">
+<select id="statusFilter"><option value="">All books</option><option value="unread">Not started</option><option value="reading">Currently reading</option><option value="completed">Completed</option></select>
+</div>
+<div id="bookList"></div>
 </section>
 
+<section class="panel"><h2>Recent reading sessions</h2><div id="sessionList"></div></section>
 <section class="panel">
-  <h2>Recent reading sessions</h2>
-  <div id="sessionList"></div>
+<h2>About this reading experience</h2>
+<p class="muted">This project brings together two reading experiences: a personal library where readers can track their own books, and a built-in original story, <strong>Asenathi Maleke</strong>.</p>
+<p class="muted">Personal library information and the built-in story's reading position are saved in this browser on this device. Clearing browser data may remove locally saved information.</p>
 </section>
-
-<section class="panel">
-  <h2>Project information</h2>
-  <p class="muted">
-    Reading Progress Tracker helps readers organise their books, record reading sessions and measure progress. It calculates pages remaining and completion percentages automatically.
-  </p>
-  <p class="muted">
-    Your library and reading history are stored in your browser on this device.
-  </p>
-  <a href="reading_progress_tracker.py"
-     style="color:#f0a5d1;text-decoration:none;font-weight:700">
-    View original Python source code →
-  </a>
-</section>
-
-<p><a href="index.html" style="color:#f0a5d1;text-decoration:none">← Back to Portfolio</a></p>
-
+<p><a href="index.html">← Back to Portfolio</a></p>
 <footer>Designed and developed by AsenathiCodes</footer>
 </main>
 
 <script>
 "use strict";
 
-const STORAGE_KEY = "asenathicodesReadingLibrary_v1";
+const STORAGE_KEY="asenathicodesReadingLibrary_v1";
+const NOVEL_KEY="asenathicodesAsenathiNovel_v1";
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+let data={books:[],sessions:[]};
+let editingBookId=null;
+let novelPosition=0;
 
-let data = {
-  books: [],
-  sessions: []
-};
+/* The built-in book: original prose based on details shared by Asenathi.
+   It is a continuing portrait, not a claim to know every private event. */
+const novel=[
+{
+title:"Before the World Had a Name for Her",
+pages:[
+`There are people who arrive at their future by following a map. There are others who begin with a question, a small ambition, or a feeling that the life ahead of them must be built deliberately.
 
-let editingBookId = null;
+Asenathi Maleke's story belongs to the second kind.
+
+Her name would one day appear on work she had created herself. It would sit above projects, ideas and plans. But before it became a name attached to anything public, it belonged to a person still learning what she could become.
+
+She was not a finished story. She was a beginning with a great deal to discover.`,
+`A person's character is not always revealed in the loudest moments. Sometimes it appears in the decision to try again, in the willingness to ask another question, or in the patience required to understand something that did not make sense yesterday.
+
+Asenathi's journey would be made of such moments.
+
+There would be lessons to learn, decisions to consider, goals to organise and dreams that needed more than imagination. They needed work.
+
+And so the story begins—not with a grand arrival, but with the quiet understanding that becoming someone takes time.`
+]},
+{
+title:"A Mind That Keeps Asking",
+pages:[
+`Curiosity can be a demanding companion. It does not always allow a person to accept the first explanation. It asks what something means, why it works, whether it is fair, and what might happen if the circumstances changed.
+
+Asenathi has often brought that questioning spirit into the way she thinks about the world. She examines ideas rather than simply collecting them. She wants reasons. She wants distinctions. She wants to understand the thought behind an answer.
+
+That habit matters. A thoughtful life is not built by agreeing with everything. It is built by learning how to examine what deserves agreement.`,
+`There is a difference between knowing a sentence and understanding its meaning. There is a difference between repeating an opinion and being able to explain why one holds it.
+
+Asenathi's interest in reflection, debate and critical thinking belongs to that difference.
+
+She is learning that a strong mind does not need to pretend it knows everything. It needs the courage to recognise what it does not yet know, and the discipline to investigate.
+
+Questions, in this story, are not signs of uncertainty to be ashamed of. They are doors.`
+]},
+{
+title:"The Discipline of Learning",
+pages:[
+`Education is one of the important chapters in Asenathi's life. It is not simply a list of subjects or marks. It is a process of preparing for choices that will shape the years ahead.
+
+There are subjects that demand practice, concepts that need to be understood from the beginning, and skills that become clearer only after repeated effort.
+
+Her ambitions include university and the study of law. That direction asks for careful reading, clear communication, reasoned arguments and a willingness to look at a question from more than one side.`,
+`The road towards a future qualification is made of smaller decisions: preparing, reviewing, asking for help, correcting mistakes and continuing when a topic feels difficult.
+
+A mark can describe one result. It cannot describe the whole capacity of a person to learn.
+
+Asenathi's education is still unfolding. Its meaning lies not only in where she hopes to arrive, but also in the habits she is building along the way.
+
+Every lesson understood becomes another piece of the foundation.`
+]},
+{
+title:"Faith Along the Way",
+pages:[
+`Faith is part of the story Asenathi wants told. Her relationship with God belongs in these pages—not as decoration, and not as a sentence added to make a life appear complete, but as a meaningful part of how she understands her journey.
+
+There are things a person works towards with planning and effort. There are also questions of purpose, gratitude, patience and trust that reach beyond a timetable.
+
+For Asenathi, faith is one of the places where those questions belong.`,
+`A relationship with God can be deeply personal. It can shape the way someone thinks about character, responsibility, hope and the kind of person they wish to become.
+
+This chapter does not presume to speak on God's behalf or to invent private moments of prayer. It leaves room for the truth of Asenathi's own experience.
+
+It recognises something important: her ambitions and her faith are both part of the life she is building. She does not have to erase one to make room for the other.
+
+The journey continues with room for belief, reflection and growth.`
+]},
+{
+title:"Building Something of Her Own",
+pages:[
+`At some point, an idea began to take the shape of a name: AsenathiCodes.
+
+It was more than a label for a collection of exercises. It became a place to practise building useful digital tools and to imagine what those tools might mean to real people.
+
+The work included practical projects: trackers, business systems, tools for managing information and applications designed around everyday needs.
+
+The ambition was not simply to make a page look impressive. It was to make something that could genuinely help someone.`,
+`There was a practical limitation: much of this work was being done using a phone, without a laptop or desktop computer.
+
+That did not make the task effortless. Editing code on a small screen required patience and care. A change could affect an entire file. A working feature needed to be checked, not merely admired.
+
+But the limitation became part of the story of the work.
+
+Asenathi was learning that building something of her own meant taking responsibility for its details: the design, the functions, the errors, the improvements and the experience of the person who would use it.`
+]},
+{
+title:"The Work Behind the Dream",
+pages:[
+`A portfolio can be beautiful and still have questions to answer. Does the search work? Does the information remain after the page is refreshed? Can a person edit a record, remove it, or understand what happened?
+
+Asenathi's approach to her projects has increasingly turned towards those practical questions.
+
+A useful tool must do more than make a promise. It must carry out the task it was designed to perform. It must be understandable. It must respect the time of the person using it.`,
+`There is another ambition behind the work: to earn her first genuine income through software development and, eventually, to build reliable professional opportunities.
+
+That goal requires more than confidence. It requires honesty about what has been built, evidence that it works, communication with potential clients and the willingness to keep improving.
+
+The dream is practical as well as personal. It includes the possibility of earning, learning, creating value and gaining greater independence through skill.
+
+The work is not finished. That is precisely why the next page matters.`
+]},
+{
+title:"The Person Still Becoming",
+pages:[
+`A person is more than the plans they announce. Character is also found in how they respond when plans change, how they treat other people, how they reconsider an opinion and how they make decisions when there is no easy answer.
+
+Asenathi's reflective side is part of this portrait. She is interested in fairness, self-respect, responsibility and the complicated space between personal preference and the needs of others.
+
+These are not questions with one convenient answer. They ask for judgement. They ask a person to think carefully rather than react automatically.`,
+`There is room in this story for improvement. There is room for uncertainty, too.
+
+Asenathi is still learning how to express herself with confidence, how to communicate clearly and how to turn thoughtful ideas into words that other people can understand.
+
+Growth does not require a person to pretend that every day is a success. It requires honesty about what needs work and a willingness to keep learning.
+
+She is not required to have every part of her future settled today.`
+]},
+{
+title:"A Story Still Being Written",
+pages:[
+`If someone opens this book looking for a story with a final chapter already decided, they will find something different.
+
+Asenathi Maleke is still building.
+
+There are studies ahead, skills to strengthen, projects to improve and possibilities that have not yet taken shape. There are ambitions that will need patience and opportunities that will require preparation.
+
+The future is not a completed document waiting to be opened. It is something approached through decisions made in the present.`,
+`Perhaps that is the most honest way to close this edition: not by pretending the journey is over, but by recognising the courage involved in continuing it.
+
+A name can become associated with work. A project can become a real service. A learner can become a professional. A dream can become a plan, and a plan can become something that exists beyond the imagination.
+
+But every one of those changes begins somewhere.
+
+This is the story of Asenathi Maleke: not a finished portrait, but a life in progress.
+
+And there are still many pages to come.`
+]}
+];
+
+const chapterNames=["CHAPTER ONE","CHAPTER TWO","CHAPTER THREE","CHAPTER FOUR","CHAPTER FIVE","CHAPTER SIX","CHAPTER SEVEN","CHAPTER EIGHT"];
+const allPages=[];
+novel.forEach((chapter,chapterIndex)=>{
+chapter.pages.forEach((content,pageIndex)=>{
+allPages.push({chapterIndex,pageIndex,content});
+});
+});
 
 function today(){
-  const date = new Date();
-  return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
-    .toISOString().slice(0,10);
+const date=new Date();
+return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
-
 function makeId(){
-  return "reading-" + Date.now() + "-" +
-    Math.random().toString(36).slice(2,9);
+return "reading-"+Date.now()+"-"+Math.random().toString(36).slice(2,9);
 }
-
-function saveData(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-    return true;
-  }catch(error){
-    showMessage("Unable to save data. Check browser storage.",true);
-    return false;
-  }
-}
-
-function loadData(){
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if(!saved) return;
-
-    const parsed = JSON.parse(saved);
-
-    if(parsed && typeof parsed === "object"){
-      data.books = Array.isArray(parsed.books)
-        ? parsed.books.filter(book =>
-            book &&
-            typeof book.id === "string" &&
-            typeof book.title === "string" &&
-            Number.isInteger(book.totalPages) &&
-            book.totalPages > 0 &&
-            Number.isInteger(book.completedPages) &&
-            book.completedPages >= 0 &&
-            book.completedPages <= book.totalPages
-          )
-        : [];
-
-      const bookIds = new Set(data.books.map(book => book.id));
-
-      data.sessions = Array.isArray(parsed.sessions)
-        ? parsed.sessions.filter(session =>
-            session &&
-            typeof session.id === "string" &&
-            bookIds.has(session.bookId) &&
-            Number.isInteger(session.pages) &&
-            session.pages > 0 &&
-            typeof session.date === "string"
-          )
-        : [];
-    }
-  }catch(error){
-    showMessage("Saved reading data could not be loaded.",true);
-  }
-}
-
 function showMessage(message,error=false){
-  $("message").textContent = message;
-  $("message").style.color = error ? "var(--danger)" : "var(--mint)";
+$("message").textContent=message;
+$("message").style.color=error?"var(--danger)":"var(--mint)";
 }
-
-function findBook(id){
-  return data.books.find(book => book.id === id);
+function saveData(){
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));return true;}
+catch(error){showMessage("Unable to save data. Check browser storage.",true);return false;}
 }
-
+function loadData(){
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+if(!saved)return;
+const parsed=JSON.parse(saved);
+if(parsed&&typeof parsed==="object"){
+data.books=Array.isArray(parsed.books)?parsed.books.filter(book=>
+book&&typeof book.id==="string"&&typeof book.title==="string"&&
+Number.isInteger(book.totalPages)&&book.totalPages>0&&
+Number.isInteger(book.completedPages)&&book.completedPages>=0&&
+book.completedPages<=book.totalPages):[];
+const ids=new Set(data.books.map(book=>book.id));
+data.sessions=Array.isArray(parsed.sessions)?parsed.sessions.filter(session=>
+session&&typeof session.id==="string"&&ids.has(session.bookId)&&
+Number.isInteger(session.pages)&&session.pages>0&&typeof session.date==="string"):[];
+}
+}catch(error){showMessage("Saved reading data could not be loaded.",true);}
+}
+function loadNovelPosition(){
+try{
+const saved=Number(localStorage.getItem(NOVEL_KEY));
+if(Number.isInteger(saved)&&saved>=0&&saved<allPages.length)novelPosition=saved;
+}catch(error){}
+}
+function saveNovelPosition(){
+try{localStorage.setItem(NOVEL_KEY,String(novelPosition));}catch(error){}
+}
+function findBook(id){return data.books.find(book=>book.id===id);}
 function getStatus(book){
-  if(book.completedPages === book.totalPages) return "completed";
-  if(book.completedPages === 0) return "unread";
-  return "reading";
+if(book.completedPages===book.totalPages)return "completed";
+if(book.completedPages===0)return "unread";
+return "reading";
 }
-
-function percentage(book){
-  return (book.completedPages / book.totalPages) * 100;
-}
+function percentage(book){return book.completedPages/book.totalPages*100;}
 
 function resetBookForm(){
-  editingBookId = null;
-  $("bookForm").reset();
-  $("initialPages").value = 0;
-  $("bookFormTitle").textContent = "Add a book";
-  $("saveBook").textContent = "Add book to library";
-  $("cancelBookEdit").hidden = true;
+editingBookId=null;$("bookForm").reset();$("initialPages").value=0;
+$("bookFormTitle").textContent="Add a book to your own library";
+$("saveBook").textContent="Add book to library";$("cancelBookEdit").hidden=true;
 }
-
 function saveBook(event){
-  event.preventDefault();
-
-  const title = $("bookTitle").value.trim();
-  const author = $("author").value.trim();
-  const totalPages = Number($("totalPages").value);
-  const completedPages = Number($("initialPages").value);
-  const notes = $("bookNotes").value.trim();
-
-  if(!title || title.length > 120){
-    showMessage("Enter a valid book title.",true);
-    return;
-  }
-
-  if(!Number.isInteger(totalPages) || totalPages <= 0){
-    showMessage("Total pages must be a positive whole number.",true);
-    return;
-  }
-
-  if(!Number.isInteger(completedPages) ||
-     completedPages < 0 ||
-     completedPages > totalPages){
-    showMessage("Pages read must be between zero and total pages.",true);
-    return;
-  }
-
-  if(editingBookId){
-    const book = findBook(editingBookId);
-    if(!book) return;
-
-    const difference = completedPages - book.completedPages;
-
-    book.title = title;
-    book.author = author;
-    book.totalPages = totalPages;
-    book.completedPages = completedPages;
-    book.notes = notes;
-
-    if(difference !== 0){
-      book.adjustedPages = true;
-    }
-
-    showMessage("Book details updated.");
-  }else{
-    data.books.push({
-      id:makeId(),
-      title,
-      author,
-      totalPages,
-      completedPages,
-      notes,
-      addedDate:today()
-    });
-
-    showMessage("Book added to your library.");
-  }
-
-  saveData();
-  resetBookForm();
-  render();
+event.preventDefault();
+const title=$("bookTitle").value.trim();
+const author=$("author").value.trim();
+const totalPages=Number($("totalPages").value);
+const completedPages=Number($("initialPages").value);
+const notes=$("bookNotes").value.trim();
+if(!title){showMessage("Enter a valid book title.",true);return;}
+if(!Number.isInteger(totalPages)||totalPages<=0){showMessage("Total pages must be a positive whole number.",true);return;}
+if(!Number.isInteger(completedPages)||completedPages<0||completedPages>totalPages){showMessage("Pages read must be between zero and total pages.",true);return;}
+if(editingBookId){
+const book=findBook(editingBookId);if(!book)return;
+book.title=title;book.author=author;book.totalPages=totalPages;book.completedPages=completedPages;book.notes=notes;
+showMessage("Book details updated.");
+}else{
+data.books.push({id:makeId(),title,author,totalPages,completedPages,notes,addedDate:today()});
+showMessage("Book added to your library.");
 }
-
+saveData();resetBookForm();render();
+}
 function editBook(id){
-  const book = findBook(id);
-  if(!book) return;
-
-  editingBookId = id;
-
-  $("bookTitle").value = book.title;
-  $("author").value = book.author || "";
-  $("totalPages").value = book.totalPages;
-  $("initialPages").value = book.completedPages;
-  $("bookNotes").value = book.notes || "";
-
-  $("bookFormTitle").textContent = "Edit book";
-  $("saveBook").textContent = "Save book changes";
-  $("cancelBookEdit").hidden = false;
-
-  $("bookFormTitle").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
+const book=findBook(id);if(!book)return;
+editingBookId=id;
+$("bookTitle").value=book.title;$("author").value=book.author||"";
+$("totalPages").value=book.totalPages;$("initialPages").value=book.completedPages;
+$("bookNotes").value=book.notes||"";
+$("bookFormTitle").textContent="Edit book";$("saveBook").textContent="Save book changes";
+$("cancelBookEdit").hidden=false;
+$("bookFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
 }
-
 function deleteBook(id){
-  const book = findBook(id);
-  if(!book) return;
-
-  if(!confirm("Delete this book and all its reading sessions?")){
-    return;
-  }
-
-  data.books = data.books.filter(item => item.id !== id);
-  data.sessions = data.sessions.filter(item => item.bookId !== id);
-
-  if(editingBookId === id) resetBookForm();
-
-  saveData();
-  render();
-  showMessage("Book and its reading history deleted.");
+const book=findBook(id);if(!book)return;
+if(!confirm("Delete this book and all its reading sessions?"))return;
+data.books=data.books.filter(item=>item.id!==id);
+data.sessions=data.sessions.filter(item=>item.bookId!==id);
+if(editingBookId===id)resetBookForm();
+saveData();render();showMessage("Book and its reading history deleted.");
 }
-
 function recordSession(event){
-  event.preventDefault();
-
-  const bookId = $("sessionBook").value;
-  const pages = Number($("pagesThisSession").value);
-  const date = $("sessionDate").value;
-
-  const book = findBook(bookId);
-
-  if(!book){
-    showMessage("Choose a valid book.",true);
-    return;
-  }
-
-  if(!Number.isInteger(pages) || pages <= 0){
-    showMessage("Enter a positive whole number of pages.",true);
-    return;
-  }
-
-  if(!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)){
-    showMessage("Choose a valid reading date.",true);
-    return;
-  }
-
-  const remaining = book.totalPages - book.completedPages;
-
-  if(pages > remaining){
-    showMessage("Only " + remaining + " pages remain in this book.",true);
-    return;
-  }
-
-  book.completedPages += pages;
-
-  data.sessions.push({
-    id:makeId(),
-    bookId,
-    pages,
-    date
-  });
-
-  saveData();
-
-  $("sessionForm").reset();
-  $("sessionDate").value = today();
-
-  render();
-
-  showMessage(
-    book.completedPages === book.totalPages
-      ? "Congratulations! You completed " + book.title + "!"
-      : "Reading session saved. " +
-        (book.totalPages - book.completedPages) +
-        " pages remaining."
-  );
+event.preventDefault();
+const bookId=$("sessionBook").value;
+const pages=Number($("pagesThisSession").value);
+const date=$("sessionDate").value;
+const book=findBook(bookId);
+if(!book){showMessage("Choose a valid book.",true);return;}
+if(!Number.isInteger(pages)||pages<=0){showMessage("Enter a positive whole number of pages.",true);return;}
+if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){showMessage("Choose a valid reading date.",true);return;}
+const remaining=book.totalPages-book.completedPages;
+if(pages>remaining){showMessage("Only "+remaining+" pages remain in this book.",true);return;}
+book.completedPages+=pages;
+data.sessions.push({id:makeId(),bookId,pages,date});
+saveData();$("sessionForm").reset();$("sessionDate").value=today();render();
+showMessage(book.completedPages===book.totalPages?"Congratulations! You completed "+book.title+"!":"Reading session saved. "+(book.totalPages-book.completedPages)+" pages remaining.");
 }
-
 function deleteSession(id){
-  const session = data.sessions.find(item => item.id === id);
-  if(!session) return;
-
-  if(!confirm("Delete this reading session? The book's progress will be adjusted.")){
-    return;
-  }
-
-  const book = findBook(session.bookId);
-
-  if(book){
-    book.completedPages = Math.max(
-      0,
-      book.completedPages - session.pages
-    );
-  }
-
-  data.sessions = data.sessions.filter(item => item.id !== id);
-
-  saveData();
-  render();
-  showMessage("Reading session deleted and progress adjusted.");
+const session=data.sessions.find(item=>item.id===id);if(!session)return;
+if(!confirm("Delete this reading session? The book's progress will be adjusted."))return;
+const book=findBook(session.bookId);
+if(book)book.completedPages=Math.max(0,book.completedPages-session.pages);
+data.sessions=data.sessions.filter(item=>item.id!==id);
+saveData();render();showMessage("Reading session deleted and progress adjusted.");
 }
-
-function element(tag,className,text){
-  const el = document.createElement(tag);
-  if(className) el.className = className;
-  if(text !== undefined) el.textContent = text;
-  return el;
+function el(tag,className,text){
+const node=document.createElement(tag);
+if(className)node.className=className;
+if(text!==undefined)node.textContent=text;
+return node;
 }
-
 function renderStats(){
-  const completed = data.books.filter(
-    book => getStatus(book) === "completed"
-  ).length;
-
-  const pages = data.books.reduce(
-    (sum,book) => sum + book.completedPages,0
-  );
-
-  $("bookCount").textContent = data.books.length;
-  $("completedCount").textContent = completed;
-  $("pagesRead").textContent = pages.toLocaleString("en-ZA");
-  $("sessionCount").textContent = data.sessions.length;
+$("bookCount").textContent=data.books.length;
+$("completedCount").textContent=data.books.filter(b=>getStatus(b)==="completed").length;
+$("pagesRead").textContent=data.books.reduce((sum,b)=>sum+b.completedPages,0).toLocaleString("en-ZA");
+$("sessionCount").textContent=data.sessions.length;
 }
-
 function renderBookOptions(){
-  const select = $("sessionBook");
-  const previous = select.value;
-
-  select.replaceChildren();
-
-  const placeholder = element("option","","Select a book");
-  placeholder.value = "";
-  select.append(placeholder);
-
-  data.books
-    .filter(book => getStatus(book) !== "completed")
-    .forEach(book => {
-      const option = element(
-        "option",
-        "",
-        book.title + " (" +
-        (book.totalPages - book.completedPages) +
-        " pages remaining)"
-      );
-      option.value = book.id;
-      select.append(option);
-    });
-
-  if(findBook(previous) &&
-     getStatus(findBook(previous)) !== "completed"){
-    select.value = previous;
-  }
+const select=$("sessionBook"),previous=select.value;
+select.replaceChildren();
+const placeholder=el("option","","Select a book");placeholder.value="";select.append(placeholder);
+data.books.filter(book=>getStatus(book)!=="completed").forEach(book=>{
+const option=el("option","",book.title+" ("+(book.totalPages-book.completedPages)+" pages remaining)");
+option.value=book.id;select.append(option);
+});
+if(findBook(previous)&&getStatus(findBook(previous))!=="completed")select.value=previous;
 }
-
 function renderBooks(){
-  const container = $("bookList");
-  container.replaceChildren();
-
-  const query = $("search").value.trim().toLowerCase();
-  const filter = $("statusFilter").value;
-
-  const books = data.books.filter(book => {
-    const matchesSearch =
-      book.title.toLowerCase().includes(query) ||
-      (book.author || "").toLowerCase().includes(query);
-
-    const matchesStatus = !filter || getStatus(book) === filter;
-
-    return matchesSearch && matchesStatus;
-  });
-
-  if(books.length === 0){
-    container.append(element(
-      "div",
-      "empty",
-      data.books.length === 0
-        ? "Your reading library is empty. Add your first book above."
-        : "No books match your search or filter."
-    ));
-    return;
-  }
-
-  books.forEach(book => {
-    const card = element("article","book-card");
-    const top = element("div","book-top");
-    const info = element("div","");
-    const status = getStatus(book);
-    const percent = percentage(book);
-    const remaining = book.totalPages - book.completedPages;
-
-    info.append(
-      element("div","book-title",book.title),
-      element(
-        "div",
-        "book-author",
-        book.author || "Author not specified"
-      )
-    );
-
-    const badge = element(
-      "span",
-      "status " + status,
-      status === "completed"
-        ? "Completed"
-        : status === "unread"
-          ? "Not started"
-          : "Currently reading"
-    );
-
-    top.append(info,badge);
-
-    const track = element("div","progress-track");
-    const fill = element("div","progress-fill");
-    fill.style.width = percent + "%";
-    track.append(fill);
-
-    const details = element("div","book-details");
-    details.append(
-      element(
-        "span",
-        "",
-        book.completedPages + " of " + book.totalPages + " pages"
-      ),
-      element("span","",percent.toFixed(1) + "% complete"),
-      element("span","",remaining + " pages remaining")
-    );
-
-    const actions = element("div","book-actions");
-
-    const edit = element("button","secondary small","Edit book");
-    edit.type = "button";
-    edit.addEventListener("click",() => editBook(book.id));
-
-    const remove = element("button","danger small","Delete");
-    remove.type = "button";
-    remove.addEventListener("click",() => deleteBook(book.id));
-
-    actions.append(edit,remove);
-
-    card.append(top,track,details);
-
-    if(book.notes){
-      card.append(element("p","muted",book.notes));
-    }
-
-    card.append(actions);
-    container.append(card);
-  });
+const container=$("bookList");container.replaceChildren();
+const query=$("search").value.trim().toLowerCase(),filter=$("statusFilter").value;
+const books=data.books.filter(book=>
+(book.title.toLowerCase().includes(query)||(book.author||"").toLowerCase().includes(query))&&
+(!filter||getStatus(book)===filter));
+if(!books.length){
+container.append(el("div","empty",data.books.length===0?"Your personal library is empty. Add your first book above.":"No books match your search or filter."));
+return;
 }
-
+books.forEach(book=>{
+const card=el("article","book-card"),top=el("div","book-top"),info=el("div","");
+const status=getStatus(book),percent=percentage(book),remaining=book.totalPages-book.completedPages;
+info.append(el("div","book-title",book.title),el("div","book-author",book.author||"Author not specified"));
+top.append(info,el("span","status "+status,status==="completed"?"Completed":status==="unread"?"Not started":"Currently reading"));
+const track=el("div","progress-track"),fill=el("div","progress-fill");
+fill.style.width=percent+"%";track.append(fill);
+const details=el("div","book-details");
+details.append(el("span","",book.completedPages+" of "+book.totalPages+" pages"),el("span","",percent.toFixed(1)+"% complete"),el("span","",remaining+" pages remaining"));
+const actions=el("div","book-actions");
+const edit=el("button","secondary small","Edit book");edit.type="button";edit.addEventListener("click",()=>editBook(book.id));
+const remove=el("button","danger small","Delete");remove.type="button";remove.addEventListener("click",()=>deleteBook(book.id));
+actions.append(edit,remove);card.append(top,track,details);
+if(book.notes)card.append(el("p","muted",book.notes));
+card.append(actions);container.append(card);
+});
+}
 function renderSessions(){
-  const container = $("sessionList");
-  container.replaceChildren();
-
-  const sessions = [...data.sessions]
-    .sort((a,b) => b.date.localeCompare(a.date))
-    .slice(0,10);
-
-  if(sessions.length === 0){
-    container.append(element(
-      "div",
-      "empty",
-      "No reading sessions recorded yet. Your latest sessions will appear here."
-    ));
-    return;
-  }
-
-  sessions.forEach(session => {
-    const book = findBook(session.bookId);
-    if(!book) return;
-
-    const row = element("div","session");
-    const info = element("div","");
-    const remove = element("button","danger small","Delete");
-
-    info.append(
-      element("div","session-name",book.title),
-      element("div","session-meta",session.date)
-    );
-
-    const pages = element(
-      "div",
-      "session-pages",
-      "+" + session.pages + " pages"
-    );
-
-    remove.type = "button";
-    remove.addEventListener("click",() => deleteSession(session.id));
-
-    row.append(info,pages,remove);
-    container.append(row);
-  });
+const container=$("sessionList");container.replaceChildren();
+const sessions=[...data.sessions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+if(!sessions.length){container.append(el("div","empty","No reading sessions recorded yet. Your latest sessions will appear here."));return;}
+sessions.forEach(session=>{
+const book=findBook(session.bookId);if(!book)return;
+const row=el("div","session"),info=el("div","");
+info.append(el("div","session-name",book.title),el("div","session-meta",session.date));
+const pages=el("div","session-pages","+"+session.pages+" pages");
+const remove=el("button","danger small","Delete");remove.type="button";remove.addEventListener("click",()=>deleteSession(session.id));
+row.append(info,pages,remove);container.append(row);
+});
 }
-
 function csvCell(value){
-  let text = String(value ?? "");
-
-  if(/^[\s]*[=+\-@]/.test(text)){
-    text = "'" + text;
-  }
-
-  return '"' + text.replace(/"/g,'""') + '"';
+let text=String(value??"");
+if(/^[\s]*[=+\-@]/.test(text))text="'"+text;
+return '"'+text.replace(/"/g,'""')+'"';
+}
+function exportCSV(){
+if(!data.books.length){showMessage("Your library is empty. Nothing to export.",true);return;}
+const rows=[["Book title","Author","Total pages","Pages read","Pages remaining","Progress percentage","Status","Notes"],
+...data.books.map(book=>[book.title,book.author||"",book.totalPages,book.completedPages,book.totalPages-book.completedPages,percentage(book).toFixed(1)+"%",getStatus(book),book.notes||""])];
+const csv=rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
+const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+const url=URL.createObjectURL(blob),link=document.createElement("a");
+link.href=url;link.download="asenathicodes-reading-library.csv";
+document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+showMessage("Reading library CSV exported.");
 }
 
-function exportCSV(){
-  if(data.books.length === 0){
-    showMessage("Your library is empty. Nothing to export.",true);
-    return;
-  }
-
-  const rows = [
-    [
-      "Book title",
-      "Author",
-      "Total pages",
-      "Pages read",
-      "Pages remaining",
-      "Progress percentage",
-      "Status",
-      "Notes"
-    ],
-    ...data.books.map(book => [
-      book.title,
-      book.author || "",
-      book.totalPages,
-      book.completedPages,
-      book.totalPages - book.completedPages,
-      percentage(book).toFixed(1) + "%",
-      getStatus(book),
-      book.notes || ""
-    ])
-  ];
-
-  const csv = rows
-    .map(row => row.map(csvCell).join(","))
-    .join("\r\n");
-
-  const blob = new Blob(
-    ["\uFEFF" + csv],
-    {type:"text/csv;charset=utf-8;"}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "asenathicodes-reading-library.csv";
-
-  document.body.append(link);
-  link.click();
-  link.remove();
-
-  URL.revokeObjectURL(url);
-  showMessage("Reading library CSV exported.");
+/* Novel reader */
+function renderChapterList(){
+const list=$("chapterList");list.replaceChildren();
+novel.forEach((chapter,index)=>{
+const button=el("button","chapter-button","");
+button.type="button";
+const number=el("span","",chapterNames[index]);
+const title=el("strong","",chapter.title);
+button.append(number,title);
+const firstPage=allPages.findIndex(p=>p.chapterIndex===index);
+button.classList.toggle("active",allPages[novelPosition].chapterIndex===index);
+button.addEventListener("click",()=>{novelPosition=firstPage;saveNovelPosition();renderNovel();openReader();});
+list.append(button);
+});
+}
+function renderNovel(){
+const percent=Math.round((novelPosition+1)/allPages.length*100);
+$("novelProgressText").textContent=percent+"% read";
+$("novelProgressFill").style.width=percent+"%";
+$("continueNovel").textContent=novelPosition===0?"Begin reading":novelPosition===allPages.length-1?"Read final page":"Continue reading";
+renderChapterList();
+const page=allPages[novelPosition],chapter=novel[page.chapterIndex];
+$("readerPageNumber").textContent="PAGE "+(novelPosition+1)+" OF "+allPages.length;
+$("readerChapterNumber").textContent=chapterNames[page.chapterIndex];
+$("readerChapterTitle").textContent=chapter.title;
+$("readerText").textContent=page.content;
+$("readerPageProgress").textContent=(novelPosition+1)+" / "+allPages.length;
+$("previousPage").disabled=novelPosition===0;
+$("previousPage").style.opacity=novelPosition===0?".45":"1";
+$("nextPage").textContent=novelPosition===allPages.length-1?"End of this edition":"Next page →";
+}
+function openReader(){
+$("novelReader").hidden=false;
+renderNovel();
+$("novelReader").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeReader(){
+$("novelReader").hidden=true;
+$("featuredBook").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function movePage(direction){
+const next=novelPosition+direction;
+if(next<0||next>=allPages.length)return;
+novelPosition=next;saveNovelPosition();renderNovel();
+$("novelReader").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function restartNovel(){
+if(!confirm("Start the book again from the first page? Your personal library will not be changed."))return;
+novelPosition=0;saveNovelPosition();renderNovel();openReader();
 }
 
 function render(){
-  renderStats();
-  renderBookOptions();
-  renderBooks();
-  renderSessions();
+renderStats();renderBookOptions();renderBooks();renderSessions();renderNovel();
 }
 
 $("bookForm").addEventListener("submit",saveBook);
 $("sessionForm").addEventListener("submit",recordSession);
-
 $("cancelBookEdit").addEventListener("click",resetBookForm);
 $("exportCSV").addEventListener("click",exportCSV);
-
 $("search").addEventListener("input",renderBooks);
 $("statusFilter").addEventListener("change",renderBooks);
+$("continueNovel").addEventListener("click",openReader);
+$("restartNovel").addEventListener("click",restartNovel);
+$("previousPage").addEventListener("click",()=>movePage(-1));
+$("nextPage").addEventListener("click",()=>movePage(1));
+$("closeReader").addEventListener("click",closeReader);
 
 loadData();
-
-$("sessionDate").value = today();
-
+loadNovelPosition();
+$("sessionDate").value=today();
 render();
 </script>
 </body>
